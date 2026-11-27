@@ -1,0 +1,8 @@
+# Samakan akhir baris (LF) di semua komputer anggota supaya merge tidak bentrok karena CRLF/LF.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.pdf binary
+*.xlsx binary
+*.docx binary
+*.mp4 binary

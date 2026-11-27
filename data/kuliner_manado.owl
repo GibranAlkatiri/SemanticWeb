@@ -1,0 +1,642 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+  xmlns:kuliner="http://example.org/kulinermanado#"
+  xmlns:owl="http://www.w3.org/2002/07/owl#"
+  xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+>
+  <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#NasiKuningManado">
+    <rdf:type rdf:resource="http://example.org/kulinermanado#MakananUtama"/>
+    <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Nasi kuning Manado</kuliner:nama>
+    <kuliner:deskripsi rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Nasi kuning santan dengan suwiran cakalang fufu.</kuliner:deskripsi>
+    <kuliner:waktuMasakMenit rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">45</kuliner:waktuMasakMenit>
+    <kuliner:tingkatPedas rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</kuliner:tingkatPedas>
+    <kuliner:hargaPerkiraan rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">25000</kuliner:hargaPerkiraan>
+    <kuliner:mengandung>
+      <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#Beras">
+        <rdf:type rdf:resource="http://example.org/kulinermanado#BahanPokok"/>
+        <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Beras</kuliner:nama>
+      </owl:NamedIndividual>
+    </kuliner:mengandung>
+    <kuliner:mengandung>
+      <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#Santan">
+        <rdf:type rdf:resource="http://example.org/kulinermanado#BahanOlahan"/>
+        <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Santan</kuliner:nama>
+        <kuliner:mengandung rdf:resource="http://example.org/kulinermanado#Kelapa"/>
+      </owl:NamedIndividual>
+    </kuliner:mengandung>
+    <kuliner:mengandung>
+      <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#Kunyit">
+        <rdf:type rdf:resource="http://example.org/kulinermanado#Rempah"/>
+        <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Kunyit</kuliner:nama>
+      </owl:NamedIndividual>
+    </kuliner:mengandung>
+    <kuliner:mengandung>
+      <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#CakalangFufu">
+        <rdf:type rdf:resource="http://example.org/kulinermanado#BahanOlahan"/>
+        <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Cakalang fufu</kuliner:nama>
+        <kuliner:mengandung rdf:resource="http://example.org/kulinermanado#IkanCakalang"/>
+      </owl:NamedIndividual>
+    </kuliner:mengandung>
+    <kuliner:dimasakDengan>
+      <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#Dikukus">
+        <rdf:type rdf:resource="http://example.org/kulinermanado#TeknikMasak"/>
+        <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Dikukus</kuliner:nama>
+      </owl:NamedIndividual>
+    </kuliner:dimasakDengan>
+    <kuliner:berasalDari>
+      <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#KotaManado">
+        <rdf:type rdf:resource="http://example.org/kulinermanado#Kota"/>
+        <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Kota Manado</kuliner:nama>
+      </owl:NamedIndividual>
+    </kuliner:berasalDari>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#Brenebon">
+    <rdf:type rdf:resource="http://example.org/kulinermanado#MakananUtama"/>
+    <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Brenebon</kuliner:nama>
+    <kuliner:deskripsi rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sup kacang merah berbumbu pala dan cengkih.</kuliner:deskripsi>
+    <kuliner:waktuMasakMenit rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">90</kuliner:waktuMasakMenit>
+    <kuliner:tingkatPedas rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</kuliner:tingkatPedas>
+    <kuliner:hargaPerkiraan rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">30000</kuliner:hargaPerkiraan>
+    <kuliner:mengandung>
+      <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#KacangMerah">
+        <rdf:type rdf:resource="http://example.org/kulinermanado#BahanPokok"/>
+        <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Kacang merah</kuliner:nama>
+      </owl:NamedIndividual>
+    </kuliner:mengandung>
+    <kuliner:mengandung>
+      <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#BawangMerah">
+        <rdf:type rdf:resource="http://example.org/kulinermanado#Rempah"/>
+        <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Bawang merah</kuliner:nama>
+      </owl:NamedIndividual>
+    </kuliner:mengandung>
+    <kuliner:mengandung>
+      <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#Pala">
+        <rdf:type rdf:resource="http://example.org/kulinermanado#Rempah"/>
+        <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pala</kuliner:nama>
+      </owl:NamedIndividual>
+    </kuliner:mengandung>
+    <kuliner:mengandung>
+      <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#Cengkih">
+        <rdf:type rdf:resource="http://example.org/kulinermanado#Rempah"/>
+        <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Cengkih</kuliner:nama>
+      </owl:NamedIndividual>
+    </kuliner:mengandung>
+    <kuliner:mengandung>
+      <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#Tomat">
+        <rdf:type rdf:resource="http://example.org/kulinermanado#Sayuran"/>
+        <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tomat</kuliner:nama>
+      </owl:NamedIndividual>
+    </kuliner:mengandung>
+    <kuliner:dimasakDengan>
+      <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#Direbus">
+        <rdf:type rdf:resource="http://example.org/kulinermanado#TeknikMasak"/>
+        <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Direbus</kuliner:nama>
+      </owl:NamedIndividual>
+    </kuliner:dimasakDengan>
+    <kuliner:berasalDari>
+      <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#KabupatenMinahasa">
+        <rdf:type rdf:resource="http://example.org/kulinermanado#Kabupaten"/>
+        <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Kabupaten Minahasa</kuliner:nama>
+      </owl:NamedIndividual>
+    </kuliner:berasalDari>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#Tinutuan">
+    <rdf:type rdf:resource="http://example.org/kulinermanado#MakananUtama"/>
+    <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tinutuan (Bubur Manado)</kuliner:nama>
+    <kuliner:deskripsi rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Bubur beras dengan labu kuning, jagung, dan sayuran hijau.</kuliner:deskripsi>
+    <kuliner:waktuMasakMenit rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">60</kuliner:waktuMasakMenit>
+    <kuliner:tingkatPedas rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</kuliner:tingkatPedas>
+    <kuliner:hargaPerkiraan rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">20000</kuliner:hargaPerkiraan>
+    <kuliner:mengandung rdf:resource="http://example.org/kulinermanado#Beras"/>
+    <kuliner:mengandung>
+      <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#LabuKuning">
+        <rdf:type rdf:resource="http://example.org/kulinermanado#Sayuran"/>
+        <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Labu kuning</kuliner:nama>
+      </owl:NamedIndividual>
+    </kuliner:mengandung>
+    <kuliner:mengandung>
+      <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#Jagung">
+        <rdf:type rdf:resource="http://example.org/kulinermanado#BahanPokok"/>
+        <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Jagung</kuliner:nama>
+      </owl:NamedIndividual>
+    </kuliner:mengandung>
+    <kuliner:mengandung>
+      <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#Kangkung">
+        <rdf:type rdf:resource="http://example.org/kulinermanado#Sayuran"/>
+        <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Kangkung</kuliner:nama>
+      </owl:NamedIndividual>
+    </kuliner:mengandung>
+    <kuliner:mengandung>
+      <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#Bayam">
+        <rdf:type rdf:resource="http://example.org/kulinermanado#Sayuran"/>
+        <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Bayam</kuliner:nama>
+      </owl:NamedIndividual>
+    </kuliner:mengandung>
+    <kuliner:mengandung>
+      <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#DaunGedi">
+        <rdf:type rdf:resource="http://example.org/kulinermanado#Sayuran"/>
+        <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Daun gedi</kuliner:nama>
+      </owl:NamedIndividual>
+    </kuliner:mengandung>
+    <kuliner:mengandung>
+      <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#Kemangi">
+        <rdf:type rdf:resource="http://example.org/kulinermanado#Rempah"/>
+        <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Kemangi</kuliner:nama>
+      </owl:NamedIndividual>
+    </kuliner:mengandung>
+    <kuliner:dimasakDengan rdf:resource="http://example.org/kulinermanado#Direbus"/>
+    <kuliner:berasalDari rdf:resource="http://example.org/kulinermanado#KotaManado"/>
+    <kuliner:cocokDisajikanDengan>
+      <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#SambalRoa">
+        <rdf:type rdf:resource="http://example.org/kulinermanado#BahanOlahan"/>
+        <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sambal roa</kuliner:nama>
+        <kuliner:mengandung rdf:resource="http://example.org/kulinermanado#IkanRoa"/>
+        <kuliner:mengandung rdf:resource="http://example.org/kulinermanado#CabaiRawit"/>
+        <kuliner:mengandung rdf:resource="http://example.org/kulinermanado#BawangMerah"/>
+        <kuliner:mengandung rdf:resource="http://example.org/kulinermanado#BawangPutih"/>
+      </owl:NamedIndividual>
+    </kuliner:cocokDisajikanDengan>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#Saraba">
+    <rdf:type rdf:resource="http://example.org/kulinermanado#Minuman"/>
+    <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Saraba</kuliner:nama>
+    <kuliner:deskripsi rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Minuman hangat jahe, gula aren, dan santan.</kuliner:deskripsi>
+    <kuliner:waktuMasakMenit rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">20</kuliner:waktuMasakMenit>
+    <kuliner:tingkatPedas rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</kuliner:tingkatPedas>
+    <kuliner:hargaPerkiraan rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10000</kuliner:hargaPerkiraan>
+    <kuliner:mengandung>
+      <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#Jahe">
+        <rdf:type rdf:resource="http://example.org/kulinermanado#Rempah"/>
+        <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Jahe</kuliner:nama>
+      </owl:NamedIndividual>
+    </kuliner:mengandung>
+    <kuliner:mengandung>
+      <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#GulaAren">
+        <rdf:type rdf:resource="http://example.org/kulinermanado#BahanPokok"/>
+        <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Gula aren</kuliner:nama>
+      </owl:NamedIndividual>
+    </kuliner:mengandung>
+    <kuliner:mengandung rdf:resource="http://example.org/kulinermanado#Santan"/>
+    <kuliner:dimasakDengan rdf:resource="http://example.org/kulinermanado#Direbus"/>
+    <kuliner:berasalDari rdf:resource="http://example.org/kulinermanado#KotaManado"/>
+    <kuliner:cocokDisajikanDengan>
+      <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#Panada">
+        <rdf:type rdf:resource="http://example.org/kulinermanado#Kudapan"/>
+        <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Panada</kuliner:nama>
+        <kuliner:deskripsi rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Roti goreng berisi ikan cakalang berbumbu rica.</kuliner:deskripsi>
+        <kuliner:waktuMasakMenit rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">60</kuliner:waktuMasakMenit>
+        <kuliner:tingkatPedas rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</kuliner:tingkatPedas>
+        <kuliner:hargaPerkiraan rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5000</kuliner:hargaPerkiraan>
+        <kuliner:mengandung rdf:resource="http://example.org/kulinermanado#TepungTerigu"/>
+        <kuliner:mengandung rdf:resource="http://example.org/kulinermanado#IkanCakalang"/>
+        <kuliner:mengandung rdf:resource="http://example.org/kulinermanado#BumbuRica"/>
+        <kuliner:dimasakDengan rdf:resource="http://example.org/kulinermanado#Digoreng"/>
+        <kuliner:berasalDari rdf:resource="http://example.org/kulinermanado#KotaManado"/>
+      </owl:NamedIndividual>
+    </kuliner:cocokDisajikanDengan>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#EsBrenebon">
+    <rdf:type rdf:resource="http://example.org/kulinermanado#Minuman"/>
+    <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Es brenebon</kuliner:nama>
+    <kuliner:deskripsi rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Es kacang merah dengan santan dan gula aren.</kuliner:deskripsi>
+    <kuliner:waktuMasakMenit rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">90</kuliner:waktuMasakMenit>
+    <kuliner:tingkatPedas rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</kuliner:tingkatPedas>
+    <kuliner:hargaPerkiraan rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">15000</kuliner:hargaPerkiraan>
+    <kuliner:mengandung rdf:resource="http://example.org/kulinermanado#KacangMerah"/>
+    <kuliner:mengandung rdf:resource="http://example.org/kulinermanado#Santan"/>
+    <kuliner:mengandung rdf:resource="http://example.org/kulinermanado#GulaAren"/>
+    <kuliner:dimasakDengan rdf:resource="http://example.org/kulinermanado#Direbus"/>
+    <kuliner:berasalDari rdf:resource="http://example.org/kulinermanado#KotaManado"/>
+    <kuliner:cocokDisajikanDengan>
+      <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#Klappertaart">
+        <rdf:type rdf:resource="http://example.org/kulinermanado#Kudapan"/>
+        <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Klappertaart</kuliner:nama>
+        <kuliner:deskripsi rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Kue kelapa muda panggang peninggalan pengaruh Belanda.</kuliner:deskripsi>
+        <kuliner:waktuMasakMenit rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">60</kuliner:waktuMasakMenit>
+        <kuliner:tingkatPedas rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</kuliner:tingkatPedas>
+        <kuliner:hargaPerkiraan rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">25000</kuliner:hargaPerkiraan>
+        <kuliner:mengandung rdf:resource="http://example.org/kulinermanado#Kelapa"/>
+        <kuliner:mengandung rdf:resource="http://example.org/kulinermanado#TepungTerigu"/>
+        <kuliner:mengandung rdf:resource="http://example.org/kulinermanado#Susu"/>
+        <kuliner:dimasakDengan rdf:resource="http://example.org/kulinermanado#Dipanggang"/>
+        <kuliner:berasalDari rdf:resource="http://example.org/kulinermanado#KotaManado"/>
+      </owl:NamedIndividual>
+    </kuliner:cocokDisajikanDengan>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#AyamWokuBelanga">
+    <rdf:type rdf:resource="http://example.org/kulinermanado#MakananUtama"/>
+    <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ayam woku belanga</kuliner:nama>
+    <kuliner:deskripsi rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ayam dimasak dengan bumbu woku kuning yang harum daun-daunan.</kuliner:deskripsi>
+    <kuliner:waktuMasakMenit rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">50</kuliner:waktuMasakMenit>
+    <kuliner:tingkatPedas rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</kuliner:tingkatPedas>
+    <kuliner:hargaPerkiraan rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">40000</kuliner:hargaPerkiraan>
+    <kuliner:mengandung>
+      <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#Ayam">
+        <rdf:type rdf:resource="http://example.org/kulinermanado#Unggas"/>
+        <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ayam</kuliner:nama>
+      </owl:NamedIndividual>
+    </kuliner:mengandung>
+    <kuliner:mengandung>
+      <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#BumbuWoku">
+        <rdf:type rdf:resource="http://example.org/kulinermanado#BahanOlahan"/>
+        <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Bumbu woku</kuliner:nama>
+        <kuliner:mengandung rdf:resource="http://example.org/kulinermanado#Kunyit"/>
+        <kuliner:mengandung rdf:resource="http://example.org/kulinermanado#Jahe"/>
+        <kuliner:mengandung rdf:resource="http://example.org/kulinermanado#Serai"/>
+        <kuliner:mengandung rdf:resource="http://example.org/kulinermanado#DaunJeruk"/>
+        <kuliner:mengandung rdf:resource="http://example.org/kulinermanado#Kemangi"/>
+        <kuliner:mengandung rdf:resource="http://example.org/kulinermanado#CabaiRawit"/>
+        <kuliner:mengandung rdf:resource="http://example.org/kulinermanado#Tomat"/>
+      </owl:NamedIndividual>
+    </kuliner:mengandung>
+    <kuliner:dimasakDengan>
+      <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#Ditumis">
+        <rdf:type rdf:resource="http://example.org/kulinermanado#TeknikMasak"/>
+        <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ditumis</kuliner:nama>
+      </owl:NamedIndividual>
+    </kuliner:dimasakDengan>
+    <kuliner:berasalDari rdf:resource="http://example.org/kulinermanado#KabupatenMinahasa"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#IkanBakarDabuDabu">
+    <rdf:type rdf:resource="http://example.org/kulinermanado#MakananUtama"/>
+    <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ikan bakar dabu-dabu</kuliner:nama>
+    <kuliner:deskripsi rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ikan kakap bakar disiram sambal dabu-dabu segar.</kuliner:deskripsi>
+    <kuliner:waktuMasakMenit rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">40</kuliner:waktuMasakMenit>
+    <kuliner:tingkatPedas rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</kuliner:tingkatPedas>
+    <kuliner:hargaPerkiraan rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">45000</kuliner:hargaPerkiraan>
+    <kuliner:mengandung>
+      <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#IkanKakap">
+        <rdf:type rdf:resource="http://example.org/kulinermanado#Ikan"/>
+        <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ikan kakap</kuliner:nama>
+        <kuliner:dapatDigantiDengan rdf:resource="http://example.org/kulinermanado#IkanTuna"/>
+      </owl:NamedIndividual>
+    </kuliner:mengandung>
+    <kuliner:mengandung>
+      <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#DabuDabu">
+        <rdf:type rdf:resource="http://example.org/kulinermanado#BahanOlahan"/>
+        <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Dabu-dabu</kuliner:nama>
+        <kuliner:mengandung rdf:resource="http://example.org/kulinermanado#CabaiRawit"/>
+        <kuliner:mengandung rdf:resource="http://example.org/kulinermanado#Tomat"/>
+        <kuliner:mengandung rdf:resource="http://example.org/kulinermanado#BawangMerah"/>
+        <kuliner:mengandung rdf:resource="http://example.org/kulinermanado#LemonCui"/>
+      </owl:NamedIndividual>
+    </kuliner:mengandung>
+    <kuliner:dimasakDengan>
+      <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#Dibakar">
+        <rdf:type rdf:resource="http://example.org/kulinermanado#TeknikMasak"/>
+        <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Dibakar</kuliner:nama>
+      </owl:NamedIndividual>
+    </kuliner:dimasakDengan>
+    <kuliner:berasalDari>
+      <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#KotaBitung">
+        <rdf:type rdf:resource="http://example.org/kulinermanado#Kota"/>
+        <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Kota Bitung</kuliner:nama>
+      </owl:NamedIndividual>
+    </kuliner:berasalDari>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#MieCakalang">
+    <rdf:type rdf:resource="http://example.org/kulinermanado#MakananUtama"/>
+    <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mie cakalang</kuliner:nama>
+    <kuliner:deskripsi rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mie kuah dengan suwiran cakalang fufu.</kuliner:deskripsi>
+    <kuliner:waktuMasakMenit rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">25</kuliner:waktuMasakMenit>
+    <kuliner:tingkatPedas rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</kuliner:tingkatPedas>
+    <kuliner:hargaPerkiraan rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">25000</kuliner:hargaPerkiraan>
+    <kuliner:mengandung>
+      <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#MieKuning">
+        <rdf:type rdf:resource="http://example.org/kulinermanado#BahanPokok"/>
+        <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mie kuning</kuliner:nama>
+      </owl:NamedIndividual>
+    </kuliner:mengandung>
+    <kuliner:mengandung rdf:resource="http://example.org/kulinermanado#CakalangFufu"/>
+    <kuliner:mengandung>
+      <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#BawangPutih">
+        <rdf:type rdf:resource="http://example.org/kulinermanado#Rempah"/>
+        <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Bawang putih</kuliner:nama>
+      </owl:NamedIndividual>
+    </kuliner:mengandung>
+    <kuliner:dimasakDengan rdf:resource="http://example.org/kulinermanado#Direbus"/>
+    <kuliner:berasalDari rdf:resource="http://example.org/kulinermanado#KotaManado"/>
+  </owl:NamedIndividual>
+  <owl:ObjectProperty rdf:about="http://example.org/kulinermanado#memilikiKulinerKhas">
+    <rdfs:domain rdf:resource="http://example.org/kulinermanado#Daerah"/>
+    <rdfs:range rdf:resource="http://example.org/kulinermanado#Resep"/>
+    <rdfs:label xml:lang="id">memiliki kuliner khas</rdfs:label>
+    <rdfs:comment xml:lang="id">Invers dari berasalDari.</rdfs:comment>
+    <owl:inverseOf>
+      <owl:ObjectProperty rdf:about="http://example.org/kulinermanado#berasalDari">
+        <rdfs:domain rdf:resource="http://example.org/kulinermanado#Resep"/>
+        <rdfs:range rdf:resource="http://example.org/kulinermanado#Daerah"/>
+        <rdfs:label xml:lang="id">berasal dari</rdfs:label>
+        <rdfs:comment xml:lang="id">Daerah asal sebuah resep.</rdfs:comment>
+      </owl:ObjectProperty>
+    </owl:inverseOf>
+  </owl:ObjectProperty>
+  <owl:Ontology rdf:about="http://example.org/kulinermanado">
+    <rdfs:label xml:lang="id">Ontologi Kuliner Manado</rdfs:label>
+    <rdfs:comment xml:lang="id">Ontologi resep, bahan, teknik masak, dan daerah asal kuliner khas Manado. Proyek UAS Semantic Web Kelompok 2, Teknik Informatika UNSRAT 2026.</rdfs:comment>
+    <owl:versionInfo>0.1-rancangan</owl:versionInfo>
+  </owl:Ontology>
+  <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#Lalampa">
+    <rdf:type rdf:resource="http://example.org/kulinermanado#Kudapan"/>
+    <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Lalampa</kuliner:nama>
+    <kuliner:deskripsi rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ketan berisi cakalang dibungkus daun pisang lalu dibakar.</kuliner:deskripsi>
+    <kuliner:waktuMasakMenit rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">70</kuliner:waktuMasakMenit>
+    <kuliner:tingkatPedas rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</kuliner:tingkatPedas>
+    <kuliner:hargaPerkiraan rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5000</kuliner:hargaPerkiraan>
+    <kuliner:mengandung>
+      <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#KetanPutih">
+        <rdf:type rdf:resource="http://example.org/kulinermanado#BahanPokok"/>
+        <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ketan putih</kuliner:nama>
+      </owl:NamedIndividual>
+    </kuliner:mengandung>
+    <kuliner:mengandung rdf:resource="http://example.org/kulinermanado#Santan"/>
+    <kuliner:mengandung rdf:resource="http://example.org/kulinermanado#CakalangFufu"/>
+    <kuliner:dimasakDengan rdf:resource="http://example.org/kulinermanado#Dibakar"/>
+    <kuliner:berasalDari rdf:resource="http://example.org/kulinermanado#KabupatenMinahasa"/>
+  </owl:NamedIndividual>
+  <owl:ObjectProperty rdf:about="http://example.org/kulinermanado#digunakanDalam">
+    <rdfs:domain rdf:resource="http://example.org/kulinermanado#Bahan"/>
+    <rdfs:range rdf:resource="http://example.org/kulinermanado#ItemKuliner"/>
+    <rdfs:label xml:lang="id">digunakan dalam</rdfs:label>
+    <rdfs:comment xml:lang="id">Invers dari mengandung.</rdfs:comment>
+    <owl:inverseOf>
+      <owl:ObjectProperty rdf:about="http://example.org/kulinermanado#mengandung">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+        <rdfs:domain rdf:resource="http://example.org/kulinermanado#ItemKuliner"/>
+        <rdfs:range rdf:resource="http://example.org/kulinermanado#Bahan"/>
+        <rdfs:label xml:lang="id">mengandung</rdfs:label>
+        <rdfs:comment xml:lang="id">Item kuliner tersusun dari bahan. TRANSITIF: jika A mengandung B dan B mengandung C, maka A mengandung C.</rdfs:comment>
+      </owl:ObjectProperty>
+    </owl:inverseOf>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#CakalangRicaRica">
+    <rdf:type rdf:resource="http://example.org/kulinermanado#MakananUtama"/>
+    <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Cakalang rica-rica</kuliner:nama>
+    <kuliner:deskripsi rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Cakalang fufu suwir ditumis bumbu rica yang pedas.</kuliner:deskripsi>
+    <kuliner:waktuMasakMenit rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">30</kuliner:waktuMasakMenit>
+    <kuliner:tingkatPedas rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</kuliner:tingkatPedas>
+    <kuliner:hargaPerkiraan rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">35000</kuliner:hargaPerkiraan>
+    <kuliner:mengandung rdf:resource="http://example.org/kulinermanado#CakalangFufu"/>
+    <kuliner:mengandung>
+      <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#BumbuRica">
+        <rdf:type rdf:resource="http://example.org/kulinermanado#BahanOlahan"/>
+        <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Bumbu rica</kuliner:nama>
+        <kuliner:mengandung rdf:resource="http://example.org/kulinermanado#CabaiRawit"/>
+        <kuliner:mengandung rdf:resource="http://example.org/kulinermanado#BawangMerah"/>
+        <kuliner:mengandung rdf:resource="http://example.org/kulinermanado#BawangPutih"/>
+        <kuliner:mengandung rdf:resource="http://example.org/kulinermanado#Jahe"/>
+      </owl:NamedIndividual>
+    </kuliner:mengandung>
+    <kuliner:dimasakDengan rdf:resource="http://example.org/kulinermanado#Ditumis"/>
+    <kuliner:berasalDari rdf:resource="http://example.org/kulinermanado#KotaBitung"/>
+  </owl:NamedIndividual>
+  <owl:ObjectProperty rdf:about="http://example.org/kulinermanado#cocokDisajikanDengan">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/kulinermanado#ItemKuliner"/>
+    <rdfs:range rdf:resource="http://example.org/kulinermanado#ItemKuliner"/>
+    <rdfs:label xml:lang="id">cocok disajikan dengan</rdfs:label>
+    <rdfs:comment xml:lang="id">Pasangan sajian yang lazim (SIMETRIS).</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://example.org/kulinermanado#dapatDigantiDengan">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/kulinermanado#Bahan"/>
+    <rdfs:range rdf:resource="http://example.org/kulinermanado#Bahan"/>
+    <rdfs:label xml:lang="id">dapat diganti dengan</rdfs:label>
+    <rdfs:comment xml:lang="id">Bahan pengganti yang setara (SIMETRIS).</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#PisangGorohoGoreng">
+    <rdf:type rdf:resource="http://example.org/kulinermanado#Kudapan"/>
+    <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pisang goroho goreng</kuliner:nama>
+    <kuliner:deskripsi rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pisang goroho iris tipis yang digoreng renyah.</kuliner:deskripsi>
+    <kuliner:waktuMasakMenit rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">20</kuliner:waktuMasakMenit>
+    <kuliner:tingkatPedas rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</kuliner:tingkatPedas>
+    <kuliner:hargaPerkiraan rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10000</kuliner:hargaPerkiraan>
+    <kuliner:mengandung>
+      <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#PisangGoroho">
+        <rdf:type rdf:resource="http://example.org/kulinermanado#BahanPokok"/>
+        <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pisang goroho</kuliner:nama>
+      </owl:NamedIndividual>
+    </kuliner:mengandung>
+    <kuliner:dimasakDengan>
+      <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#Digoreng">
+        <rdf:type rdf:resource="http://example.org/kulinermanado#TeknikMasak"/>
+        <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Digoreng</kuliner:nama>
+      </owl:NamedIndividual>
+    </kuliner:dimasakDengan>
+    <kuliner:berasalDari rdf:resource="http://example.org/kulinermanado#KotaManado"/>
+    <kuliner:cocokDisajikanDengan rdf:resource="http://example.org/kulinermanado#SambalRoa"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#NasiJaha">
+    <rdf:type rdf:resource="http://example.org/kulinermanado#Kudapan"/>
+    <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Nasi jaha</kuliner:nama>
+    <kuliner:deskripsi rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ketan santan berbumbu jahe yang dimasak dalam bambu.</kuliner:deskripsi>
+    <kuliner:waktuMasakMenit rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">120</kuliner:waktuMasakMenit>
+    <kuliner:tingkatPedas rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</kuliner:tingkatPedas>
+    <kuliner:hargaPerkiraan rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">15000</kuliner:hargaPerkiraan>
+    <kuliner:mengandung rdf:resource="http://example.org/kulinermanado#KetanPutih"/>
+    <kuliner:mengandung rdf:resource="http://example.org/kulinermanado#Santan"/>
+    <kuliner:mengandung rdf:resource="http://example.org/kulinermanado#Jahe"/>
+    <kuliner:dimasakDengan>
+      <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#DimasakDalamBambu">
+        <rdf:type rdf:resource="http://example.org/kulinermanado#TeknikMasak"/>
+        <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Dimasak dalam bambu</kuliner:nama>
+      </owl:NamedIndividual>
+    </kuliner:dimasakDengan>
+    <kuliner:berasalDari rdf:resource="http://example.org/kulinermanado#KabupatenMinahasa"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#IkanKuahAsam">
+    <rdf:type rdf:resource="http://example.org/kulinermanado#MakananUtama"/>
+    <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ikan kuah asam</kuliner:nama>
+    <kuliner:deskripsi rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ikan tuna berkuah bening asam segar.</kuliner:deskripsi>
+    <kuliner:waktuMasakMenit rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">35</kuliner:waktuMasakMenit>
+    <kuliner:tingkatPedas rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</kuliner:tingkatPedas>
+    <kuliner:hargaPerkiraan rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">35000</kuliner:hargaPerkiraan>
+    <kuliner:mengandung>
+      <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#IkanTuna">
+        <rdf:type rdf:resource="http://example.org/kulinermanado#Ikan"/>
+        <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ikan tuna</kuliner:nama>
+      </owl:NamedIndividual>
+    </kuliner:mengandung>
+    <kuliner:mengandung rdf:resource="http://example.org/kulinermanado#Tomat"/>
+    <kuliner:mengandung rdf:resource="http://example.org/kulinermanado#Kemangi"/>
+    <kuliner:mengandung>
+      <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#Serai">
+        <rdf:type rdf:resource="http://example.org/kulinermanado#Rempah"/>
+        <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Serai</kuliner:nama>
+      </owl:NamedIndividual>
+    </kuliner:mengandung>
+    <kuliner:mengandung>
+      <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#CabaiRawit">
+        <rdf:type rdf:resource="http://example.org/kulinermanado#Rempah"/>
+        <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Cabai rawit</kuliner:nama>
+      </owl:NamedIndividual>
+    </kuliner:mengandung>
+    <kuliner:dimasakDengan rdf:resource="http://example.org/kulinermanado#Direbus"/>
+    <kuliner:berasalDari rdf:resource="http://example.org/kulinermanado#KotaBitung"/>
+  </owl:NamedIndividual>
+  <owl:DatatypeProperty rdf:about="http://example.org/kulinermanado#deskripsi">
+    <rdfs:domain rdf:resource="http://example.org/kulinermanado#Resep"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="id">deskripsi</rdfs:label>
+    <rdfs:comment xml:lang="id">Keterangan singkat sebuah resep.</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://example.org/kulinermanado#waktuMasakMenit">
+    <rdfs:domain rdf:resource="http://example.org/kulinermanado#Resep"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="id">waktu masak (menit)</rdfs:label>
+    <rdfs:comment xml:lang="id">Perkiraan lama memasak dalam menit.</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://example.org/kulinermanado#nama">
+    <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="id">nama</rdfs:label>
+    <rdfs:comment xml:lang="id">Nama tampilan entitas (wajib untuk semua individu).</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://example.org/kulinermanado#hargaPerkiraan">
+    <rdfs:domain rdf:resource="http://example.org/kulinermanado#Resep"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="id">harga perkiraan (Rp)</rdfs:label>
+    <rdfs:comment xml:lang="id">Perkiraan harga per porsi dalam rupiah.</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://example.org/kulinermanado#tingkatPedas">
+    <rdfs:domain rdf:resource="http://example.org/kulinermanado#Resep"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="id">tingkat pedas</rdfs:label>
+    <rdfs:comment xml:lang="id">Skala 0 (tidak pedas) sampai 5 (sangat pedas).</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="http://example.org/kulinermanado#diterapkanPada">
+    <rdfs:domain rdf:resource="http://example.org/kulinermanado#TeknikMasak"/>
+    <rdfs:range rdf:resource="http://example.org/kulinermanado#Resep"/>
+    <rdfs:label xml:lang="id">diterapkan pada</rdfs:label>
+    <rdfs:comment xml:lang="id">Invers dari dimasakDengan.</rdfs:comment>
+    <owl:inverseOf>
+      <owl:ObjectProperty rdf:about="http://example.org/kulinermanado#dimasakDengan">
+        <rdfs:domain rdf:resource="http://example.org/kulinermanado#Resep"/>
+        <rdfs:range rdf:resource="http://example.org/kulinermanado#TeknikMasak"/>
+        <rdfs:label xml:lang="id">dimasak dengan</rdfs:label>
+        <rdfs:comment xml:lang="id">Teknik masak utama sebuah resep.</rdfs:comment>
+      </owl:ObjectProperty>
+    </owl:inverseOf>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="http://example.org/kulinermanado#Ikan">
+    <rdfs:label xml:lang="id">Ikan</rdfs:label>
+    <rdfs:comment xml:lang="id">Ikan laut yang umum dipakai dalam masakan Manado.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/kulinermanado#BahanHewani"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://example.org/kulinermanado#Sayuran">
+    <rdfs:label xml:lang="id">Sayuran</rdfs:label>
+    <rdfs:comment xml:lang="id">Sayuran daun, buah, atau umbi.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/kulinermanado#BahanNabati"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://example.org/kulinermanado#Resep">
+    <rdfs:label xml:lang="id">Resep</rdfs:label>
+    <rdfs:comment xml:lang="id">Hidangan khas Manado yang siap disajikan.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/kulinermanado#ItemKuliner"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://example.org/kulinermanado#Minuman">
+    <rdfs:label xml:lang="id">Minuman</rdfs:label>
+    <rdfs:comment xml:lang="id">Minuman tradisional khas Manado.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/kulinermanado#Resep"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://example.org/kulinermanado#Daerah">
+    <rdfs:label xml:lang="id">Daerah</rdfs:label>
+    <rdfs:comment xml:lang="id">Daerah asal kuliner di Sulawesi Utara.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="http://example.org/kulinermanado#Kota">
+    <rdfs:label xml:lang="id">Kota</rdfs:label>
+    <rdfs:comment xml:lang="id">Daerah berstatus kota.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/kulinermanado#Daerah"/>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#Kelapa">
+    <rdf:type rdf:resource="http://example.org/kulinermanado#BahanPokok"/>
+    <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Kelapa</kuliner:nama>
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="http://example.org/kulinermanado#Kabupaten">
+    <rdfs:label xml:lang="id">Kabupaten</rdfs:label>
+    <rdfs:comment xml:lang="id">Daerah berstatus kabupaten.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/kulinermanado#Daerah"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://example.org/kulinermanado#Rempah">
+    <rdfs:label xml:lang="id">Rempah</rdfs:label>
+    <rdfs:comment xml:lang="id">Rempah dan bumbu segar pemberi rasa dan aroma.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/kulinermanado#BahanNabati"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://example.org/kulinermanado#Bahan">
+    <rdfs:label xml:lang="id">Bahan</rdfs:label>
+    <rdfs:comment xml:lang="id">Bahan yang digunakan untuk membuat resep.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/kulinermanado#ItemKuliner"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://example.org/kulinermanado#BahanNabati">
+    <rdfs:label xml:lang="id">Bahan Nabati</rdfs:label>
+    <rdfs:comment xml:lang="id">Bahan yang berasal dari tumbuhan.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/kulinermanado#Bahan"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://example.org/kulinermanado#ItemKuliner">
+    <rdfs:label xml:lang="id">Item Kuliner</rdfs:label>
+    <rdfs:comment xml:lang="id">Segala sesuatu yang dapat tersusun dari bahan: resep maupun bahan olahan.</rdfs:comment>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#IkanRoa">
+    <rdf:type rdf:resource="http://example.org/kulinermanado#Ikan"/>
+    <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ikan roa</kuliner:nama>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#Susu">
+    <rdf:type rdf:resource="http://example.org/kulinermanado#BahanHewani"/>
+    <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Susu</kuliner:nama>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#Dipanggang">
+    <rdf:type rdf:resource="http://example.org/kulinermanado#TeknikMasak"/>
+    <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Dipanggang</kuliner:nama>
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="http://example.org/kulinermanado#Unggas">
+    <rdfs:label xml:lang="id">Unggas</rdfs:label>
+    <rdfs:comment xml:lang="id">Daging unggas.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/kulinermanado#BahanHewani"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://example.org/kulinermanado#MakananUtama">
+    <rdfs:label xml:lang="id">Makanan Utama</rdfs:label>
+    <rdfs:comment xml:lang="id">Hidangan berat yang biasa disantap sebagai menu utama.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/kulinermanado#Resep"/>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#DaunJeruk">
+    <rdf:type rdf:resource="http://example.org/kulinermanado#Rempah"/>
+    <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Daun jeruk</kuliner:nama>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#TepungTerigu">
+    <rdf:type rdf:resource="http://example.org/kulinermanado#BahanPokok"/>
+    <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tepung terigu</kuliner:nama>
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="http://example.org/kulinermanado#TeknikMasak">
+    <rdfs:label xml:lang="id">Teknik Masak</rdfs:label>
+    <rdfs:comment xml:lang="id">Cara utama mengolah sebuah resep.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="http://example.org/kulinermanado#BahanHewani">
+    <rdfs:label xml:lang="id">Bahan Hewani</rdfs:label>
+    <rdfs:comment xml:lang="id">Bahan yang berasal dari hewan.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/kulinermanado#Bahan"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://example.org/kulinermanado#BahanOlahan">
+    <rdfs:label xml:lang="id">Bahan Olahan</rdfs:label>
+    <rdfs:comment xml:lang="id">Bahan setengah jadi (sambal, bumbu dasar, ikan asap) yang tersusun dari bahan lain.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/kulinermanado#Bahan"/>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#LemonCui">
+    <rdf:type rdf:resource="http://example.org/kulinermanado#Rempah"/>
+    <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Lemon cui</kuliner:nama>
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="http://example.org/kulinermanado#Kudapan">
+    <rdfs:label xml:lang="id">Kudapan</rdfs:label>
+    <rdfs:comment xml:lang="id">Makanan ringan atau kue tradisional.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/kulinermanado#Resep"/>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="http://example.org/kulinermanado#IkanCakalang">
+    <rdf:type rdf:resource="http://example.org/kulinermanado#Ikan"/>
+    <kuliner:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ikan cakalang</kuliner:nama>
+    <kuliner:dapatDigantiDengan rdf:resource="http://example.org/kulinermanado#IkanTuna"/>
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="http://example.org/kulinermanado#BahanPokok">
+    <rdfs:label xml:lang="id">Bahan Pokok</rdfs:label>
+    <rdfs:comment xml:lang="id">Sumber karbohidrat atau bahan dasar (beras, jagung, tepung, dll.).</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/kulinermanado#BahanNabati"/>
+  </owl:Class>
+</rdf:RDF>
