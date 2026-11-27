@@ -1,0 +1,56 @@
+{# Makro tampilan bersama (pemilik: Gibran).
+   Pakai di template lain:  {% import "_macros.html" as m %}
+
+   m.nilai(term)            -> tautan ke /entitas/<id> untuk IRI domain, teks biasa untuk literal
+   m.lencana(inferensi)     -> lencana "eksplisit" / "inferensi"
+   m.tabel(hasil)           -> tabel dari core.sparql.Hasil (semua kolom)
+   m.daftar(hasil, kolom)   -> daftar <ul> dari satu kolom
+   m.kotak_kueri(hasil)     -> kotak "SPARQL yang dijalankan" (WAJIB di setiap halaman hasil)
+#}
+
+{% macro nilai(term) -%}
+  {%- if term is none -%}<span class="muted">&ndash;</span>
+  {%- elif term | is_domain -%}<a href="{{ url_for('utama.entitas', nama=term | id) }}">{{ term | label }}</a>
+  {%- elif term.startswith('http') -%}<a href="{{ term }}" target="_blank" rel="noopener">{{ term }}</a>
+  {%- else -%}{{ term }}
+  {%- endif -%}
+{%- endmacro %}
+
+{% macro lencana(inferensi) -%}
+  {%- if inferensi -%}<span class="badge badge-inf" title="Hasil reasoning OWL 2 RL">inferensi</span>
+  {%- else -%}<span class="badge badge-eks" title="Tertulis di file .owl">eksplisit</span>
+  {%- endif -%}
+{%- endmacro %}
+
+{% macro tabel(hasil) -%}
+  {% if hasil.baris %}
+  <table class="tabel">
+    <thead><tr>{% for k in hasil.kolom %}<th>{{ k }}</th>{% endfor %}</tr></thead>
+    <tbody>
+    {% for b in hasil.baris %}
+      <tr>{% for k in hasil.kolom %}<td>{{ nilai(b[k]) }}</td>{% endfor %}</tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <p class="muted">{{ hasil.baris | length }} baris</p>
+  {% else %}
+  <p class="empty">Tidak ada hasil.</p>
+  {% endif %}
+{%- endmacro %}
+
+{% macro daftar(hasil, kolom) -%}
+  {% if hasil.baris %}
+  <ul class="result-list">
+    {% for b in hasil.baris %}<li>{{ nilai(b[kolom]) }}</li>{% endfor %}
+  </ul>
+  {% else %}
+  <p class="empty">Tidak ada hasil.</p>
+  {% endif %}
+{%- endmacro %}
+
+{% macro kotak_kueri(hasil, judul="SPARQL yang dijalankan") -%}
+  <div class="query-box">
+    <h3>{{ judul }} <small class="muted">({{ hasil.kueri.nama }}.rq)</small></h3>
+    <pre>{{ hasil.tampilan }}</pre>
+  </div>
+{%- endmacro %}

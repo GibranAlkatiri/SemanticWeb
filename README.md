@@ -1,63 +1,55 @@
-# Starter Project Semantic Web and Ontology Topic
+# Kuliner Manado: Aplikasi Web Semantik
 
-This is a starter project for the Ontology and Semantic Web Topic in the Special Topics in Informatics course in the Informatics Engineering Study Program, Sam Ratulangi University.
+Proyek UAS mata kuliah **Semantic Web**, Program Studi Teknik Informatika, Universitas Sam Ratulangi, 2026. **Kelompok 2.**
 
-Topic by: Dirko G. S. Ruindungan, S.T., M.Eng.
+Aplikasi ini memodelkan resep, bahan, teknik masak, dan daerah asal kuliner khas Manado sebagai ontologi OWL. Reasoning OWL 2 RL dijalankan untuk menurunkan fakta baru, dan hasil kueri SPARQL disajikan lewat web. Contohnya: *Nasi jaha* tidak pernah ditulis "mengandung kelapa". Tetapi karena nasi jaha mengandung santan dan santan mengandung kelapa, reasoner menyimpulkannya lewat sifat transitif `mengandung`.
 
-This app read `.owl` file from Protégé.
+> Status: **landasan (v0.1)**. README ini dilengkapi menjelang pengumpulan; isinya akan sama dengan laporan.
 
-[Download Protégé](https://protege.stanford.edu/software.php#desktop-protege) (Gunakan Versi Terakhir / 5.5.0 / 5.0.0 / 4.3)
+## Anggota dan peran
 
-## Fitur
-1. Cari mata kuliah berdasarkan dosen
-2. Lihat prasyarat mata kuliah (langsung)
-3. **✨ Lihat prasyarat hasil penalaran / Inferred (langsung & tidak langsung)**
-4. Lihat daftar mata kuliah berdasarkan semester
-5. Menampilkan query SPARQL yang dijalankan
+| Nama | NIM | Peran |
+|---|---|---|
+| M. Gibran Alkatiri | 220211060093 | Ketua/integrator, Ontology engineer |
+| Russell Imanuel Ruru | 220212060374 | Pengembang web |
+| Aldias Rezky Kumayas | 220211060349 | SPARQL & data, Dokumentasi & QA |
 
-## Struktur Folder
-- `app.py` : backend Flask
-- `demo_inference.py` : Skrip demonstrasi eksekusi penalaran (inferensi) OWL-RL
-- `data/academic_ontology_v1.owl` : file OWL utama yang memuat relasi dasar dan logika penalaran
-- `templates/` : halaman HTML
-- `static/style.css` : stylesheet
-- `requirements.txt` : dependensi Python (termasuk Flask, rdflib, dan owlrl)
+## Cara menjalankan
 
-## Cara Menjalankan
-1. Install dependensi:
-   ```bash
-   pip install -r requirements.txt
-   ```
-2. Jalankan aplikasi:
-   ```bash
-   python app.py
-   ```
-3. Buka browser ke:
-   ```bash
-   http://127.0.0.1:5000
-   ```
+```bash
+pip install -r requirements.txt
+python app.py
+# buka http://127.0.0.1:5000
+```
 
-## Mengganti dengan File OWL Hasil Protégé
-1. Ganti file `data/academic_ontology_v1.owl` dengan file OWL Anda.
-2. Periksa namespace di Protégé. Jika berbeda dari:
-   `http://example.org/akademik#`
-   maka ubah:
-   ```python
-   BASE = Namespace("http://example.org/akademik#")
-   ```
-   di `app.py`.
-3. Sesuaikan nama class dan property jika berbeda, misalnya:
-   - `Dosen`
-   - `MataKuliah`
-   - `mengampu`
-   - `memilikiPrasyarat`
-   - `ditawarkanPadaSemester`
+Jalankan tes: `pip install -r requirements-dev.txt && python -m pytest -q`
 
-## Catatan Penting
-- File OWL dari Protégé umumnya bisa langsung diparse oleh RDFLib.
-- Jika file Anda memakai format RDF/XML, RDFLib biasanya dapat mendeteksinya otomatis.
-- Jika struktur ontologi berubah, query SPARQL juga perlu ikut diperbarui.
+Ontologi dibangkitkan dari `ontologi/model.py`: `python ontologi/bangun.py` → `data/kuliner_manado.owl`.
 
-## Ide Pengembangan
-- Tambah route untuk mendemonstrasikan hasil *Inverse Property* di Web.
-- Ganti `owlrl` dengan antarmuka ke *reasoner* eksternal skala besar menggunakan Apache Jena Fuseki atau GraphDB.
+## Struktur
+
+| Path | Isi |
+|---|---|
+| `app.py`, `config.py` | Aplikasi Flask dan konfigurasi (namespace, path) |
+| `core/` | Muat graf, reasoning owlrl (di-cache), eksekusi SPARQL dengan `prepareQuery` + `initBindings` |
+| `routes/` | Route fitur, satu file per fitur, terdaftar otomatis |
+| `queries/` | Semua kueri SPARQL (`.rq`) |
+| `templates/`, `static/` | Tampilan |
+| `data/kuliner_manado.owl` | Ontologi (RDF/XML) |
+| `docs/` | Rancangan, pertanyaan kompetensi, laporan, screenshot |
+
+## Daftar fitur dan route
+
+Lihat [`docs/RANCANGAN.md`](docs/RANCANGAN.md) bagian 5 (diperbarui saat fitur selesai).
+
+## Kontribusi tim
+
+Aturan kerja (wajib dibaca, termasuk oleh alat AI): [`AGENTS.md`](AGENTS.md).
+Brief per anggota: [`docs/tugas/`](docs/tugas/).
+
+## Sumber dan atribusi
+
+- Dikembangkan dari starter project **starter_project_semanticweb_ontology** oleh
+  Dirko G. S. Ruindungan, S.T., M.Eng. (<https://github.com/dirkor/starter_project_semanticweb_ontology>).
+- Pustaka: Flask, RDFLib, OWL-RL (owlrl), pySHACL.
+- Penggunaan alat bantu AI dicatat di laporan sesuai kebijakan mata kuliah.

@@ -1,0 +1,5 @@
+# Semua pernyataan dengan entitas ?s sebagai subjek (dipakai halaman /entitas/<id>)
+SELECT ?p ?o WHERE {
+    ?s ?p ?o .
+}
+ORDER BY ?p ?o

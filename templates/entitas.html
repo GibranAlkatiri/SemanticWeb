@@ -1,0 +1,42 @@
+{# Detail entitas + tautan Linked Data (pemilik: Gibran) #}
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+{% block judul %}{{ s | label }} &middot; {{ APP_TITLE }}{% endblock %}
+{% block isi %}
+  <h1>{{ s | label }}</h1>
+  <p class="subtitle"><code>{{ s }}</code></p>
+
+  {% if tautan %}
+  <div class="info-box">
+    <strong>Linked Data:</strong>
+    {% for t in tautan %}<a href="{{ t }}" target="_blank" rel="noopener">{{ t }}</a>{% if not loop.last %} &middot; {% endif %}{% endfor %}
+  </div>
+  {% endif %}
+
+  <h2>Pernyataan tentang {{ s | label }}</h2>
+  {% if keluar %}
+  <table class="tabel">
+    <thead><tr><th>Properti</th><th>Nilai</th><th>Sumber</th></tr></thead>
+    <tbody>
+    {% for b in keluar %}
+      <tr class="{{ 'row-inf' if b.inferensi }}"><td>{{ b.p | id }}</td><td>{{ m.nilai(b.o) }}</td><td>{{ m.lencana(b.inferensi) }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<p class="empty">Tidak ada.</p>{% endif %}
+
+  <h2>Dirujuk oleh</h2>
+  {% if masuk %}
+  <table class="tabel">
+    <thead><tr><th>Entitas</th><th>Properti</th><th>Sumber</th></tr></thead>
+    <tbody>
+    {% for b in masuk %}
+      <tr class="{{ 'row-inf' if b.inferensi }}"><td>{{ m.nilai(b.s) }}</td><td>{{ b.p | id }}</td><td>{{ m.lencana(b.inferensi) }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<p class="empty">Tidak ada.</p>{% endif %}
+
+  {{ m.kotak_kueri(hasil_keluar, "SPARQL: pernyataan keluar") }}
+  {{ m.kotak_kueri(hasil_masuk, "SPARQL: pernyataan masuk") }}
+{% endblock %}

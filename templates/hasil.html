@@ -1,0 +1,13 @@
+{# Halaman hasil generik (pemilik: Gibran). Boleh dipakai semua route:
+   render_template("hasil.html", judul=..., keterangan=..., hasil=<core.sparql.Hasil>)
+   Butuh tampilan khusus? Buat template sendiri di folder milikmu dan extends "base.html". #}
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+{% block judul %}{{ judul }} &middot; {{ APP_TITLE }}{% endblock %}
+{% block isi %}
+  <h1>{{ judul }}</h1>
+  {% if keterangan %}<p class="subtitle">{{ keterangan }}</p>{% endif %}
+  <p class="muted">Dijalankan pada graf <strong>{{ 'dengan' if hasil.inferensi else 'tanpa' }}</strong> reasoning OWL 2 RL.</p>
+  {{ m.tabel(hasil) }}
+  {{ m.kotak_kueri(hasil) }}
+{% endblock %}

@@ -1,0 +1,24 @@
+{# Kerangka semua halaman (pemilik: Gibran). Halaman lain: {% extends "base.html" %} #}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block judul %}{{ APP_TITLE }}{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <nav class="topbar">
+    <a class="brand" href="{{ url_for('utama.index') }}">Kuliner Manado</a>
+    <span class="topbar-sub">Web Semantik &middot; OWL &rarr; RDFLib &rarr; owlrl &rarr; SPARQL &rarr; Flask</span>
+  </nav>
+  <div class="container">
+    {% block isi %}{% endblock %}
+    {% if request.endpoint != 'utama.index' %}
+      <a class="back-link" href="{{ url_for('utama.index') }}">&larr; Kembali ke halaman utama</a>
+    {% endif %}
+  </div>
+  {% block script %}{% endblock %}
+</body>
+</html>
