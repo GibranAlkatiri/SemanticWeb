@@ -1,0 +1,35 @@
+# Brief Tugas: M. Gibran Alkatiri, Ketua/Integrator + Ontology Engineer
+
+Fitur pilihan: **Tautan Linked Data (Wikidata)** · Branch: `gibran/<topik>`
+
+## Sudah selesai (landasan, 28 Nov)
+
+- [x] Repo dari starter project (riwayat commit starter dipertahankan)
+- [x] Rancangan: `docs/RANCANGAN.md`, brief anggota di `docs/tugas/`
+- [x] Ontologi v0.1 (18 kelas, 8 object property, 5 datatype property, 62 individu) dari `ontologi/model.py`
+- [x] Inti aplikasi: cache reasoning, `prepareQuery` + `initBindings`, auto-registrasi route, dropdown dari graf inferensi
+- [x] Halaman `/entitas/<id>` (fakta inferensi ditandai) sebagai dasar fitur Linked Data
+- [x] Pagar tim: tes otomatis, CI, cek kepemilikan file, CODEOWNERS, template PR, `AGENTS.md` untuk alat AI
+
+## Pengaturan GitHub (sekali, di web)
+
+1. Settings → Collaborators → undang Russell dan Aldias (role **Write**).
+2. Isi username GitHub mereka di `.github/kepemilikan.json` (ganti `USERNAME_RUSSELL`, `USERNAME_ALDIAS`).
+3. Settings → Branches → Add branch ruleset / protection untuk `main`:
+   - Require a pull request before merging (Require review from Code Owners)
+   - Require status checks to pass: `Tes aplikasi & ontologi`, `Cek kepemilikan file`
+   - Block force pushes, restrict deletions
+   - Ketua (admin) boleh bypass untuk merge PR sendiri
+4. Bagikan `docs/tugas/russell.md` dan `docs/tugas/aldias.md` ke anggota.
+
+## Sisa pekerjaan
+
+| Kapan | Pekerjaan |
+|---|---|
+| Min 29 Nov | Putuskan namespace final (`config.py`) → bangun ulang OWL |
+| Min 29 Nov | Ontologi v1: tinjau isi data, buka di Protégé, jalankan reasoner, screenshot (kelas, properti, individu, inferensi) |
+| Min 29 Nov | Diagram kelas → `docs/diagram/` |
+| Min 29 Nov | Linked Data: `SAME_AS` di `model.py` (QID Wikidata yang sudah diverifikasi), tampil di `/entitas/<id>` |
+| Terus-menerus | Tinjau dan merge PR, jaga `main` tetap hijau, perbaiki data dari Issue QA |
+| Jum 4 Des | Checkpoint 2: naikkan batas tes `test_minimal_5_fitur...` menjadi ≥5 |
+| Sen 7 Des | README final (isi = laporan), video demo ≤5 menit |

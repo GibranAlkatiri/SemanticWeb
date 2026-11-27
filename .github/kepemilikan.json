@@ -1,0 +1,42 @@
+{
+  "_catatan": "Peta kepemilikan file. CI menolak PR yang mengubah file di luar area penulisnya. Ganti USERNAME_* dengan username GitHub asli. Hanya ketua yang boleh mengubah file ini.",
+  "anggota": {
+    "GibranAlkatiri": {
+      "nama": "M. Gibran Alkatiri",
+      "peran": "Ketua/integrator + Ontology engineer",
+      "area": ["*"]
+    },
+    "USERNAME_RUSSELL": {
+      "nama": "Russell Imanuel Ruru",
+      "peran": "Pengembang web",
+      "area": [
+        "routes/web_*.py",
+        "templates/web/*",
+        "static/web/*",
+        "queries/web/*",
+        "tests/test_web_*.py",
+        "docs/web/*"
+      ]
+    },
+    "USERNAME_ALDIAS": {
+      "nama": "Aldias Rezky Kumayas",
+      "peran": "SPARQL & data + Dokumentasi & QA",
+      "area": [
+        "routes/kualitas*.py",
+        "templates/kualitas/*",
+        "static/kualitas/*",
+        "queries/cq/*",
+        "queries/kualitas/*",
+        "shapes/*",
+        "scripts/aldias/*",
+        "tests/test_cq_*.py",
+        "tests/test_kualitas*.py",
+        "docs/pertanyaan_kompetensi.*",
+        "docs/kualitas/*",
+        "docs/uji/*",
+        "docs/laporan/*",
+        "docs/screenshot/*"
+      ]
+    }
+  }
+}
