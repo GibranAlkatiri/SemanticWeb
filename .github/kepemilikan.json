@@ -1,12 +1,12 @@
 {
-  "_catatan": "Peta kepemilikan file. CI menolak PR yang mengubah file di luar area penulisnya. Ganti USERNAME_* dengan username GitHub asli. Hanya ketua yang boleh mengubah file ini.",
+  "_catatan": "Peta kepemilikan file. CI menolak PR yang mengubah file di luar area penulisnya. Hanya ketua yang boleh mengubah file ini.",
   "anggota": {
     "GibranAlkatiri": {
       "nama": "M. Gibran Alkatiri",
       "peran": "Ketua/integrator + Ontology engineer",
       "area": ["*"]
     },
-    "USERNAME_RUSSELL": {
+    "raselimanuel": {
       "nama": "Russell Imanuel Ruru",
       "peran": "Pengembang web",
       "area": [
@@ -18,7 +18,7 @@
         "docs/web/*"
       ]
     },
-    "USERNAME_ALDIAS": {
+    "Aldias28": {
       "nama": "Aldias Rezky Kumayas",
       "peran": "SPARQL & data + Dokumentasi & QA",
       "area": [

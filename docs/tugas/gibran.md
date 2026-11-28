@@ -13,8 +13,8 @@ Fitur pilihan: **Tautan Linked Data (Wikidata)** · Branch: `gibran/<topik>`
 
 ## Pengaturan GitHub (sekali, di web)
 
-1. Settings → Collaborators → undang Russell dan Aldias (role **Write**).
-2. Isi username GitHub mereka di `.github/kepemilikan.json` (ganti `USERNAME_RUSSELL`, `USERNAME_ALDIAS`).
+1. [x] Settings → Collaborators → undang Russell dan Aldias (role **Write**), dikirim 28 Nov lewat email.
+2. [x] Username di `.github/kepemilikan.json`: Russell = `raselimanuel`, Aldias = `Aldias28`.
 3. Settings → Branches → Add branch ruleset / protection untuk `main`:
    - Require a pull request before merging (Require review from Code Owners)
    - Require status checks to pass: `Tes aplikasi & ontologi`, `Cek kepemilikan file`
@@ -26,7 +26,7 @@ Fitur pilihan: **Tautan Linked Data (Wikidata)** · Branch: `gibran/<topik>`
 
 | Kapan | Pekerjaan |
 |---|---|
-| Min 29 Nov | Putuskan namespace final (`config.py`) → bangun ulang OWL |
+| ~~Min 29 Nov~~ | ~~Putuskan namespace final~~ selesai 28 Nov: `http://kelompok-2.org/kulinermanado#` |
 | Min 29 Nov | Ontologi v1: tinjau isi data, buka di Protégé, jalankan reasoner, screenshot (kelas, properti, individu, inferensi) |
 | Min 29 Nov | Diagram kelas → `docs/diagram/` |
 | Min 29 Nov | Linked Data: `SAME_AS` di `model.py` (QID Wikidata yang sudah diverifikasi), tampil di `/entitas/<id>` |

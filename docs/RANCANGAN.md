@@ -10,7 +10,7 @@ ketua lalu dicatat di bagian [Riwayat keputusan](#9-riwayat-keputusan).
 | Butir | Keputusan |
 |---|---|
 | Domain | Kuliner Manado (baris ke-2 tabel tema domain, sesuai nomor kelompok) |
-| Namespace | **Belum final.** Sementara `http://example.org/kulinermanado#`, diatur di `config.py` |
+| Namespace | `http://kelompok-2.org/kulinermanado#`, diatur di `config.py` |
 | Prefix | `kuliner:` (disuntikkan otomatis ke semua kueri) |
 | Dasar | Fork `dirkor/starter_project_semanticweb_ontology` (riwayat commit starter dipertahankan) |
 | Alur | OWL (Protégé, RDF/XML) → RDFLib → owlrl OWL 2 RL → SPARQL → Flask |
@@ -198,4 +198,4 @@ main (diproteksi; hanya lewat PR, CI hijau, ditinjau ketua)
 | Tanggal | Keputusan |
 |---|---|
 | 28 Nov 2026 | Domain Kuliner Manado; 1 fitur pilihan per orang; peran seperti bagian 2; tampilan CSS starter |
-| – | Namespace final: *menunggu diskusi* |
+| 28 Nov 2026 | Namespace final `http://kelompok-2.org/kulinermanado#` (OWL dibangun ulang) |
