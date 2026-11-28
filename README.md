@@ -44,8 +44,9 @@ Lihat [`docs/RANCANGAN.md`](docs/RANCANGAN.md) bagian 5 (diperbarui saat fitur s
 
 ## Kontribusi tim
 
-Aturan kerja (wajib dibaca, termasuk oleh alat AI): [`AGENTS.md`](AGENTS.md).
-Brief per anggota: [`docs/tugas/`](docs/tugas/).
+Anggota baru: terima undangan kolaborator di email, clone repo ini, lalu ikuti
+[`AGENTS.md`](AGENTS.md) bagian 0 (persiapan, alur branch dan Pull Request).
+Brief dan urutan kerja per anggota: [`docs/tugas/`](docs/tugas/).
 
 ## Sumber dan atribusi
 

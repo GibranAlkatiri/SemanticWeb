@@ -1,5 +1,5 @@
 Baca dan patuhi seluruh aturan di `AGENTS.md` (folder akar repositori) sebelum
-menyarankan atau mengubah kode. Ringkasnya:
+menyarankan atau mengubah kode, dan jalankan bagian 0 ("Mulai di sini") di awal sesi. Ringkasnya:
 - Ubah HANYA file di area anggota yang sedang dibantu (`.github/kepemilikan.json`).
 - Jangan ubah file inti: `app.py`, `config.py`, `core/`, `routes/__init__.py`, `routes/utama.py`,
   template dasar, `static/style.css`, `data/`, `ontologi/`, `.github/`, `requirements*.txt`.

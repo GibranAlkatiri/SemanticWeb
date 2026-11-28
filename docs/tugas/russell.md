@@ -14,16 +14,30 @@ queries/web/           tests/test_web_*.py   docs/web/
 File inti (`core/`, `app.py`, `templates/base.html`, `_macros.html`, `index.html`, `static/style.css`, …)
 **cukup dipakai, jangan diubah**. Butuh sesuatu di sana? Buka Issue untuk Gibran.
 
-## Persiapan (± 15 menit)
+## Persiapan
 
-```bash
-git clone https://github.com/GibranAlkatiri/SemanticWeb.git
-cd SemanticWeb
-pip install -r requirements-dev.txt
-python -m pytest -q          # harus lulus
-python app.py                # buka http://127.0.0.1:5000
-git switch -c russell/route-resep
-```
+Ikuti [`AGENTS.md`](../../AGENTS.md) bagian 0.2 (clone, `.venv`, pasang dependensi, tes).
+Login GitHub kamu: `raselimanuel`.
+
+## Urutan kerja
+
+Satu baris = satu branch = satu Pull Request, dikerjakan berurutan. Sebuah langkah
+**selesai** jika file di kolom terakhir sudah ada di `main` (PR sudah di-merge ketua).
+
+| # | Branch | Yang dibuat | Tanda selesai di `main` |
+|---|---|---|---|
+| 1 | `russell/route-resep` | Route 1–4 (tabel di bawah) | `routes/web_resep.py` |
+| 2 | `russell/perbandingan` | Route 5 `/perbandingan` | `routes/web_perbandingan.py` |
+| 3 | `russell/cari` | Route 6 `/cari` | `routes/web_cari.py` |
+| 4 | `russell/graf` | Route 7 `/graf` (fitur pilihan) | `routes/web_graf.py` |
+| 5 | `russell/pakai-cq` | Hanya jika langkah 1–3 memakai kueri sementara: ganti ke `cq/…` milik Aldias dan hapus kueri sementara | tidak ada lagi file `queries/web/cq*.rq` |
+| 6 | `russell/perbaikan-<topik>` | Perbaikan dari Issue/temuan uji Aldias | Issue terkait ditutup |
+
+**Kueri `cq/` belum ada di `main`?** Jangan menunggu. Buat kueri sementara di
+`queries/web/` dengan nama, variabel binding, dan kolom hasil **persis** seperti
+kontrak RANCANGAN bagian 4 (mis. `queries/web/cq01_resep_per_bahan.rq`), panggil
+`sparql.jalankan("web/cq01_resep_per_bahan", ...)`, dan tulis di deskripsi PR bahwa
+kueri itu sementara. Setelah PR Aldias masuk, kerjakan langkah 5.
 
 ## Yang harus dibuat
 
@@ -38,8 +52,7 @@ git switch -c russell/route-resep
 | 7 | `/graf` | `routes/web_graf.py` | **Fitur pilihan.** Graf entitas & relasi dengan vis-network (CDN). Warna tepi eksplisit ≠ inferensi, ada legenda dan tombol tampilkan/sembunyikan inferensi. | `queries/web/graf_relasi.rq` (buatan kamu) |
 
 Kueri `cq/*` ditulis Aldias. Kontraknya (nama file, variabel binding, kolom hasil) ada di
-RANCANGAN bagian 4. Sambil menunggu, kerjakan route 5–7 lebih dulu, atau buat sementara
-kueri di `queries/web/` lalu ganti ke `cq/` setelah PR Aldias masuk.
+RANCANGAN bagian 4. Jika belum ada di `main`, pakai kueri sementara (lihat "Urutan kerja").
 
 ## Pola kode (salin dan sesuaikan)
 

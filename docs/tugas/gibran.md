@@ -15,12 +15,13 @@ Fitur pilihan: **Tautan Linked Data (Wikidata)** · Branch: `gibran/<topik>`
 
 1. [x] Settings → Collaborators → undang Russell dan Aldias (role **Write**), dikirim 28 Nov lewat email.
 2. [x] Username di `.github/kepemilikan.json`: Russell = `raselimanuel`, Aldias = `Aldias28`.
-3. Settings → Branches → Add branch ruleset / protection untuk `main`:
+3. [x] Ruleset "Proteksi main" aktif (28 Nov):
    - Require a pull request before merging (Require review from Code Owners)
    - Require status checks to pass: `Tes aplikasi & ontologi`, `Cek kepemilikan file`
    - Block force pushes, restrict deletions
    - Ketua (admin) boleh bypass untuk merge PR sendiri
-4. Bagikan `docs/tugas/russell.md` dan `docs/tugas/aldias.md` ke anggota.
+4. Minta anggota menerima undangan di email dan clone repo. Sisanya dipandu
+   `AGENTS.md` bagian 0 (dibaca otomatis oleh alat AI mereka) dan "Urutan kerja" di brief.
 
 ## Sisa pekerjaan
 

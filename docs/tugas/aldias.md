@@ -17,16 +17,28 @@ Ontologi (`data/`, `ontologi/`) milik Gibran. Jika menemukan data yang salah ata
 **jangan diperbaiki sendiri**. Buka Issue berisi kueri, hasil, dan usulan perbaikan; Gibran
 memperbaikinya. Alur ini sekaligus menjadi bukti "pemeriksaan kualitas + perbaikan" untuk laporan.
 
-## Persiapan (± 15 menit)
+## Persiapan
 
-```bash
-git clone https://github.com/GibranAlkatiri/SemanticWeb.git
-cd SemanticWeb
-pip install -r requirements-dev.txt
-python -m pytest -q
-python app.py                 # buka http://127.0.0.1:5000/entitas/Tinutuan
-git switch -c aldias/cq
-```
+Ikuti [`AGENTS.md`](../../AGENTS.md) bagian 0.2 (clone, `.venv`, pasang dependensi, tes).
+Login GitHub kamu: `Aldias28`. Coba buka http://127.0.0.1:5000/entitas/Tinutuan setelah `app.py` jalan.
+
+## Urutan kerja
+
+Satu baris = satu branch = satu Pull Request, dikerjakan berurutan. Sebuah langkah
+**selesai** jika file di kolom terakhir sudah ada di `main` (PR sudah di-merge ketua).
+
+| # | Branch | Yang dibuat | Tanda selesai di `main` |
+|---|---|---|---|
+| 1 | `aldias/cq-1` | CQ1–CQ4 (ditunggu Russell, kerjakan **paling dulu**) + `tests/test_cq_dasar.py` | `queries/cq/cq04_resep_per_teknik.rq` |
+| 2 | `aldias/cq-2` | CQ5–CQ8 + `docs/pertanyaan_kompetensi.md` (semua CQ) | `docs/pertanyaan_kompetensi.md` |
+| 3 | `aldias/kualitas` | Bagian 2: kueri kualitas + `/kualitas` + `docs/kualitas/README.md` | `routes/kualitas.py` |
+| 4 | `aldias/shacl` | Bagian 3: shapes + `/validasi` | `routes/kualitas_shacl.py` |
+| 5 | `aldias/uji` | Bagian 4: daftar uji + screenshot (mulai setelah route Russell masuk) | `docs/uji/daftar_uji.md` |
+| 6 | `aldias/laporan` | Bagian 4: laporan + PDF | `docs/laporan/Laporan_Kelompok2.pdf` |
+
+Tes minimal untuk langkah 1 (`tests/test_cq_dasar.py`): untuk CQ1–CQ4, kueri bisa
+dijalankan dan jumlah hasil **dengan** reasoning lebih banyak daripada **tanpa** reasoning
+untuk satu contoh parameter (pakai `sparql.bandingkan`).
 
 ## Bagian 1: Pertanyaan kompetensi & SPARQL (prioritas, ditunggu Russell)
 
