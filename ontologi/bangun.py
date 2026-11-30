@@ -32,7 +32,7 @@ def bangun() -> Graph:
     g.add((ONTO_IRI, RDFS.comment, Literal(
         "Ontologi resep, bahan, teknik masak, dan daerah asal kuliner khas Manado. "
         "Proyek UAS Semantic Web Kelompok 2, Teknik Informatika UNSRAT 2026.", lang="id")))
-    g.add((ONTO_IRI, OWL.versionInfo, Literal("0.1-rancangan")))
+    g.add((ONTO_IRI, OWL.versionInfo, Literal("1.0")))
 
     for nama, induk, label, komentar in m.KELAS:
         g.add((K[nama], RDF.type, OWL.Class))
@@ -91,8 +91,11 @@ def bangun() -> Graph:
         g.add((K[a], K.cocokDisajikanDengan, K[b]))
     for a, b in m.DAPAT_DIGANTI:
         g.add((K[a], K.dapatDigantiDengan, K[b]))
-    for iid, uri in m.SAME_AS.items():
-        g.add((K[iid], OWL.sameAs, URIRef(uri)))
+    individu_ada = set(g.subjects(RDF.type, OWL.NamedIndividual))
+    for iid, uri in m.SEE_ALSO.items():
+        if K[iid] not in individu_ada:
+            raise ValueError(f"SEE_ALSO merujuk individu yang tidak ada: {iid}")
+        g.add((K[iid], RDFS.seeAlso, URIRef(uri)))
 
     _periksa_referensi(g)
     return g

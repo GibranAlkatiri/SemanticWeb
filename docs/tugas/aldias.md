@@ -74,7 +74,7 @@ Uji cepat di Python (tanpa membuka web):
 from core import sparql, helpers
 cmp = sparql.bandingkan("cq/cq01_resep_per_bahan", kolom="resep", bahan=helpers.uri("Kelapa"))
 print(len(cmp["tanpa"]), len(cmp["dengan"]), cmp["hanya_inferensi"])
-# 1 6 {...}  -> tanpa reasoning 1 resep, dengan reasoning 6 resep
+# 1 7 {...}  -> tanpa reasoning 1 resep, dengan reasoning 7 resep (ontologi v1.0)
 ```
 
 Dokumentasi `docs/pertanyaan_kompetensi.md` (wajib). Lampiran `.xlsx` format Tugas 3 opsional.

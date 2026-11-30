@@ -14,6 +14,7 @@ ketua lalu dicatat di bagian [Riwayat keputusan](#9-riwayat-keputusan).
 | Prefix | `kuliner:` (disuntikkan otomatis ke semua kueri) |
 | Dasar | Fork `dirkor/starter_project_semanticweb_ontology` (riwayat commit starter dipertahankan) |
 | Alur | OWL (Protégé, RDF/XML) → RDFLib → owlrl OWL 2 RL → SPARQL → Flask |
+| Linked Data | `rdfs:seeAlso` ke Wikidata (bukan `owl:sameAs`, lihat 3.6) |
 | Fitur pilihan | Gibran: Tautan Linked Data · Russell: Visualisasi graf · Aldias: Validasi SHACL · Jenifa: API JSON |
 | Tampilan | CSS starter, dirapikan seperlunya, tanpa framework |
 
@@ -33,14 +34,15 @@ Brief rinci: [`docs/tugas/russell.md`](tugas/russell.md), [`docs/tugas/aldias.md
 
 Sumber tunggal: `ontologi/model.py` → `python ontologi/bangun.py` → `data/kuliner_manado.owl`.
 
-### 3.1 Kelas (18) dan hierarki
+### 3.1 Kelas (19) dan hierarki
 
 ```
 ItemKuliner
 ├── Resep
 │   ├── MakananUtama
 │   ├── Kudapan
-│   └── Minuman
+│   ├── Minuman
+│   └── HidanganPendamping   (tumisan/sayur pendamping, v1)
 └── Bahan
     ├── BahanNabati
     │   ├── Sayuran
@@ -81,10 +83,14 @@ Hierarki terdalam 3 tingkat (`ItemKuliner > Bahan > BahanNabati > Sayuran`).
 | `tingkatPedas` | Resep | xsd:integer | Skala 0–5 |
 | `hargaPerkiraan` | Resep | xsd:integer | Rupiah per porsi |
 
-### 3.4 Individu (62 pada v0.1)
+### 3.4 Individu (77 pada v1.0)
 
-15 resep (8 makanan utama, 5 kudapan, 2 minuman), 37 bahan (6 di antaranya bahan
-olahan), 7 teknik masak, 3 daerah. Konvensi: individu hanya diberi **kelas paling
+22 resep (10 makanan utama, 7 kudapan, 3 minuman, 2 hidangan pendamping), 41 bahan
+(7 di antaranya bahan olahan), 9 teknik masak, 5 daerah (4 kota, 1 kabupaten).
+v1.0 hanya **menambah** individu dan fakta; tidak ada nama kelas, properti, atau
+individu v0.1 yang diganti. Satu-satunya fakta yang diubah: `SambalRoa` sekarang
+mengandung `IkanRoaAsap` (yang mengandung `IkanRoa`), sehingga rantai transitifnya
+lebih panjang. Konvensi: individu hanya diberi **kelas paling
 spesifik**, dan properti invers **tidak ditulis**, supaya reasoning terlihat jelas.
 
 ### 3.5 Aksioma dan inferensi yang diharapkan (sudah diuji)
@@ -97,9 +103,21 @@ spesifik**, dan properti invers **tidak ditulis**, supaya reasoning terlihat jel
 | transitif + invers | `IkanBakarDabuDabu mengandung DabuDabu`, `DabuDabu mengandung CabaiRawit` | `CabaiRawit digunakanDalam IkanBakarDabuDabu` |
 | Symmetric | `Tinutuan cocokDisajikanDengan SambalRoa` | `SambalRoa cocokDisajikanDengan Tinutuan` |
 
-Angka v0.1: 496 triple eksplisit → 1.510 triple setelah reasoning (327 inferensi
-bermakna untuk domain). Contoh perbedaan: "resep yang memakai kelapa" tanpa
-reasoning hanya 1 (Klappertaart), dengan reasoning 6 resep.
+Angka v1.0: 680 triple eksplisit → 1.939 triple setelah reasoning (420 inferensi
+bermakna untuk domain). Contoh perbedaan (CQ1): "resep yang memakai kelapa" tanpa
+reasoning hanya 1 (Klappertaart), dengan reasoning 7 resep; "resep yang memakai ikan
+cakalang" 1 → 5; "resep yang memakai ikan roa" 0 → 1 (lewat `IkanRoaAsap`).
+
+### 3.6 Linked Data dan diagram kelas
+
+- 56 individu punya `rdfs:seeAlso` ke item Wikidata (`ontologi/model.py`, `SEE_ALSO`),
+  semua QID diverifikasi lewat API Wikidata pada 30 Nov. Ditampilkan di `/entitas/<id>`.
+- **Kenapa bukan `owl:sameAs`:** di OWL 2 RL, `owl:sameAs` memicu aturan `eq-rep`
+  yang menyalin semua fakta individu ke IRI Wikidata. IRI Wikidata ikut bertipe
+  `Resep`, sehingga hasil kueri dengan reasoning berlipat (diuji: 15 resep menjadi 16).
+  Tes `test_linked_data_seealso_tidak_mencemari_reasoning` menjaga hal ini.
+- Diagram kelas: `docs/diagram/diagram_kelas.svg` (+ `.png` untuk laporan), dibangkitkan
+  dari model dengan `python ontologi/diagram.py`; tes memastikan diagram tidak usang.
 
 ## 4. Pertanyaan kompetensi (draf, difinalkan Aldias)
 
@@ -203,4 +221,5 @@ main (diproteksi; hanya lewat PR, CI hijau, ditinjau ketua)
 |---|---|
 | 28 Nov 2026 | Domain Kuliner Manado; 1 fitur pilihan per orang; peran seperti bagian 2; tampilan CSS starter |
 | 28 Nov 2026 | Namespace final `http://kelompok-2.org/kulinermanado#` (OWL dibangun ulang) |
+| 30 Nov 2026 | Ontologi v1.0: +1 kelas (`HidanganPendamping`), +15 individu, Linked Data memakai `rdfs:seeAlso` (bukan `owl:sameAs`), diagram kelas dibangkitkan dari model. Nama lama tidak berubah. |
 | 30 Nov 2026 | Anggota ke-4 Jenifa Vilia Ribka Maringka (220211060138) memegang Dokumentasi & QA (dipisah dari Aldias) + fitur pilihan API JSON. Kontrak CQ, route Russell, dan langkah 1–4 Aldias tidak berubah. |

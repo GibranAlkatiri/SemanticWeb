@@ -72,7 +72,7 @@ yang menunggu anggota lain. Jangan menyalin teks utuh dari file anggota lain; ri
 Minimal tiga kasus per route: input normal, input kosong, input tidak valid
 (mis. `?id=TidakAda` harus memberi halaman kosong/peringatan, bukan error 500).
 Untuk route perbandingan, tulis juga hasil yang diharapkan tanpa vs dengan reasoning
-(contoh angka di RANCANGAN 3.5: resep yang memakai kelapa 1 → 6). Kolom hasil nyata dibiarkan
+(contoh angka di RANCANGAN 3.5: resep yang memakai kelapa 1 → 7). Kolom hasil nyata dibiarkan
 kosong sampai langkah 3.
 
 ## Bagian 2: Fitur pilihan, API JSON

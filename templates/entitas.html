@@ -8,8 +8,8 @@
 
   {% if tautan %}
   <div class="info-box">
-    <strong>Linked Data:</strong>
-    {% for t in tautan %}<a href="{{ t }}" target="_blank" rel="noopener">{{ t }}</a>{% if not loop.last %} &middot; {% endif %}{% endfor %}
+    <strong>Linked Data (<code>rdfs:seeAlso</code>):</strong>
+    {% for t in tautan %}<a href="{{ t }}" target="_blank" rel="noopener">{% if 'wikidata.org' in t %}Wikidata {{ t | id }}{% else %}{{ t }}{% endif %}</a>{% if not loop.last %} &middot; {% endif %}{% endfor %}
   </div>
   {% endif %}
 

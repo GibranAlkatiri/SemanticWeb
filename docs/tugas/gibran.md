@@ -32,9 +32,10 @@ Fitur pilihan: **Tautan Linked Data (Wikidata)** · Branch: `gibran/<topik>`
 | Kapan | Pekerjaan |
 |---|---|
 | ~~Min 29 Nov~~ | ~~Putuskan namespace final~~ selesai 28 Nov: `http://kelompok-2.org/kulinermanado#` |
-| Min 29 Nov | Ontologi v1: tinjau isi data, buka di Protégé, jalankan reasoner, screenshot (kelas, properti, individu, inferensi) |
-| Min 29 Nov | Diagram kelas → `docs/diagram/` |
-| Min 29 Nov | Linked Data: `SAME_AS` di `model.py` (QID Wikidata yang sudah diverifikasi), tampil di `/entitas/<id>` |
+| ~~Min 29 Nov~~ | ~~Ontologi v1~~ selesai 30 Nov: v1.0, 19 kelas, 77 individu (RANCANGAN 3.4) |
+| ~~Min 29 Nov~~ | ~~Diagram kelas~~ selesai 30 Nov: `docs/diagram/diagram_kelas.svg/.png` (`python ontologi/diagram.py`) |
+| ~~Min 29 Nov~~ | ~~Linked Data~~ selesai 30 Nov: `SEE_ALSO` (56 QID terverifikasi, `rdfs:seeAlso`), tampil di `/entitas/<id>` |
+| Sel 1 Des | Buka `data/kuliner_manado.owl` di Protégé, jalankan reasoner (HermiT), screenshot kelas, properti, individu, dan inferensi ke `docs/protege/` |
 | Terus-menerus | Tinjau dan merge PR, jaga `main` tetap hijau, perbaiki data dari Issue QA |
 | Jum 4 Des | Checkpoint 2: naikkan batas tes `test_minimal_5_fitur...` menjadi ≥5 |
 | Sen 7 Des | README final (isi = laporan), video demo ≤5 menit |

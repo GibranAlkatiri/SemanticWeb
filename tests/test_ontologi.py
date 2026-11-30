@@ -70,3 +70,21 @@ def test_file_owl_sinkron_dengan_model():
     dari_file = Graph().parse(config.ONTOLOGY_PATH, format="xml")
     assert isomorphic(bangun(), dari_file), \
         "File .owl tidak sinkron dengan ontologi/model.py. Jalankan: python ontologi/bangun.py"
+
+
+def test_linked_data_seealso_tidak_mencemari_reasoning():
+    """Tautan Wikidata memakai rdfs:seeAlso; IRI Wikidata tidak boleh ikut bertipe kelas domain."""
+    tautan = set(graf_asli().objects(None, RDFS.seeAlso))
+    assert len(tautan) >= 10, "minimal 10 tautan Linked Data"
+    assert all(str(t).startswith("http://www.wikidata.org/entity/Q") for t in tautan)
+    gi = graf_inferensi()
+    for t in tautan:
+        bertipe = _domain(gi.objects(t, RDF.type))
+        assert not bertipe, f"{t} ikut bertipe {bertipe}: jangan pakai owl:sameAs"
+
+
+def test_diagram_kelas_sinkron_dengan_model():
+    """docs/diagram/diagram_kelas.svg harus sama dengan hasil `python ontologi/diagram.py`."""
+    from ontologi.diagram import KELUARAN, bangun_svg
+    assert KELUARAN.read_text(encoding="utf-8") == bangun_svg(), \
+        "Diagram kelas usang. Jalankan: python ontologi/diagram.py"

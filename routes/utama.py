@@ -10,7 +10,7 @@ bp = Blueprint("utama", __name__)
 FITUR = [{
     "judul": "Detail entitas & Linked Data",
     "deskripsi": "Semua fakta tentang satu resep/bahan, fakta hasil inferensi ditandai, "
-                 "plus tautan owl:sameAs ke Wikidata.",
+                 "plus tautan Linked Data (rdfs:seeAlso) ke Wikidata.",
     "endpoint": "utama.jelajah",
     "pilihan": "ItemKuliner",
     "inferensi": True,
