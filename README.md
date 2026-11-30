@@ -12,7 +12,8 @@ Aplikasi ini memodelkan resep, bahan, teknik masak, dan daerah asal kuliner khas
 |---|---|---|
 | M. Gibran Alkatiri | 220211060093 | Ketua/integrator, Ontology engineer |
 | Russell Imanuel Ruru | 220212060374 | Pengembang web |
-| Aldias Rezky Kumayas | 220211060349 | SPARQL & data, Dokumentasi & QA |
+| Aldias Rezky Kumayas | 220211060349 | SPARQL & data |
+| Jenifa Vilia Ribka Maringka | 220211060138 | Dokumentasi & QA |
 
 ## Cara menjalankan
 

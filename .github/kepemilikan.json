@@ -4,7 +4,9 @@
     "GibranAlkatiri": {
       "nama": "M. Gibran Alkatiri",
       "peran": "Ketua/integrator + Ontology engineer",
-      "area": ["*"]
+      "area": [
+        "*"
+      ]
     },
     "raselimanuel": {
       "nama": "Russell Imanuel Ruru",
@@ -20,7 +22,7 @@
     },
     "Aldias28": {
       "nama": "Aldias Rezky Kumayas",
-      "peran": "SPARQL & data + Dokumentasi & QA",
+      "peran": "SPARQL & data",
       "area": [
         "routes/kualitas*.py",
         "templates/kualitas/*",
@@ -32,7 +34,21 @@
         "tests/test_cq_*.py",
         "tests/test_kualitas*.py",
         "docs/pertanyaan_kompetensi.*",
-        "docs/kualitas/*",
+        "docs/kualitas/*"
+      ]
+    },
+    "LOGIN_JENIFA_MENYUSUL": {
+      "_catatan": "Ganti kunci ini dengan login GitHub Jenifa setelah undangan kolaborator diterima.",
+      "nama": "Jenifa Vilia Ribka Maringka",
+      "peran": "Dokumentasi & QA",
+      "area": [
+        "routes/api*.py",
+        "templates/api/*",
+        "static/api/*",
+        "queries/api/*",
+        "scripts/jenifa/*",
+        "tests/test_api*.py",
+        "docs/api/*",
         "docs/uji/*",
         "docs/laporan/*",
         "docs/screenshot/*"

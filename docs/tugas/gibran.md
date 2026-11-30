@@ -20,7 +20,11 @@ Fitur pilihan: **Tautan Linked Data (Wikidata)** · Branch: `gibran/<topik>`
    - Require status checks to pass: `Tes aplikasi & ontologi`, `Cek kepemilikan file`
    - Block force pushes, restrict deletions
    - Ketua (admin) boleh bypass untuk merge PR sendiri
-4. Minta anggota menerima undangan di email dan clone repo. Sisanya dipandu
+4. **Anggota ke-4 (30 Nov): Jenifa Vilia Ribka Maringka, 220211060138.**
+   - [ ] Undang sebagai kolaborator (role **Write**) lewat email GitHub-nya (menunggu email).
+   - [ ] Setelah undangan diterima: ganti kunci `LOGIN_JENIFA_MENYUSUL` di `.github/kepemilikan.json`
+         dengan login GitHub-nya (peka huruf besar/kecil), commit ke `main`.
+5. Minta anggota menerima undangan di email dan clone repo. Sisanya dipandu
    `AGENTS.md` bagian 0 (dibaca otomatis oleh alat AI mereka) dan "Urutan kerja" di brief.
 
 ## Sisa pekerjaan

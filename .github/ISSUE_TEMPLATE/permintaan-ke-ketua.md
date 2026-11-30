@@ -7,7 +7,7 @@ assignees: GibranAlkatiri
 ---
 
 ## Dari
-<!-- Russell / Aldias -->
+<!-- Russell / Aldias / Jenifa -->
 
 ## Yang dibutuhkan
 <!-- Apa yang perlu diubah atau ditambah, di file mana. -->

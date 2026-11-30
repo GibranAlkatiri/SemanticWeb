@@ -14,7 +14,7 @@ ketua lalu dicatat di bagian [Riwayat keputusan](#9-riwayat-keputusan).
 | Prefix | `kuliner:` (disuntikkan otomatis ke semua kueri) |
 | Dasar | Fork `dirkor/starter_project_semanticweb_ontology` (riwayat commit starter dipertahankan) |
 | Alur | OWL (Protégé, RDF/XML) → RDFLib → owlrl OWL 2 RL → SPARQL → Flask |
-| Fitur pilihan | Gibran: Tautan Linked Data · Russell: Visualisasi graf · Aldias: Validasi SHACL |
+| Fitur pilihan | Gibran: Tautan Linked Data · Russell: Visualisasi graf · Aldias: Validasi SHACL · Jenifa: API JSON |
 | Tampilan | CSS starter, dirapikan seperlunya, tanpa framework |
 
 ## 2. Tim dan peran
@@ -23,10 +23,11 @@ ketua lalu dicatat di bagian [Riwayat keputusan](#9-riwayat-keputusan).
 |---|---|---|---|---|
 | M. Gibran Alkatiri | 220211060093 | Ketua/integrator + Ontology engineer | Repositori, inti aplikasi, ontologi `.owl`, diagram kelas, README, video demo | Tautan Linked Data (Wikidata) |
 | Russell Imanuel Ruru | 220212060374 | Pengembang web | Route fitur, halaman perbandingan reasoning, template & static fitur | Visualisasi graf (vis-network) |
-| Aldias Rezky Kumayas | 220211060349 | SPARQL & data + Dokumentasi & QA | Pertanyaan kompetensi + kueri, pemeriksaan kualitas data, daftar uji, screenshot, laporan PDF | Validasi SHACL (pySHACL) |
+| Aldias Rezky Kumayas | 220211060349 | SPARQL & data | Pertanyaan kompetensi + kueri, pemeriksaan kualitas data | Validasi SHACL (pySHACL) |
+| Jenifa Vilia Ribka Maringka | 220211060138 | Dokumentasi & QA | Daftar uji, screenshot, laporan PDF, dokumentasi API | API JSON |
 
 Brief rinci: [`docs/tugas/russell.md`](tugas/russell.md), [`docs/tugas/aldias.md`](tugas/aldias.md),
-[`docs/tugas/gibran.md`](tugas/gibran.md).
+[`docs/tugas/jenifa.md`](tugas/jenifa.md), [`docs/tugas/gibran.md`](tugas/gibran.md).
 
 ## 3. Skema ontologi
 
@@ -122,7 +123,7 @@ tidak pernah dipakai, resep tanpa bahan.
 
 ## 5. Rencana route
 
-Starter project punya 4 route; aplikasi akhir menargetkan 11 route.
+Starter project punya 4 route; aplikasi akhir menargetkan 11 route halaman ditambah 5 endpoint API.
 **Baru** = tidak ada padanannya di starter.
 
 | Route | Pemilik | File | Isi | Jenis |
@@ -138,6 +139,8 @@ Starter project punya 4 route; aplikasi akhir menargetkan 11 route.
 | `/graf` | Russell | `routes/web_graf.py` | Visualisasi graf, warna eksplisit vs inferensi | **baru** + fitur pilihan |
 | `/kualitas` | Aldias | `routes/kualitas.py` | Hasil semua kueri pemeriksaan kualitas | **baru** |
 | `/validasi` | Aldias | `routes/kualitas_shacl.py` | Laporan validasi SHACL | **baru** + fitur pilihan |
+| `/api` | Jenifa | `routes/api.py` | Dokumentasi API (HTML) + contoh request | **baru** + fitur pilihan |
+| `/api/entitas/<id>`, `/api/kueri`, `/api/kueri/<cq>`, `/api/bandingkan/<cq>` | Jenifa | `routes/api.py` | Hasil kueri/perbandingan sebagai JSON | **baru** + fitur pilihan |
 
 ## 6. Arsitektur kode
 
@@ -170,7 +173,8 @@ Prinsip anti-bentrok saat merge:
 main (diproteksi; hanya lewat PR, CI hijau, ditinjau ketua)
  ├── gibran/ontologi, gibran/inti, gibran/linked-data
  ├── russell/route-resep, russell/perbandingan, russell/graf, ...
- └── aldias/cq, aldias/kualitas, aldias/shacl, aldias/laporan, ...
+ ├── aldias/cq-1, aldias/cq-2, aldias/kualitas, aldias/shacl, ...
+ └── jenifa/kerangka, jenifa/api, jenifa/uji, jenifa/laporan
 ```
 
 1. `git switch main && git pull` → `git switch -c <nama>/<topik>`
@@ -180,18 +184,18 @@ main (diproteksi; hanya lewat PR, CI hijau, ditinjau ketua)
 
 ## 8. Jadwal (target internal, lebih cepat dari batas dosen)
 
-| Tanggal | Gibran | Russell | Aldias |
-|---|---|---|---|
-| Sab 28 Nov | Rancangan + landasan repo ✅ | – | – |
-| Min 29 Nov | Ontologi v1 lengkap (Protégé, diagram kelas, Wikidata) | Baca brief, setup, coba aplikasi | Baca brief, setup, mulai CQ1–CQ4 |
-| Sen 30 Nov – Sel 1 Des | Review PR, inti | Route resep (4 route) | CQ1–CQ8 selesai + `docs/pertanyaan_kompetensi.md` |
-| **Sel 1 Des** | **Checkpoint 1**: ontologi lengkap + 6 kueri jalan | | |
-| Rab 2 – Jum 4 Des | Integrasi, linked data | Perbandingan, cari, graf | Kualitas data, SHACL |
-| **Jum 4 Des** | **Checkpoint 2**: semua route jalan tanpa error | | |
-| Sab 5 – Min 6 Des | Perbaikan data dari temuan QA | Perbaikan UI | Uji semua fitur, screenshot |
-| Sen 7 Des | README final, video demo | Bantu demo | Laporan PDF |
-| Sel 8 Des 21.00 | **Code freeze** | | |
-| Rab 9 Des | Kumpul 09.00 WITA · presentasi 16.00 WITA (semua anggota siap menjelaskan fiturnya) | | |
+| Tanggal | Gibran | Russell | Aldias | Jenifa |
+|---|---|---|---|---|
+| Sab 28 Nov | Rancangan + landasan repo ✅ | – | – | – |
+| Min 29 Nov | Ontologi v1 lengkap (Protégé, diagram kelas, Wikidata) | Baca brief, setup, coba aplikasi | Baca brief, setup, mulai CQ1–CQ4 | – |
+| Sen 30 Nov – Sel 1 Des | Review PR, inti | Route resep (4 route) | CQ1–CQ8 selesai + `docs/pertanyaan_kompetensi.md` | Bergabung 30 Nov: setup, kerangka laporan + draf daftar uji |
+| **Sel 1 Des** | **Checkpoint 1**: ontologi lengkap + 6 kueri jalan | | | |
+| Rab 2 – Jum 4 Des | Integrasi, linked data | Perbandingan, cari, graf | Kualitas data, SHACL | API JSON (s.d. Kam 3 Des) |
+| **Jum 4 Des** | **Checkpoint 2**: semua route jalan tanpa error | | | |
+| Sab 5 – Min 6 Des | Perbaikan data dari temuan QA | Perbaikan UI dari temuan QA | Perbaikan kueri dari temuan QA | Uji semua fitur, screenshot, Issue temuan |
+| Sen 7 Des | README final, video demo | Bantu demo | Koreksi bagian CQ & kualitas di laporan | Laporan PDF (draf ke grup siang) |
+| Sel 8 Des 21.00 | **Code freeze** | | | |
+| Rab 9 Des | Kumpul 09.00 WITA · presentasi 16.00 WITA (semua anggota siap menjelaskan fiturnya) | | | |
 
 ## 9. Riwayat keputusan
 
@@ -199,3 +203,4 @@ main (diproteksi; hanya lewat PR, CI hijau, ditinjau ketua)
 |---|---|
 | 28 Nov 2026 | Domain Kuliner Manado; 1 fitur pilihan per orang; peran seperti bagian 2; tampilan CSS starter |
 | 28 Nov 2026 | Namespace final `http://kelompok-2.org/kulinermanado#` (OWL dibangun ulang) |
+| 30 Nov 2026 | Anggota ke-4 Jenifa Vilia Ribka Maringka (220211060138) memegang Dokumentasi & QA (dipisah dari Aldias) + fitur pilihan API JSON. Kontrak CQ, route Russell, dan langkah 1–4 Aldias tidak berubah. |

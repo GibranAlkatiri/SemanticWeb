@@ -14,10 +14,12 @@ Bicaralah dengan pengguna dalam Bahasa Indonesia yang sederhana.
 
 ### 0.1 Pastikan siapa pengguna Anda
 
-Tanyakan langsung: **"Kamu Russell atau Aldias?"** (atau Gibran, sang ketua).
+Tanyakan langsung: **"Kamu Russell, Aldias, atau Jenifa?"** (atau Gibran, sang ketua).
 Jangan menebak dari `git config user.name`. Setelah tahu, baca brief-nya sampai
-habis: `docs/tugas/russell.md` atau `docs/tugas/aldias.md`.
-Login GitHub: Russell = `raselimanuel`, Aldias = `Aldias28`, Gibran = `GibranAlkatiri`.
+habis: `docs/tugas/russell.md`, `docs/tugas/aldias.md`, atau `docs/tugas/jenifa.md`.
+Login GitHub: Russell = `raselimanuel`, Aldias = `Aldias28`, Gibran = `GibranAlkatiri`,
+Jenifa = lihat `.github/kepemilikan.json` (jika masih `LOGIN_JENIFA_MENYUSUL`, Jenifa boleh
+bekerja dan commit lokal, tetapi minta ia mengabari Gibran sebelum membuka PR).
 
 ### 0.2 Siapkan lingkungan (sekali per komputer)
 
@@ -126,7 +128,8 @@ Setiap anggota HANYA boleh mengubah file di `area` miliknya:
 |---|---|---|
 | Gibran (ketua) | Ketua/integrator + Ontology engineer | semua, termasuk file inti |
 | Russell | Pengembang web | `routes/web_*.py`, `templates/web/`, `static/web/`, `queries/web/`, `tests/test_web_*.py`, `docs/web/` |
-| Aldias | SPARQL & data + Dokumentasi & QA | `routes/kualitas*.py`, `templates/kualitas/`, `static/kualitas/`, `queries/cq/`, `queries/kualitas/`, `shapes/`, `scripts/aldias/`, `tests/test_cq_*.py`, `tests/test_kualitas*.py`, `docs/pertanyaan_kompetensi.*`, `docs/kualitas/`, `docs/uji/`, `docs/laporan/`, `docs/screenshot/` |
+| Aldias | SPARQL & data | `routes/kualitas*.py`, `templates/kualitas/`, `static/kualitas/`, `queries/cq/`, `queries/kualitas/`, `shapes/`, `scripts/aldias/`, `tests/test_cq_*.py`, `tests/test_kualitas*.py`, `docs/pertanyaan_kompetensi.*`, `docs/kualitas/` |
+| Jenifa | Dokumentasi & QA | `routes/api*.py`, `templates/api/`, `static/api/`, `queries/api/`, `scripts/jenifa/`, `tests/test_api*.py`, `docs/api/`, `docs/uji/`, `docs/laporan/`, `docs/screenshot/` |
 
 CI akan **menolak** Pull Request yang mengubah file di luar area penulisnya.
 
@@ -180,7 +183,7 @@ ditambah cek kepemilikan file (0.4 langkah 4).
 
 ## 6. Git
 
-- Kerja di branch sendiri: `russell/<topik>`, `aldias/<topik>`, `gibran/<topik>`.
+- Kerja di branch sendiri: `russell/<topik>`, `aldias/<topik>`, `jenifa/<topik>`, `gibran/<topik>`.
 - **Jangan** push ke `main`, **jangan** `push --force`, **jangan** rebase/ubah
   riwayat branch orang lain, **jangan** `git add -A` tanpa memeriksa `git status`.
 - Ambil perubahan terbaru: `git fetch origin` lalu `git merge origin/main`.

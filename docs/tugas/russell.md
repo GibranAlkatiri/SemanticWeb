@@ -31,7 +31,7 @@ Satu baris = satu branch = satu Pull Request, dikerjakan berurutan. Sebuah langk
 | 3 | `russell/cari` | Route 6 `/cari` | `routes/web_cari.py` |
 | 4 | `russell/graf` | Route 7 `/graf` (fitur pilihan) | `routes/web_graf.py` |
 | 5 | `russell/pakai-cq` | Hanya jika langkah 1–3 memakai kueri sementara: ganti ke `cq/…` milik Aldias dan hapus kueri sementara | tidak ada lagi file `queries/web/cq*.rq` |
-| 6 | `russell/perbaikan-<topik>` | Perbaikan dari Issue/temuan uji Aldias | Issue terkait ditutup |
+| 6 | `russell/perbaikan-<topik>` | Perbaikan dari Issue "Temuan uji" Jenifa (QA) | Issue terkait ditutup |
 
 **Kueri `cq/` belum ada di `main`?** Jangan menunggu. Buat kueri sementara di
 `queries/web/` dengan nama, variabel binding, dan kolom hasil **persis** seperti
@@ -113,7 +113,7 @@ def resep_per_bahan():
 - [ ] Halaman perbandingan menjelaskan aksioma penyebab perbedaan
 - [ ] Graf membedakan warna triple eksplisit vs inferensi
 - [ ] `python -m pytest -q` lulus; opsional tambah `tests/test_web_*.py`
-- [ ] Screenshot tiap halaman di deskripsi PR (dipakai Aldias untuk laporan)
+- [ ] Screenshot tiap halaman di deskripsi PR (dipakai Jenifa untuk laporan)
 - [ ] Siap menjelaskan route & fitur graf saat presentasi
 
 ## Jadwal
@@ -122,4 +122,4 @@ def resep_per_bahan():
 |---|---|
 | s.d. Sel 1 Des | PR #1: route 1–4 (`russell/route-resep`) |
 | s.d. Jum 4 Des | PR #2: `/perbandingan` + `/cari`; PR #3: `/graf` |
-| Sab 5 – Min 6 Des | Perbaikan dari hasil uji Aldias |
+| Sab 5 – Min 6 Des | Perbaikan dari hasil uji Jenifa |

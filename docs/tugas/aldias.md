@@ -1,6 +1,10 @@
-# Brief Tugas: Aldias Rezky Kumayas, SPARQL & Data + Dokumentasi & QA
+# Brief Tugas: Aldias Rezky Kumayas, SPARQL & Data
 
-Peran: **SPARQL & data** + **Dokumentasi & QA** · Fitur pilihan: **Validasi SHACL** · Branch: `aldias/<topik>`
+Peran: **SPARQL & data** · Fitur pilihan: **Validasi SHACL** · Branch: `aldias/<topik>`
+
+> **Perubahan 30 Nov:** Jenifa bergabung dan memegang peran **Dokumentasi & QA**
+> (daftar uji, screenshot, laporan PDF; lihat [`jenifa.md`](jenifa.md)). Langkah 1–4 kamu
+> tidak berubah. Folder `docs/uji/`, `docs/laporan/`, `docs/screenshot/` sekarang milik Jenifa.
 
 Baca dulu: [`docs/RANCANGAN.md`](../RANCANGAN.md) (bagian 3–5 dan 7) dan [`AGENTS.md`](../../AGENTS.md).
 
@@ -10,7 +14,7 @@ Baca dulu: [`docs/RANCANGAN.md`](../RANCANGAN.md) (bagian 3–5 dan 7) dan [`AGE
 queries/cq/            queries/kualitas/      shapes/
 routes/kualitas*.py    templates/kualitas/    static/kualitas/
 scripts/aldias/        tests/test_cq_*.py     tests/test_kualitas*.py
-docs/pertanyaan_kompetensi.*   docs/kualitas/   docs/uji/   docs/laporan/   docs/screenshot/
+docs/pertanyaan_kompetensi.*   docs/kualitas/
 ```
 
 Ontologi (`data/`, `ontologi/`) milik Gibran. Jika menemukan data yang salah atau kurang,
@@ -33,8 +37,7 @@ Satu baris = satu branch = satu Pull Request, dikerjakan berurutan. Sebuah langk
 | 2 | `aldias/cq-2` | CQ5–CQ8 + `docs/pertanyaan_kompetensi.md` (semua CQ) | `docs/pertanyaan_kompetensi.md` |
 | 3 | `aldias/kualitas` | Bagian 2: kueri kualitas + `/kualitas` + `docs/kualitas/README.md` | `routes/kualitas.py` |
 | 4 | `aldias/shacl` | Bagian 3: shapes + `/validasi` | `routes/kualitas_shacl.py` |
-| 5 | `aldias/uji` | Bagian 4: daftar uji + screenshot (mulai setelah route Russell masuk) | `docs/uji/daftar_uji.md` |
-| 6 | `aldias/laporan` | Bagian 4: laporan + PDF | `docs/laporan/Laporan_Kelompok2.pdf` |
+| 5 | `aldias/perbaikan-<topik>` | Perbaikan kueri dari Issue "Temuan uji" Jenifa | Issue terkait ditutup |
 
 Tes minimal untuk langkah 1 (`tests/test_cq_dasar.py`): untuk CQ1–CQ4, kueri bisa
 dijalankan dan jumlah hasil **dengan** reasoning lebih banyak daripada **tanpa** reasoning
@@ -88,7 +91,8 @@ otomatis dengan skrip di `scripts/aldias/` yang memakai `sparql.bandingkan()`.
 2. Route `/kualitas` di `routes/kualitas.py` (+ `templates/kualitas/`): menjalankan semua kueri
    kualitas, menampilkan jumlah temuan per kueri, tabel temuan, dan kuerinya.
 3. Catat di `docs/kualitas/README.md`: temuan → Issue ke Gibran → perbaikan → hasil setelah perbaikan
-   (sertakan screenshot sebelum dan sesudah).
+   (sertakan screenshot sebelum dan sesudah, simpan di `docs/kualitas/`). Jenifa meringkas
+   file ini ke dalam laporan, jadi tulis lengkap dan jelas.
 
 ## Bagian 3: Fitur pilihan, Validasi SHACL
 
@@ -102,22 +106,19 @@ otomatis dengan skrip di `scripts/aldias/` yang memakai `sparql.bandingkan()`.
 - Karena halaman ini tidak menjalankan SPARQL, tampilkan isi shapes (Turtle) sebagai
   pengganti kotak kueri.
 
-## Bagian 4: Dokumentasi & QA (mulai Jum 4 Des)
+## Bagian 4: Bahan untuk laporan (Dokumentasi & QA dipegang Jenifa)
 
-- `docs/uji/daftar_uji.md`: tabel uji tiap route (langkah, input, hasil yang diharapkan, hasil nyata, lulus/gagal).
-- `docs/screenshot/`: screenshot setiap fitur, termasuk perbandingan tanpa vs dengan reasoning.
-  Nama file: `01-beranda.png`, `02-resep-per-bahan.png`, …
-- `docs/laporan/LAPORAN.md` → ekspor PDF **maks. 10 halaman** `docs/laporan/Laporan_Kelompok2.pdf`.
-  Isi: domain & pertanyaan kompetensi, diagram kelas (dari Gibran: `docs/diagram/`), aksioma dan
-  inferensinya, fitur, pemeriksaan kualitas, pembagian kerja, **penggunaan alat AI**
-  (ambil dari bagian "Penggunaan alat AI" di setiap PR).
+Daftar uji, screenshot, dan laporan PDF dikerjakan Jenifa. Bagian kamu: pastikan
+`docs/pertanyaan_kompetensi.md` dan `docs/kualitas/README.md` lengkap (Jenifa meringkasnya ke
+laporan), tulis bagian "Penggunaan alat AI" di setiap PR, dan perbaiki kueri jika Jenifa membuka
+Issue "Temuan uji" untuk area kamu.
 
 ## Kriteria selesai
 
 - [ ] 8 kueri CQ jalan; ≥2 berbeda sebelum/sesudah reasoning dan dijelaskan aksiomanya; ada FILTER, COUNT/GROUP BY, dan property path
 - [ ] ≥1 kueri kualitas dengan temuan + perbaikan terdokumentasi
 - [ ] `/kualitas` dan `/validasi` jalan, kartu muncul di halaman utama
-- [ ] Daftar uji, screenshot, laporan PDF ≤10 halaman
+- [ ] `docs/pertanyaan_kompetensi.md` dan `docs/kualitas/README.md` siap diringkas ke laporan
 - [ ] `python -m pytest -q` lulus
 - [ ] Siap menjelaskan kueri, kualitas data, dan SHACL saat presentasi
 
@@ -127,5 +128,5 @@ otomatis dengan skrip di `scripts/aldias/` yang memakai `sparql.bandingkan()`.
 |---|---|
 | s.d. Sel 1 Des | PR #1: CQ1–CQ8 + `docs/pertanyaan_kompetensi.md` (**checkpoint 1**) |
 | s.d. Jum 4 Des | PR #2: kualitas data + `/kualitas`; PR #3: SHACL + `/validasi` |
-| Sab 5 – Min 6 Des | Uji semua fitur, screenshot, daftar uji |
-| Sen 7 Des | Laporan PDF |
+| Sab 5 – Min 6 Des | Perbaikan dari temuan uji Jenifa |
+| Sen 7 Des | Koreksi bagian CQ & kualitas di draf laporan Jenifa |
