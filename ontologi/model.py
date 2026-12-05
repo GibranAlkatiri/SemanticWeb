@@ -232,6 +232,10 @@ RESEP = [
     ("Biapong", "Kudapan", "Biapong",
      "Bakpao khas Sulawesi Utara berisi ayam berbumbu.", 120, 0, 8000,
      ["TepungTerigu", "Ayam", "BawangPutih", "BawangMerah"], "Dikukus", "KotaTomohon"),
+    # --- perbaikan kualitas data Q4 (5 Des, Issue #5): SambalRoa dipakai resep ---
+    ("NasiGorengRoa", "MakananUtama", "Nasi goreng roa",
+     "Nasi goreng khas Manado berbumbu sambal roa dari ikan roa asap.", 20, 2, 25000,
+     ["Beras", "SambalRoa", "BawangMerah", "BawangPutih"], "Digoreng", "KotaManado"),
     ("KopiKotamobagu", "Minuman", "Kopi Kotamobagu",
      "Kopi tubruk dari dataran tinggi Bolaang Mongondow dengan gula aren.", 10, 0, 10000,
      ["Kopi", "GulaAren"], "Diseduh", "KotaKotamobagu"),

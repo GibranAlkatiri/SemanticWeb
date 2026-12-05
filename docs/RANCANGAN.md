@@ -83,9 +83,9 @@ Hierarki terdalam 3 tingkat (`ItemKuliner > Bahan > BahanNabati > Sayuran`).
 | `tingkatPedas` | Resep | xsd:integer | Skala 0–5 |
 | `hargaPerkiraan` | Resep | xsd:integer | Rupiah per porsi |
 
-### 3.4 Individu (77 pada v1.0)
+### 3.4 Individu (78 pada v1.1)
 
-22 resep (10 makanan utama, 7 kudapan, 3 minuman, 2 hidangan pendamping), 41 bahan
+23 resep (11 makanan utama, 7 kudapan, 3 minuman, 2 hidangan pendamping), 41 bahan
 (7 di antaranya bahan olahan), 9 teknik masak, 5 daerah (4 kota, 1 kabupaten).
 v1.0 hanya **menambah** individu dan fakta; tidak ada nama kelas, properti, atau
 individu v0.1 yang diganti. Satu-satunya fakta yang diubah: `SambalRoa` sekarang
@@ -224,3 +224,4 @@ main (diproteksi; hanya lewat PR, CI hijau, ditinjau ketua)
 | 30 Nov 2026 | Ontologi v1.0: +1 kelas (`HidanganPendamping`), +15 individu, Linked Data memakai `rdfs:seeAlso` (bukan `owl:sameAs`), diagram kelas dibangkitkan dari model. Nama lama tidak berubah. |
 | 30 Nov 2026 | Anggota ke-4 Jenifa Vilia Ribka Maringka (220211060138) memegang Dokumentasi & QA (dipisah dari Aldias) + fitur pilihan API JSON. Kontrak CQ, route Russell, dan langkah 1–4 Aldias tidak berubah. |
 | 5 Des 2026 | PR #1 Aldias (CQ1–CQ4) di-merge. Percepatan: langkah 2–4 Aldias diselesaikan Sab 5 Des (PR berikutnya boleh dibuka tanpa menunggu merge, lihat kotak PERCEPATAN di `docs/tugas/aldias.md`). Russell beralih ke `queries/cq/` (langkah 5 briefnya). |
+| 5 Des 2026 | Ontologi v1.1: +1 resep `NasiGorengRoa` (memakai `SambalRoa`) sebagai perbaikan temuan kualitas Q4 dari Aldias (Issue #5). Hanya menambah 13 triple, tidak ada nama yang berubah; angka di `tests/test_cq_lengkap.py` dan `docs/pertanyaan_kompetensi.md` disesuaikan. |
