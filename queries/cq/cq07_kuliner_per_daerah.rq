@@ -1,0 +1,5 @@
+# CQ7: Kuliner khas apa saja dari daerah D?
+SELECT DISTINCT ?resep WHERE {
+    ?daerah kuliner:memilikiKulinerKhas ?resep .
+}
+ORDER BY ?resep
