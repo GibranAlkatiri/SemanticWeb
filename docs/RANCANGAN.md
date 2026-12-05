@@ -223,3 +223,4 @@ main (diproteksi; hanya lewat PR, CI hijau, ditinjau ketua)
 | 28 Nov 2026 | Namespace final `http://kelompok-2.org/kulinermanado#` (OWL dibangun ulang) |
 | 30 Nov 2026 | Ontologi v1.0: +1 kelas (`HidanganPendamping`), +15 individu, Linked Data memakai `rdfs:seeAlso` (bukan `owl:sameAs`), diagram kelas dibangkitkan dari model. Nama lama tidak berubah. |
 | 30 Nov 2026 | Anggota ke-4 Jenifa Vilia Ribka Maringka (220211060138) memegang Dokumentasi & QA (dipisah dari Aldias) + fitur pilihan API JSON. Kontrak CQ, route Russell, dan langkah 1–4 Aldias tidak berubah. |
+| 5 Des 2026 | PR #1 Aldias (CQ1–CQ4) di-merge. Percepatan: langkah 2–4 Aldias diselesaikan Sab 5 Des (PR berikutnya boleh dibuka tanpa menunggu merge, lihat kotak PERCEPATAN di `docs/tugas/aldias.md`). Russell beralih ke `queries/cq/` (langkah 5 briefnya). |

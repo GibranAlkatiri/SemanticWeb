@@ -58,6 +58,9 @@ tanda-selesainya sudah ada di `main`. Kerjakan langkah pertama yang belum selesa
 Jika branch langkah itu sudah ada di `origin` (PR belum di-merge), lanjutkan branch itu
 (`git switch <branch>` lalu `git merge origin/main`), jangan membuat yang baru.
 
+**Pengecualian:** jika brief pengguna memuat kotak **PERCEPATAN**, ikuti aturan di kotak
+itu (misalnya boleh lanjut ke langkah berikutnya begitu PR sebelumnya dibuka dan CI hijau).
+
 **Satu sesi = satu langkah = satu Pull Request.** Jangan mengerjakan beberapa
 langkah sekaligus, walaupun pengguna meminta "kerjakan semuanya". PR kecil lebih
 cepat ditinjau ketua.

@@ -6,6 +6,23 @@ Peran: **SPARQL & data** · Fitur pilihan: **Validasi SHACL** · Branch: `aldias
 > (daftar uji, screenshot, laporan PDF; lihat [`jenifa.md`](jenifa.md)). Langkah 1–4 kamu
 > tidak berubah. Folder `docs/uji/`, `docs/laporan/`, `docs/screenshot/` sekarang milik Jenifa.
 
+> **PERCEPATAN 5 DES (berlaku sekarang, mengalahkan aturan "tunggu merge"):**
+> Langkah 1 (CQ1–CQ4, PR #1) sudah di-merge ke `main` pada Sab 5 Des. Jadwal sudah
+> terlambat dan Russell menunggu CQ5–CQ8, jadi **langkah 2, 3, dan 4 diselesaikan hari ini juga**:
+>
+> | Langkah | Branch | PR dibuka paling lambat |
+> |---|---|---|
+> | 2 | `aldias/cq-2` (CQ5–CQ8 + `docs/pertanyaan_kompetensi.md`) | **Sab 5 Des 14.00 WITA** (paling dulu; CQ6 untuk `/cari`, CQ7–CQ8 untuk `/perbandingan` Russell) |
+> | 3 | `aldias/kualitas` | Sab 5 Des 19.00 WITA |
+> | 4 | `aldias/shacl` | Sab 5 Des 23.00 WITA |
+>
+> Cara kerja hari ini (untuk asisten AI): tetap satu sesi = satu langkah = satu PR, tetapi
+> **jangan menunggu PR di-merge**. Langkah dianggap cukup untuk lanjut jika **PR-nya sudah
+> dibuka dan CI hijau**. Sesudah itu langsung mulai langkah berikutnya: `git switch main`,
+> `git pull`, lalu `git switch -c aldias/<topik>` dari `main` terbaru. File ketiga langkah tidak
+> saling bertabrakan. Jika ketua meminta perbaikan di PR lama, perbaiki di branch PR itu.
+> Langkah 5 (temuan uji Jenifa) mulai Min 6 Des; koreksi laporan Sen 7 Des.
+
 Baca dulu: [`docs/RANCANGAN.md`](../RANCANGAN.md) (bagian 3–5 dan 7) dan [`AGENTS.md`](../../AGENTS.md).
 
 ## Area file kamu (hanya ini yang boleh diubah)
@@ -126,7 +143,8 @@ Issue "Temuan uji" untuk area kamu.
 
 | Kapan | Target |
 |---|---|
-| s.d. Sel 1 Des | PR #1: CQ1–CQ8 + `docs/pertanyaan_kompetensi.md` (**checkpoint 1**) |
-| s.d. Jum 4 Des | PR #2: kualitas data + `/kualitas`; PR #3: SHACL + `/validasi` |
-| Sab 5 – Min 6 Des | Perbaikan dari temuan uji Jenifa |
+| ✅ Sab 5 Des | Langkah 1: CQ1–CQ4 (PR #1, sudah di-merge) |
+| Sab 5 Des 14.00 | Langkah 2: PR CQ5–CQ8 + `docs/pertanyaan_kompetensi.md` (direvisi, semula Sel 1 Des) |
+| Sab 5 Des 19.00 / 23.00 | Langkah 3: PR kualitas data + `/kualitas`; langkah 4: PR SHACL + `/validasi` (direvisi, semula Jum 4 Des) |
+| Min 6 Des | Perbaikan dari temuan uji Jenifa |
 | Sen 7 Des | Koreksi bagian CQ & kualitas di draf laporan Jenifa |
