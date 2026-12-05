@@ -17,9 +17,8 @@ Bicaralah dengan pengguna dalam Bahasa Indonesia yang sederhana.
 Tanyakan langsung: **"Kamu Russell, Aldias, atau Jenifa?"** (atau Gibran, sang ketua).
 Jangan menebak dari `git config user.name`. Setelah tahu, baca brief-nya sampai
 habis: `docs/tugas/russell.md`, `docs/tugas/aldias.md`, atau `docs/tugas/jenifa.md`.
-Login GitHub: Russell = `raselimanuel`, Aldias = `Aldias28`, Gibran = `GibranAlkatiri`,
-Jenifa = lihat `.github/kepemilikan.json` (jika masih `LOGIN_JENIFA_MENYUSUL`, Jenifa boleh
-bekerja dan commit lokal, tetapi minta ia mengabari Gibran sebelum membuka PR).
+Login GitHub: Russell = `raselimanuel`, Aldias = `Aldias28`, Jenifa = `JenifaVilia`,
+Gibran = `GibranAlkatiri`.
 
 ### 0.2 Siapkan lingkungan (sekali per komputer)
 

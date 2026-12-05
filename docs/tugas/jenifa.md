@@ -29,10 +29,9 @@ Repositori publik, jadi clone dan kerja lokal bisa langsung. **Push** baru bisa 
 menerima undangan kolaborator dari email GitHub. Belum ada undangan? Tetap kerjakan dan commit
 di komputer, lalu push setelah undangan diterima.
 
-Login GitHub kamu: **menyusul** (Gibran mengisinya di `.github/kepemilikan.json` setelah
-undangan diterima). Sebelum itu, cek kepemilikan file di CI akan menolak PR kamu, jadi kabari
-Gibran begitu undangan sudah diterima. Untuk `git config user.email` sementara boleh pakai
-email GitHub kamu sendiri.
+Login GitHub kamu: `JenifaVilia` (sudah terdaftar di `.github/kepemilikan.json` sejak 5 Des,
+jadi PR kamu bisa lolos cek kepemilikan file). Untuk `git config user.email` pakai
+`JenifaVilia@users.noreply.github.com`.
 
 Coba buka http://127.0.0.1:5000 dan http://127.0.0.1:5000/entitas/Tinutuan setelah `app.py` jalan.
 

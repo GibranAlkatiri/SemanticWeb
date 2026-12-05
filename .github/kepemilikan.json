@@ -37,8 +37,7 @@
         "docs/kualitas/*"
       ]
     },
-    "LOGIN_JENIFA_MENYUSUL": {
-      "_catatan": "Ganti kunci ini dengan login GitHub Jenifa setelah undangan kolaborator diterima.",
+    "JenifaVilia": {
       "nama": "Jenifa Vilia Ribka Maringka",
       "peran": "Dokumentasi & QA",
       "area": [
