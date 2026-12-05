@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+
+{% block judul %}Pemeriksaan Kualitas Data &middot; {{ APP_TITLE }}{% endblock %}
+
+{% block head %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='kualitas/kualitas.css') }}">
+{% endblock %}
+
+{% block isi %}
+  <h1>Pemeriksaan Kualitas Data Ontologi</h1>
+  <p class="subtitle">
+    Audit otomatis kelengkapan, konsistensi rentang nilai, dan keterhubungan entitas pada ontologi Kuliner Manado.
+  </p>
+
+  <div class="info-box">
+    <strong>Ringkasan:</strong>
+    {{ pemeriksaan | length }} pemeriksaan dijalankan &middot;
+    <strong>{{ jumlah_bersih }}</strong> bersih &middot;
+    <strong>{{ total_temuan }}</strong> total temuan.
+    {% if total_temuan > 0 %}
+      <span class="badge badge-warn">Perlu ditinjau</span>
+    {% else %}
+      <span class="badge badge-ok">Semua bersih</span>
+    {% endif %}
+  </div>
+
+  <table class="tabel">
+    <thead>
+      <tr>
+        <th>Kode</th>
+        <th>Pemeriksaan</th>
+        <th>Graf</th>
+        <th>Temuan</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in pemeriksaan %}
+      <tr>
+        <td><code>{{ p.kode }}</code></td>
+        <td><a href="#cek-{{ p.kode }}">{{ p.judul }}</a></td>
+        <td>{{ m.lencana(p.inferensi) }}</td>
+        <td><strong>{{ p.jumlah }}</strong></td>
+        <td>
+          {% if p.jumlah == 0 %}
+            <span class="badge badge-ok">Bersih</span>
+          {% else %}
+            <span class="badge badge-warn">{{ p.jumlah }} temuan</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  {% for p in pemeriksaan %}
+  <section id="cek-{{ p.kode }}" class="cek-panel">
+    <div class="cek-header">
+      <h2>{{ p.kode }}: {{ p.judul }}</h2>
+      {% if p.jumlah == 0 %}
+        <span class="badge badge-ok">0 temuan</span>
+      {% else %}
+        <span class="badge badge-warn">{{ p.jumlah }} temuan</span>
+      {% endif %}
+    </div>
+    <p class="muted">{{ p.deskripsi }}</p>
+    {% if p.jumlah == 0 %}
+      <p class="empty">Tidak ada pelanggaran ditemukan pada pemeriksaan ini.</p>
+    {% else %}
+      {{ m.tabel(p.hasil) }}
+    {% endif %}
+    {{ m.kotak_kueri(p.hasil, judul="SPARQL pemeriksaan " ~ p.kode) }}
+  </section>
+  {% endfor %}
+{% endblock %}

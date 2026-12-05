@@ -1,0 +1,8 @@
+# Kualitas 04: Bahan yang tidak pernah dipakai (mengandung) oleh item kuliner mana pun
+SELECT DISTINCT ?bahan WHERE {
+    ?bahan a/rdfs:subClassOf* kuliner:Bahan .
+    FILTER NOT EXISTS {
+        ?item kuliner:mengandung ?bahan .
+    }
+}
+ORDER BY ?bahan

@@ -1,0 +1,30 @@
+/* Gaya khusus halaman pemeriksaan kualitas & validasi SHACL (pemilik: Aldias) */
+.badge-ok {
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #047857;
+}
+
+.badge-warn {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #b91c1c;
+}
+
+.cek-panel {
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.cek-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cek-header h2 {
+  margin: 0;
+}
