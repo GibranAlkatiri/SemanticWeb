@@ -56,13 +56,17 @@ Sesuai aturan proyek (`AGENTS.md` bagian 3 & `docs/tugas/aldias.md`), area `onto
 1. **Opsi A (disarankan):** Tambahkan minimal 1 resep khas Manado yang benar-benar memakai `SambalRoa` sebagai bahan (misalnya `NasiGorengRoa` dengan `mengandung: ["Beras", "SambalRoa", "BawangMerah"]`), sehingga rantai transitif 3 tingkat (`NasiGorengRoa → SambalRoa → IkanRoaAsap → IkanRoa`) juga dapat didemonstrasikan pada CQ1 dan CQ2.
 2. **Opsi B:** Jika `SambalRoa` memang dimaksudkan khusus sebagai pelengkap sajian (`cocokDisajikanDengan`), cantumkan catatan desain di ontologi atau pertimbangkan memasukkan kategori pelengkap/sambal tersendiri.
 
-**Status saat ini:** Menunggu Issue dibuka & ditinjau oleh Gibran.
+**Status:** dilaporkan lewat Issue #5 dan diselesaikan dengan Opsi A (lihat bagian 4).
 
 ---
 
-## 4. Hasil setelah perbaikan (diisi setelah Gibran memperbarui ontologi)
+## 4. Hasil setelah perbaikan
 
-- **Commit / PR perbaikan ontologi:** *(menyusul setelah Issue diproses Gibran)*
-- **Hasil ulang Q4 (`kualitas_04_bahan_tidak_dipakai.rq`):** *(target: 0 temuan setelah perbaikan)*
-- **Screenshot sebelum perbaikan:** *(buka `http://127.0.0.1:5000/kualitas` dan simpan di `docs/kualitas/sebelum_perbaikan.png`)*
-- **Screenshot sesudah perbaikan:** *(simpan di `docs/kualitas/sesudah_perbaikan.png` setelah perbaikan ontologi di-merge)*
+Perbaikan dilakukan pada ontologi v1.1 (5 Des 2026, Issue #5 ditutup): ditambahkan resep
+`kuliner:NasiGorengRoa` (Nasi goreng roa, Kota Manado) yang `mengandung` `Beras`, `SambalRoa`,
+`BawangMerah`, dan `BawangPutih`. Setelah perbaikan, kueri Q4 (`kualitas_04_bahan_tidak_dipakai.rq`)
+menghasilkan **0 temuan** (sebelumnya 1), dan kelima pemeriksaan di `/kualitas` bersih.
+
+Efek tambahan: CQ1 dengan `?bahan = kuliner:IkanRoa` kini memperlihatkan rantai transitif tiga
+tingkat (`NasiGorengRoa → SambalRoa → IkanRoaAsap → IkanRoa`), yaitu 0 resep tanpa reasoning dan
+2 resep dengan reasoning (`NasiGorengRoa`, `TumisBungaPepaya`).
