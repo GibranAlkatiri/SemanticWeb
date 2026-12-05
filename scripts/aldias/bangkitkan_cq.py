@@ -92,7 +92,7 @@ DAFTAR_CQ = [
         "param_teks": "*(tanpa parameter)*",
         "teknik": "Agregasi `COUNT(DISTINCT ?resep)` + `GROUP BY` + `FILTER`",
         "aksioma": (
-            "Tidak ada perbedaan jumlah hasil (sama-sama 4 kategori dengan total 22 resep) "
+            "Tidak ada perbedaan jumlah hasil (sama-sama 4 kategori dengan total 23 resep) "
             "karena setiap resep sudah ditulis langsung pada subkelas kategori spesifiknya "
             "(`MakananUtama`, `Kudapan`, `Minuman`, `HidanganPendamping`). Klausa "
             "`FILTER(?kategori != kuliner:Resep && ?kategori != owl:Nothing)` menjaga agar "

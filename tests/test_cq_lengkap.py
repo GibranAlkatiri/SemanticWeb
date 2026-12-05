@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def test_cq5_jumlah_per_kategori_count_group_by():
-    """CQ5 menghitung jumlah resep per kategori (4 kategori, total 22 resep)."""
+    """CQ5 menghitung jumlah resep per kategori (4 kategori, total 23 resep)."""
     cmp = sparql.bandingkan("cq/cq05_jumlah_per_kategori", kolom="kategori")
     assert cmp["dengan"].kolom == ["kategori", "jumlah"]
     assert len(cmp["tanpa"]) == 4
@@ -20,12 +20,12 @@ def test_cq5_jumlah_per_kategori_count_group_by():
         for b in cmp["dengan"].baris
     }
     assert ringkas == {
-        "MakananUtama": 10,
+        "MakananUtama": 11,
         "Kudapan": 7,
         "Minuman": 3,
         "HidanganPendamping": 2,
     }
-    assert sum(ringkas.values()) == 22
+    assert sum(ringkas.values()) == 23
 
 
 def test_cq6_cari_resep_filter_pedas_dan_harga():
@@ -37,16 +37,16 @@ def test_cq6_cari_resep_filter_pedas_dan_harga():
         maksHarga=35000,
     )
     assert hasil.kolom == ["resep", "pedas", "harga"]
-    assert len(hasil) == 6
+    assert len(hasil) == 7
     for b in hasil.baris:
         assert int(b["pedas"]) >= 2
         assert int(b["harga"]) <= 35000
 
 
 def test_cq6_filter_opsional_tanpa_binding_mengembalikan_semua_resep():
-    """CQ6 tanpa binding tetap aman dijalankan dan mengembalikan seluruh 22 resep."""
+    """CQ6 tanpa binding tetap aman dijalankan dan mengembalikan seluruh 23 resep."""
     hasil = sparql.jalankan("cq/cq06_cari_resep", inferensi=True)
-    assert len(hasil) == 22
+    assert len(hasil) == 23
 
 
 @pytest.mark.parametrize(
@@ -57,7 +57,7 @@ def test_cq6_filter_opsional_tanpa_binding_mengembalikan_semua_resep():
             "resep",
             {"daerah": helpers.uri("KotaManado")},
             helpers.uri("Tinutuan"),
-            11,
+            12,
         ),
         (
             "cq/cq08_pasangan_sajian",

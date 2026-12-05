@@ -13,8 +13,8 @@ Dokumentasi 8 pertanyaan kompetensi (**CQ1–CQ8**) untuk aplikasi Web Semantik 
 | CQ3 | `cq03_anggota_kelas.rq` | `?kelas = kuliner:BahanNabati` | 0 | 28 | **Ya** | Hierarki kelas (`rdfs:subClassOf`) |
 | CQ4 | `cq04_resep_per_teknik.rq` | `?teknik = kuliner:Direbus` | 0 | 7 | **Ya** | Properti invers (`owl:inverseOf`) |
 | CQ5 | `cq05_jumlah_per_kategori.rq` | *(tanpa parameter)* | 4 | 4 | Tidak | Agregasi `COUNT(DISTINCT ?resep)` + `GROUP BY` + `FILTER` |
-| CQ6 | `cq06_cari_resep.rq` | `?minPedas = 2`, `?maksHarga = 35000` | 6 | 6 | Tidak | Property path (`a/rdfs:subClassOf*`) + `FILTER` numerik (`>=`, `<=`, `BOUND`) |
-| CQ7 | `cq07_kuliner_per_daerah.rq` | `?daerah = kuliner:KotaManado` | 0 | 11 | **Ya** | Properti invers (`owl:inverseOf`) |
+| CQ6 | `cq06_cari_resep.rq` | `?minPedas = 2`, `?maksHarga = 35000` | 7 | 7 | Tidak | Property path (`a/rdfs:subClassOf*`) + `FILTER` numerik (`>=`, `<=`, `BOUND`) |
+| CQ7 | `cq07_kuliner_per_daerah.rq` | `?daerah = kuliner:KotaManado` | 0 | 12 | **Ya** | Properti invers (`owl:inverseOf`) |
 | CQ8 | `cq08_pasangan_sajian.rq` | `?item = kuliner:SambalRoa` | 0 | 2 | **Ya** | Properti simetris (`owl:SymmetricProperty`) |
 
 Dari 8 pertanyaan kompetensi, **6 kueri (CQ1, CQ2, CQ3, CQ4, CQ7, CQ8)** menunjukkan perbedaan nyata sebelum dan sesudah reasoning OWL 2 RL (mencakup `owl:TransitiveProperty`, `rdfs:subClassOf`, `owl:inverseOf`, dan `owl:SymmetricProperty`), sementara **CQ5** menampilkan agregasi `COUNT` + `GROUP BY` dan **CQ6** menampilkan `FILTER` numerik serta property path.
@@ -163,7 +163,7 @@ ORDER BY DESC(?jumlah) ?kategori
 
 | kategori | jumlah |
 | --- | --- |
-| Makanan Utama (`MakananUtama`) | 10 |
+| Makanan Utama (`MakananUtama`) | 11 |
 | Kudapan (`Kudapan`) | 7 |
 | Minuman (`Minuman`) | 3 |
 | Hidangan Pendamping (`HidanganPendamping`) | 2 |
@@ -172,14 +172,14 @@ ORDER BY DESC(?jumlah) ?kategori
 
 | kategori | jumlah |
 | --- | --- |
-| Makanan Utama (`MakananUtama`) | 10 |
+| Makanan Utama (`MakananUtama`) | 11 |
 | Kudapan (`Kudapan`) | 7 |
 | Minuman (`Minuman`) | 3 |
 | Hidangan Pendamping (`HidanganPendamping`) | 2 |
 
 ### Aksioma penyebab perbedaan
 
-Tidak ada perbedaan jumlah hasil (sama-sama 4 kategori dengan total 22 resep) karena setiap resep sudah ditulis langsung pada subkelas kategori spesifiknya (`MakananUtama`, `Kudapan`, `Minuman`, `HidanganPendamping`). Klausa `FILTER(?kategori != kuliner:Resep && ?kategori != owl:Nothing)` menjaga agar inferensi refleksif `Resep rdfs:subClassOf Resep` pada OWL 2 RL tidak ikut terhitung sebagai kategori tersendiri.
+Tidak ada perbedaan jumlah hasil (sama-sama 4 kategori dengan total 23 resep) karena setiap resep sudah ditulis langsung pada subkelas kategori spesifiknya (`MakananUtama`, `Kudapan`, `Minuman`, `HidanganPendamping`). Klausa `FILTER(?kategori != kuliner:Resep && ?kategori != owl:Nothing)` menjaga agar inferensi refleksif `Resep rdfs:subClassOf Resep` pada OWL 2 RL tidak ikut terhitung sebagai kategori tersendiri.
 
 ## CQ6: Resep mana yang tingkat pedasnya >= P dan harganya <= H?
 
@@ -202,24 +202,26 @@ SELECT DISTINCT ?resep ?pedas ?harga WHERE {
 ORDER BY ?harga DESC(?pedas) ?resep
 ```
 
-### Hasil tanpa reasoning (6 baris)
+### Hasil tanpa reasoning (7 baris)
 
 | resep | pedas | harga |
 | --- | --- | --- |
 | Panada (`Panada`) | 2 | 5000 |
 | Gohu (`Gohu`) | 3 | 10000 |
 | Tumis bunga pepaya (`TumisBungaPepaya`) | 2 | 15000 |
+| Nasi goreng roa (`NasiGorengRoa`) | 2 | 25000 |
 | Nasi kuning Manado (`NasiKuningManado`) | 2 | 25000 |
 | Cakalang rica-rica (`CakalangRicaRica`) | 4 | 35000 |
 | Ikan kuah asam (`IkanKuahAsam`) | 2 | 35000 |
 
-### Hasil dengan reasoning (6 baris)
+### Hasil dengan reasoning (7 baris)
 
 | resep | pedas | harga |
 | --- | --- | --- |
 | Panada (`Panada`) | 2 | 5000 |
 | Gohu (`Gohu`) | 3 | 10000 |
 | Tumis bunga pepaya (`TumisBungaPepaya`) | 2 | 15000 |
+| Nasi goreng roa (`NasiGorengRoa`) | 2 | 25000 |
 | Nasi kuning Manado (`NasiKuningManado`) | 2 | 25000 |
 | Cakalang rica-rica (`CakalangRicaRica`) | 4 | 35000 |
 | Ikan kuah asam (`IkanKuahAsam`) | 2 | 35000 |
@@ -249,9 +251,9 @@ ORDER BY ?resep
 
 *(0 hasil — tidak ada baris)*
 
-### Hasil dengan reasoning (11 baris)
+### Hasil dengan reasoning (12 baris)
 
-Ayam tuturuga (`AyamTuturuga`) **[inferensi]**, Es brenebon (`EsBrenebon`) **[inferensi]**, Gohu (`Gohu`) **[inferensi]**, Klappertaart (`Klappertaart`) **[inferensi]**, Mie cakalang (`MieCakalang`) **[inferensi]**, Nasi kuning Manado (`NasiKuningManado`) **[inferensi]**, Panada (`Panada`) **[inferensi]**, Pisang goroho goreng (`PisangGorohoGoreng`) **[inferensi]**, Saraba (`Saraba`) **[inferensi]**, Tinutuan (Bubur Manado) (`Tinutuan`) **[inferensi]**, Tumis kangkung (`TumisKangkung`) **[inferensi]**
+Ayam tuturuga (`AyamTuturuga`) **[inferensi]**, Es brenebon (`EsBrenebon`) **[inferensi]**, Gohu (`Gohu`) **[inferensi]**, Klappertaart (`Klappertaart`) **[inferensi]**, Mie cakalang (`MieCakalang`) **[inferensi]**, Nasi goreng roa (`NasiGorengRoa`) **[inferensi]**, Nasi kuning Manado (`NasiKuningManado`) **[inferensi]**, Panada (`Panada`) **[inferensi]**, Pisang goroho goreng (`PisangGorohoGoreng`) **[inferensi]**, Saraba (`Saraba`) **[inferensi]**, Tinutuan (Bubur Manado) (`Tinutuan`) **[inferensi]**, Tumis kangkung (`TumisKangkung`) **[inferensi]**
 
 ### Aksioma penyebab perbedaan
 
