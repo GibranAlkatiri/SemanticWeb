@@ -1,0 +1,126 @@
+{# Halaman pencarian resep berdasarkan tingkat pedas & harga (pemilik: Russell). #}
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+
+{% block judul %}Cari Resep &middot; {{ APP_TITLE }}{% endblock %}
+
+{% block head %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='web/cari.css') }}">
+{% endblock %}
+
+{% block isi %}
+  <h1>Cari Resep Kuliner Manado</h1>
+  <p class="subtitle">
+    Saring resep berdasarkan tingkat pedas minimal (skala 0–5) dan harga perkiraan maksimal
+    menggunakan klausa SPARQL <code>FILTER</code> pada kueri CQ6.
+  </p>
+
+  <section class="preset-bar" aria-label="Contoh filter cepat">
+    <span class="preset-label">Filter cepat:</span>
+    {% for item in contoh_filter %}
+      {% set aktif = (not peringatan and min_pedas == item.min_pedas and maks_harga == item.maks_harga) %}
+      <a class="preset-pill{% if aktif %} preset-pill-aktif{% endif %}"
+         href="{{ url_for('web_cari.cari', min_pedas=item.min_pedas, maks_harga=item.maks_harga) }}">
+        {{ item.judul }}
+      </a>
+    {% endfor %}
+  </section>
+
+  <form class="card cari-form" method="get" action="{{ url_for('web_cari.cari') }}">
+    <div class="cari-form-grid">
+      <div class="field">
+        <label for="min-pedas">Tingkat pedas minimal (0–5)</label>
+        <select id="min-pedas" name="min_pedas">
+          <option value="">Semua tingkat pedas</option>
+          {% for nilai, keterangan in skala_pedas %}
+            <option value="{{ nilai }}"{% if min_pedas == nilai %} selected{% endif %}>
+              {{ nilai }} &mdash; {{ keterangan }}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="maks-harga">Harga maksimal (Rupiah)</label>
+        <input id="maks-harga"
+               name="maks_harga"
+               type="number"
+               min="0"
+               step="1000"
+               placeholder="mis. 35000 (kosongkan = tanpa batas)"
+               value="{{ maks_harga_raw }}">
+      </div>
+
+      <div class="field field-aksi">
+        <button type="submit">Cari resep</button>
+        <a class="btn-reset" href="{{ url_for('web_cari.cari') }}">Reset</a>
+      </div>
+    </div>
+  </form>
+
+  {% if peringatan %}
+    <div class="warning-box" role="alert">
+      <strong>Input tidak valid:</strong>
+      <ul class="peringatan-list">
+        {% for pesan in peringatan %}
+          <li>{{ pesan }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+
+  {% if hasil is not none %}
+    <div class="info-box ringkasan-cari">
+      <div>
+        <strong>Kriteria aktif:</strong>
+        {% if min_pedas is not none %}
+          Tingkat pedas &ge; <strong>{{ min_pedas }}</strong>
+        {% else %}
+          Semua tingkat pedas
+        {% endif %}
+        &middot;
+        {% if maks_harga is not none %}
+          Harga &le; <strong>{{ maks_harga_teks }}</strong>
+        {% else %}
+          Tanpa batas harga
+        {% endif %}
+      </div>
+      <span class="badge badge-eks">{{ baris_tampil | length }} resep ditemukan</span>
+    </div>
+
+    {% if baris_tampil %}
+      <table class="tabel">
+        <thead>
+          <tr>
+            <th class="col-no">#</th>
+            <th>Resep</th>
+            <th class="col-pedas">Tingkat pedas</th>
+            <th class="col-harga">Harga perkiraan</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for b in baris_tampil %}
+            <tr>
+              <td class="col-no">{{ loop.index }}</td>
+              <td>{{ m.nilai(b.resep) }}</td>
+              <td class="col-pedas">
+                <span class="badge {% if b.pedas >= 3 %}badge-pedas{% else %}badge-eks{% endif %}">
+                  {{ b.pedas }}/5
+                </span>
+                <span class="muted pedas-label">{{ b.label_pedas }}</span>
+              </td>
+              <td class="col-harga"><strong>{{ b.harga_teks }}</strong></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <p class="muted">{{ baris_tampil | length }} resep, diurutkan dari harga termurah lalu pedas tertinggi.</p>
+    {% else %}
+      <p class="empty">
+        Tidak ada resep yang memenuhi kriteria tersebut. Coba turunkan tingkat pedas minimal atau naikkan batas harga maksimal.
+      </p>
+    {% endif %}
+
+    {{ m.kotak_kueri(hasil) }}
+  {% endif %}
+{% endblock %}
