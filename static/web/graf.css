@@ -1,0 +1,338 @@
+/* Gaya khusus halaman visualisasi graf /graf (pemilik: Russell). */
+
+.preset-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.preset-label {
+  font-size: 13px;
+  font-weight: bold;
+  color: #4b5563;
+}
+
+.preset-pill {
+  display: inline-block;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: white;
+  border: 1px solid #cbd5e1;
+  color: #163a63;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.preset-pill:hover {
+  background: #eef2ff;
+  border-color: #163a63;
+}
+
+.preset-pill-aktif {
+  background: #163a63;
+  border-color: #163a63;
+  color: white;
+}
+
+.graf-fokus-form {
+  margin-bottom: 18px;
+}
+
+.graf-fokus-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 14px;
+  align-items: end;
+}
+
+.graf-fokus-form .field label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  color: #163a63;
+}
+
+.graf-fokus-form select {
+  margin-top: 6px;
+}
+
+.graf-fokus-form .field-aksi {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.graf-fokus-form .field-aksi button {
+  width: auto;
+  margin-top: 6px;
+  padding: 10px 20px;
+  white-space: nowrap;
+}
+
+.btn-reset {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: white;
+  color: #4b5563;
+  text-decoration: none;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.btn-reset:hover {
+  background: #f3f4f6;
+  color: #163a63;
+}
+
+.graf-ringkasan {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.graf-stat-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stat-pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.stat-netral {
+  background: #f3f4f6;
+  color: #1f2937;
+}
+
+.stat-eks {
+  background: var(--eks-bg);
+  color: var(--eks);
+}
+
+.stat-inf {
+  background: var(--inf-bg);
+  color: var(--inf);
+}
+
+.graf-panel {
+  padding: 16px 18px;
+}
+
+.graf-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.toolbar-kiri,
+.toolbar-kanan {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.graf-toolbar button {
+  width: auto;
+  margin-top: 0;
+  padding: 8px 14px;
+  font-size: 14px;
+}
+
+.btn-toggle {
+  background: #6b7280;
+  color: white;
+}
+
+.btn-toggle:hover {
+  background: #4b5563;
+}
+
+.btn-toggle-aktif {
+  background: var(--inf);
+  color: white;
+}
+
+.btn-toggle-aktif:hover {
+  background: #92400e;
+}
+
+.btn-sekunder {
+  background: white;
+  color: #163a63;
+  border: 1px solid #cbd5e1;
+}
+
+.btn-sekunder:hover {
+  background: #eef2ff;
+}
+
+.filter-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: bold;
+  color: #4b5563;
+}
+
+.filter-inline select {
+  width: auto;
+  margin-top: 0;
+  padding: 7px 10px;
+  font-size: 14px;
+}
+
+.graf-legenda {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px 18px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid #e5e7eb;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.legenda-grup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.legenda-judul {
+  font-weight: bold;
+  color: #374151;
+}
+
+.legenda-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.garis-sampel {
+  display: inline-block;
+  width: 24px;
+  height: 0;
+}
+
+.garis-eks {
+  border-top: 3px solid #163a63;
+}
+
+.garis-inf {
+  border-top: 3px dashed #b45309;
+}
+
+.titik-sampel {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+.titik-resep {
+  background: #163a63;
+}
+
+.titik-bahanolahan {
+  background: #7c3aed;
+}
+
+.titik-bahan {
+  background: #047857;
+}
+
+.titik-teknikmasak {
+  background: #0369a1;
+}
+
+.titik-daerah {
+  background: #be123c;
+}
+
+.graf-canvas {
+  width: 100%;
+  height: 540px;
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  background: #fcfdff;
+  position: relative;
+}
+
+.graf-loading {
+  padding: 24px;
+  text-align: center;
+}
+
+.graf-detail {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid #e5e7eb;
+  font-size: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.detail-aksi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.detail-link {
+  display: inline-block;
+  padding: 5px 11px;
+  border-radius: 8px;
+  background: #163a63;
+  color: white;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.detail-link:hover {
+  background: #24558f;
+}
+
+.detail-link-alt {
+  background: white;
+  color: #163a63;
+  border: 1px solid #cbd5e1;
+}
+
+.detail-link-alt:hover {
+  background: #eef2ff;
+}
+
+@media (max-width: 720px) {
+  .graf-fokus-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .graf-canvas {
+    height: 420px;
+  }
+}

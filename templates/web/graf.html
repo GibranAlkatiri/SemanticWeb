@@ -1,0 +1,154 @@
+{# Halaman visualisasi graf pengetahuan dengan vis-network (pemilik: Russell - fitur pilihan). #}
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+
+{% block judul %}Visualisasi Graf Pengetahuan &middot; {{ APP_TITLE }}{% endblock %}
+
+{% block head %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='web/graf.css') }}">
+{% endblock %}
+
+{% block isi %}
+  <h1>Visualisasi Graf Pengetahuan Kuliner Manado</h1>
+  <p class="subtitle">
+    Jejaring interaktif entitas dan relasi (<em>object property</em>) dari ontologi Kuliner Manado.
+    Tepi <strong>eksplisit</strong> berwarna biru solid, sedangkan tepi hasil <strong>inferensi OWL 2 RL</strong>
+    berwarna jingga putus-putus.
+  </p>
+
+  <section class="preset-bar" aria-label="Contoh fokus graf cepat">
+    <span class="preset-label">Fokus cepat:</span>
+    {% for item in contoh_fokus %}
+      {% set aktif = (not peringatan and fokus_raw == item.id) %}
+      <a class="preset-pill{% if aktif %} preset-pill-aktif{% endif %}"
+         href="{{ url_for('web_graf.graf', fokus=item.id) if item.id else url_for('web_graf.graf') }}">
+        {{ item.judul }}
+      </a>
+    {% endfor %}
+  </section>
+
+  <form class="card graf-fokus-form" method="get" action="{{ url_for('web_graf.graf') }}">
+    <div class="graf-fokus-grid">
+      <div class="field">
+        <label for="pilih-fokus">Fokuskan pada satu entitas (opsional)</label>
+        <select id="pilih-fokus" name="fokus">
+          <option value="">Seluruh ontologi (semua individu &amp; relasi)</option>
+          {% for grp in kelompok_fokus %}
+            <optgroup label="{{ grp.grup }}">
+              {% for oid, olabel in grp.opsi %}
+                <option value="{{ oid }}"{% if oid == fokus_raw %} selected{% endif %}>
+                  {{ olabel }} ({{ oid }})
+                </option>
+              {% endfor %}
+            </optgroup>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field field-aksi">
+        <button type="submit">Tampilkan graf</button>
+        {% if fokus_raw %}
+          <a class="btn-reset" href="{{ url_for('web_graf.graf') }}">Semua entitas</a>
+        {% endif %}
+      </div>
+    </div>
+  </form>
+
+  {% if peringatan %}
+    <div class="warning-box" role="alert">
+      <strong>Input tidak valid:</strong> {{ peringatan }}
+    </div>
+  {% endif %}
+
+  {% if graf_data %}
+    <div class="info-box graf-ringkasan">
+      <div>
+        {% if fokus_uri %}
+          <strong>Fokus:</strong> {{ m.nilai(fokus_uri) }}
+        {% else %}
+          <strong>Cakupan:</strong> Seluruh ontologi Kuliner Manado
+        {% endif %}
+      </div>
+      <div class="graf-stat-pills" id="graf-statistik">
+        <span class="stat-pill stat-netral">
+          Simpul: <strong id="stat-simpul">{{ graf_data.ringkasan.simpul }}</strong>
+        </span>
+        <span class="stat-pill stat-eks">
+          Eksplisit: <strong id="stat-eks">{{ graf_data.ringkasan.tepi_eksplisit }}</strong>
+        </span>
+        <span class="stat-pill stat-inf">
+          Inferensi: <strong id="stat-inf">{{ graf_data.ringkasan.tepi_inferensi }}</strong>
+        </span>
+      </div>
+    </div>
+
+    <section class="card graf-panel">
+      <div class="graf-toolbar">
+        <div class="toolbar-kiri">
+          <button type="button"
+                  id="btn-toggle-inferensi"
+                  class="btn-toggle btn-toggle-aktif"
+                  aria-pressed="true">
+            Sembunyikan inferensi
+          </button>
+
+          <label class="filter-inline" for="filter-properti">
+            <span>Relasi:</span>
+            <select id="filter-properti" aria-label="Filter jenis relasi">
+              <option value="">Semua relasi ({{ graf_data.ringkasan.tepi_total }})</option>
+              {% for p in graf_data.properti %}
+                <option value="{{ p.id }}">
+                  {{ p.label }} ({{ p.eks }} eks, {{ p.inf }} inf)
+                </option>
+              {% endfor %}
+            </select>
+          </label>
+        </div>
+
+        <div class="toolbar-kanan">
+          <button type="button" id="btn-fit" class="btn-sekunder">Sesuaikan tampilan</button>
+          <button type="button" id="btn-physics" class="btn-sekunder" aria-pressed="true">Bekukan tata letak</button>
+        </div>
+      </div>
+
+      <div class="graf-legenda" aria-label="Legenda graf">
+        <div class="legenda-grup">
+          <span class="legenda-judul">Tepi (relasi):</span>
+          <span class="legenda-item">
+            <span class="garis-sampel garis-eks"></span> Eksplisit (.owl)
+          </span>
+          <span class="legenda-item">
+            <span class="garis-sampel garis-inf"></span> Inferensi (OWL 2 RL)
+          </span>
+        </div>
+        <div class="legenda-grup">
+          <span class="legenda-judul">Simpul:</span>
+          {% for kat_id, kat_label in kelompok_kategori %}
+            <span class="legenda-item">
+              <span class="titik-sampel titik-{{ kat_id | lower }}"></span> {{ kat_label }}
+            </span>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div id="graf-canvas" class="graf-canvas" role="img" aria-label="Visualisasi graf entitas dan relasi Kuliner Manado">
+        <p class="muted graf-loading">Memuat visualisasi graf vis-network&hellip;</p>
+      </div>
+
+      <div id="graf-detail" class="graf-detail">
+        <span class="muted">
+          Klik simpul atau tepi pada graf untuk melihat detailnya. Klik ganda simpul untuk membuka halaman detail entitas.
+        </span>
+      </div>
+    </section>
+
+    {{ m.kotak_kueri(hasil, judul="SPARQL yang dijalankan untuk membangun graf") }}
+  {% endif %}
+{% endblock %}
+
+{% block script %}
+  {% if graf_data %}
+    <script id="graf-data" type="application/json">{{ graf_data | tojson }}</script>
+    <script src="https://cdn.jsdelivr.net/npm/vis-network@9.1.9/standalone/umd/vis-network.min.js"></script>
+    <script src="{{ url_for('static', filename='web/graf.js') }}"></script>
+  {% endif %}
+{% endblock %}
