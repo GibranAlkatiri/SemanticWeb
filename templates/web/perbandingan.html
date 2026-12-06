@@ -1,0 +1,185 @@
+{# Halaman perbandingan hasil tanpa vs dengan reasoning OWL 2 RL (pemilik: Russell). #}
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+
+{% block judul %}Perbandingan Reasoning &middot; {{ APP_TITLE }}{% endblock %}
+
+{% block head %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='web/perbandingan.css') }}">
+{% endblock %}
+
+{% block isi %}
+  <h1>Perbandingan Tanpa vs Dengan Reasoning</h1>
+  <p class="subtitle">
+    Jalankan kueri SPARQL yang sama pada graf eksplisit (tanpa reasoning) dan graf inferensi
+    (OWL 2 RL) untuk melihat fakta baru yang diturunkan oleh reasoner beserta aksioma penyebabnya.
+  </p>
+
+  <section class="preset-bar" aria-label="Contoh cepat perbandingan">
+    <span class="preset-label">Contoh cepat:</span>
+    {% for item in daftar_cq %}
+      {% set aktif = (item.id == spec.id and param_terpilih == item.default and not peringatan) %}
+      <a class="preset-pill{% if aktif %} preset-pill-aktif{% endif %}"
+         href="{{ url_for('web_perbandingan.perbandingan', cq=item.id, param=item.default) }}">
+        <strong>{{ item.kode }}</strong>: {{ item.contoh_singkat }}
+      </a>
+    {% endfor %}
+  </section>
+
+  <form class="card banding-form" method="get" action="{{ url_for('web_perbandingan.perbandingan') }}">
+    <div class="banding-form-grid">
+      <div class="field">
+        <label for="pilih-cq">Pertanyaan kompetensi (CQ)</label>
+        <select id="pilih-cq" name="cq">
+          {% for item in daftar_cq %}
+            <option value="{{ item.id }}"{% if item.id == spec.id %} selected{% endif %}>
+              {{ item.judul }}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label id="label-param" for="pilih-param">{{ spec.label_param }}</label>
+        <select id="pilih-param" name="param">
+          {% for oid, olabel in opsi_aktif %}
+            <option value="{{ oid }}"{% if oid == param_terpilih %} selected{% endif %}>
+              {{ olabel }} ({{ oid }})
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field field-submit">
+        <button type="submit">Bandingkan</button>
+      </div>
+    </div>
+  </form>
+
+  {% if peringatan %}
+    <div class="warning-box" role="alert">
+      <strong>Input tidak valid:</strong> {{ peringatan }}
+    </div>
+  {% endif %}
+
+  {% if cmp %}
+    {% set jml_tanpa = cmp.tanpa | length %}
+    {% set jml_dengan = cmp.dengan | length %}
+    {% set jml_baru = cmp.hanya_inferensi | length %}
+
+    <div class="info-box ringkasan-box">
+      <div class="ringkasan-utama">
+        <strong>{{ spec.kode }}:</strong> {{ spec.pertanyaan }}<br>
+        <span class="muted">
+          Parameter: <code>?{{ spec.binding }}</code> = {{ m.nilai(nilai_param) }}
+        </span>
+      </div>
+      <div class="ringkasan-angka">
+        <span class="stat-pill stat-eks">Tanpa reasoning: <strong>{{ jml_tanpa }}</strong></span>
+        <span class="stat-pill stat-inf">Dengan reasoning: <strong>{{ jml_dengan }}</strong></span>
+        {% if jml_baru > 0 %}
+          <span class="badge badge-inf">+{{ jml_baru }} hasil inferensi</span>
+        {% else %}
+          <span class="badge badge-eks">Tidak ada tambahan</span>
+        {% endif %}
+      </div>
+    </div>
+
+    <section class="aksioma-box">
+      <div class="aksioma-header">
+        <h2>Aksioma Penyebab Perbedaan</h2>
+        <span class="badge badge-inf">{{ spec.aksioma_kode }}</span>
+      </div>
+      <p class="aksioma-judul"><strong>{{ spec.aksioma_judul }}</strong></p>
+      <p>{{ spec.aksioma_penjelasan }}</p>
+      {% if jml_baru > 0 %}
+        <p class="aksioma-status">
+          Pada parameter <strong>{{ nilai_param | label }}</strong>, reasoning menambahkan
+          <strong>{{ jml_baru }}</strong> baris baru (ditandai latar jingga dan lencana
+          <span class="badge badge-inf">inferensi</span> pada kolom kanan).
+        </p>
+      {% else %}
+        <p class="aksioma-status muted">
+          Untuk parameter <strong>{{ nilai_param | label }}</strong>, hasil tanpa dan dengan
+          reasoning sama ({{ jml_dengan }} baris) karena belum ada rantai inferensi tambahan.
+          Coba contoh <a href="{{ url_for('web_perbandingan.perbandingan', cq=spec.id, param=spec.default) }}">{{ default_label }}</a>
+          untuk melihat perbedaan inferensi pada {{ spec.kode }}.
+        </p>
+      {% endif %}
+    </section>
+
+    <div class="banding-grid">
+      <section class="banding-kolom">
+        <div class="kolom-header">
+          <h2>Tanpa reasoning OWL 2 RL</h2>
+          <span class="badge badge-eks">{{ jml_tanpa }} hasil</span>
+        </div>
+        <p class="muted kolom-sub">Hanya fakta eksplisit yang tertulis di file <code>.owl</code>.</p>
+        {% if cmp.tanpa.baris %}
+          <table class="tabel">
+            <thead>
+              <tr>
+                <th class="col-no">#</th>
+                <th>{{ spec.label_kolom }}</th>
+                <th class="col-status">Asal fakta</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for b in cmp.tanpa.baris %}
+                <tr>
+                  <td class="col-no">{{ loop.index }}</td>
+                  <td>{{ m.nilai(b[cmp.kolom]) }}</td>
+                  <td class="col-status">{{ m.lencana(False) }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+          <p class="muted">{{ jml_tanpa }} baris eksplisit</p>
+        {% else %}
+          <p class="empty">Tidak ada hasil pada graf eksplisit (tanpa reasoning).</p>
+        {% endif %}
+      </section>
+
+      <section class="banding-kolom banding-kolom-inf">
+        <div class="kolom-header">
+          <h2>Dengan reasoning OWL 2 RL</h2>
+          <span class="badge badge-inf">{{ jml_dengan }} hasil</span>
+        </div>
+        <p class="muted kolom-sub">
+          Fakta eksplisit ditambah hasil deduksi reasoner. Baris baru diberi warna dan lencana inferensi.
+        </p>
+        {% if cmp.dengan.baris %}
+          <table class="tabel">
+            <thead>
+              <tr>
+                <th class="col-no">#</th>
+                <th>{{ spec.label_kolom }}</th>
+                <th class="col-status">Asal fakta</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for b in cmp.dengan.baris %}
+                {% set baru = b[cmp.kolom] in cmp.hanya_inferensi %}
+                <tr{% if baru %} class="row-inf"{% endif %}>
+                  <td class="col-no">{{ loop.index }}</td>
+                  <td>{{ m.nilai(b[cmp.kolom]) }}</td>
+                  <td class="col-status">{{ m.lencana(baru) }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+          <p class="muted">
+            {{ jml_dengan }} baris ({{ jml_baru }} hasil inferensi, {{ jml_dengan - jml_baru }} eksplisit)
+          </p>
+        {% else %}
+          <p class="empty">Tidak ada hasil pada graf inferensi.</p>
+        {% endif %}
+      </section>
+    </div>
+
+    {{ m.kotak_kueri(cmp.dengan, judul="SPARQL yang dijalankan (pada graf tanpa & dengan reasoning)") }}
+  {% endif %}
+{% endblock %}
+
+{% block script %}
+  <script id="opsi-per-cq-data" type="application/json">{{ opsi_per_cq | tojson }}</script>
+  <script src="{{ url_for('static', filename='web/perbandingan.js') }}"></script>
+{% endblock %}

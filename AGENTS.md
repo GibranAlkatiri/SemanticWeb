@@ -64,6 +64,13 @@ itu (misalnya boleh lanjut ke langkah berikutnya begitu PR sebelumnya dibuka dan
 langkah sekaligus, walaupun pengguna meminta "kerjakan semuanya". PR kecil lebih
 cepat ditinjau ketua.
 
+**Pengecualian khusus Russell (diputuskan ketua, 7 Des):** jika pengguna adalah Russell,
+aturan "satu langkah = satu PR" di atas **tidak berlaku**. Kerjakan semua sisa langkahnya
+(`/cari` yang sudah ada di branch `russell/cari`, ditambah `/graf`) dalam **satu sesi, satu branch `russell/final`, dan
+satu Pull Request**, mengikuti kotak **PR FINAL 7 DES** di `docs/tugas/russell.md`.
+Ini bukan konflik aturan; jangan berhenti untuk menanyakannya. Aturan lain (area file,
+aturan kode, tes, cek kepemilikan, tidak merge sendiri) tetap berlaku.
+
 ### 0.4 Kerjakan
 
 1. `git switch -c <nama>/<topik>` sesuai kolom Branch di "Urutan kerja".
