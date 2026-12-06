@@ -22,34 +22,33 @@ Login GitHub kamu: `raselimanuel`.
 ## PR FINAL 7 DES (berlaku sekarang, mengalahkan tabel "Urutan kerja" di bawah)
 
 > Langkah 1 (`/resep-per-bahan`, `/bahan-resep`, `/bahan-resep/inferensi`,
-> `/resep-per-teknik`) sudah di-merge ke `main` lewat PR #6. Langkah 5 juga sudah selesai
-> (kueri sementara `queries/web/cq*.rq` sudah dihapus). Code freeze Selasa 8 Des 21.00 WITA,
-> jadi **semua sisa pekerjaan Russell dikirim dalam SATU Pull Request terakhir**.
+> `/resep-per-teknik`, PR #6) dan langkah 2 (`/perbandingan`, PR #7) sudah di-merge ke
+> `main`. Langkah 5 juga sudah selesai (kueri sementara `queries/web/cq*.rq` sudah dihapus).
+> Code freeze Selasa 8 Des 21.00 WITA, jadi **semua sisa pekerjaan Russell dikirim dalam
+> SATU Pull Request terakhir**.
 >
 > **Batas: PR dibuka paling lambat Selasa 8 Des 12.00 WITA.**
 >
 > | Isi PR final | Route | File | Kueri |
 > |---|---|---|---|
-> | Langkah 2 (sudah ada di branch `russell/perbandingan`) | `/perbandingan` | `routes/web_perbandingan.py`, `templates/web/perbandingan.html`, `static/web/perbandingan.*` | CQ1, 2, 3, 4, 7, 8 lewat `sparql.bandingkan()` |
-> | Langkah 3 | `/cari` | `routes/web_cari.py` (+ template di `templates/web/` jika perlu) | `cq/cq06_cari_resep` (binding `minPedas`, `maksHarga`; kolom `resep`, `pedas`, `harga`) |
-> | Langkah 4 (fitur pilihan) | `/graf` | `routes/web_graf.py`, `templates/web/graf.html`, `static/web/graf.*` | `queries/web/graf_relasi.rq` (buatan kamu) |
-> | Tes | | `tests/test_web_perbandingan.py` (sudah ada), `tests/test_web_cari.py`, `tests/test_web_graf.py` | |
+> | Langkah 3 (**sudah ada** di branch `russell/cari`, tinggal dibawa) | `/cari` | `routes/web_cari.py`, `templates/web/cari.html`, `static/web/cari.css`, `tests/test_web_cari.py` | `cq/cq06_cari_resep` |
+> | Langkah 4 (fitur pilihan, **belum dibuat**) | `/graf` | `routes/web_graf.py`, `templates/web/graf.html`, `static/web/graf.*`, `tests/test_web_graf.py` | `queries/web/graf_relasi.rq` (buatan kamu) |
 >
 > **Cara kerja (untuk asisten AI):**
 >
-> 1. `git fetch origin` lalu `git switch -c russell/final origin/russell/perbandingan`
->    (branch baru yang **melanjutkan** isi `russell/perbandingan`, jangan mulai dari nol),
+> 1. `git fetch origin` lalu `git switch -c russell/final origin/russell/cari`
+>    (branch baru yang **melanjutkan** isi `russell/cari`; jangan membuat ulang `/cari`),
 >    lalu `git merge origin/main`.
-> 2. Tambahkan `/cari` dan `/graf` sesuai tabel "Yang harus dibuat" dan "Pola kode" di bawah.
+> 2. Tambahkan `/graf` sesuai tabel "Yang harus dibuat" dan "Pola kode" di bawah.
 >    Boleh beberapa commit, tetapi **semuanya di branch `russell/final`**.
-> 3. Sebelum push: `PY -m pytest -q` lulus, `PY app.py` lalu buka ketiga halaman
->    (`/perbandingan`, `/cari`, `/graf`), dan cek kepemilikan file (AGENTS.md 0.4 langkah 4)
+> 3. Sebelum push: `PY -m pytest -q` lulus, `PY app.py` lalu buka halaman
+>    `/cari` dan `/graf`, dan cek kepemilikan file (AGENTS.md 0.4 langkah 4)
 >    dengan `PR_AUTHOR=raselimanuel`.
 > 4. `git push -u origin russell/final`, lalu buka **satu** PR:
 >    `https://github.com/GibranAlkatiri/SemanticWeb/compare/main...russell/final?expand=1`.
 >    Isi template PR lengkap, termasuk bagian "Penggunaan alat AI". Screenshot tidak wajib
 >    (Jenifa yang mengambil screenshot untuk laporan).
-> 5. Branch `russell/perbandingan` tidak perlu dibuatkan PR sendiri; isinya ikut di `russell/final`.
+> 5. Branch `russell/cari` tidak perlu dibuatkan PR sendiri; isinya ikut di `russell/final`.
 >
 > Setelah PR final di-merge, pekerjaan kode Russell **selesai**. Yang tersisa hanya siap
 > menjelaskan route & fitur graf saat presentasi. Langkah 6 (perbaikan dari temuan uji
