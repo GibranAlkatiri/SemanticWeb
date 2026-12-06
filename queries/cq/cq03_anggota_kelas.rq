@@ -1,0 +1,5 @@
+# CQ3: Item apa saja yang termasuk kelas K (mis. BahanNabati)?
+SELECT DISTINCT ?item WHERE {
+    ?item a ?kelas .
+}
+ORDER BY ?item

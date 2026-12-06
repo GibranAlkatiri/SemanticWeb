@@ -1,0 +1,5 @@
+# CQ8: Sajian apa yang cocok dipadukan dengan X?
+SELECT DISTINCT ?pasangan WHERE {
+    ?item kuliner:cocokDisajikanDengan ?pasangan .
+}
+ORDER BY ?pasangan

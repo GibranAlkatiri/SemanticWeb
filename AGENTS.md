@@ -17,9 +17,8 @@ Bicaralah dengan pengguna dalam Bahasa Indonesia yang sederhana.
 Tanyakan langsung: **"Kamu Russell, Aldias, atau Jenifa?"** (atau Gibran, sang ketua).
 Jangan menebak dari `git config user.name`. Setelah tahu, baca brief-nya sampai
 habis: `docs/tugas/russell.md`, `docs/tugas/aldias.md`, atau `docs/tugas/jenifa.md`.
-Login GitHub: Russell = `raselimanuel`, Aldias = `Aldias28`, Gibran = `GibranAlkatiri`,
-Jenifa = lihat `.github/kepemilikan.json` (jika masih `LOGIN_JENIFA_MENYUSUL`, Jenifa boleh
-bekerja dan commit lokal, tetapi minta ia mengabari Gibran sebelum membuka PR).
+Login GitHub: Russell = `raselimanuel`, Aldias = `Aldias28`, Jenifa = `JenifaVilia`,
+Gibran = `GibranAlkatiri`.
 
 ### 0.2 Siapkan lingkungan (sekali per komputer)
 
@@ -57,6 +56,9 @@ Lihat tabel **"Urutan kerja"** di brief pengguna. Langkah dianggap selesai jika 
 tanda-selesainya sudah ada di `main`. Kerjakan langkah pertama yang belum selesai.
 Jika branch langkah itu sudah ada di `origin` (PR belum di-merge), lanjutkan branch itu
 (`git switch <branch>` lalu `git merge origin/main`), jangan membuat yang baru.
+
+**Pengecualian:** jika brief pengguna memuat kotak **PERCEPATAN**, ikuti aturan di kotak
+itu (misalnya boleh lanjut ke langkah berikutnya begitu PR sebelumnya dibuka dan CI hijau).
 
 **Satu sesi = satu langkah = satu Pull Request.** Jangan mengerjakan beberapa
 langkah sekaligus, walaupun pengguna meminta "kerjakan semuanya". PR kecil lebih

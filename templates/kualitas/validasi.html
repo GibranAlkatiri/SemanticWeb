@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+
+{% block judul %}Validasi SHACL &middot; {{ APP_TITLE }}{% endblock %}
+
+{% block head %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='kualitas/shacl.css') }}">
+{% endblock %}
+
+{% block isi %}
+  <h1>Validasi SHACL (pySHACL)</h1>
+  <p class="subtitle">
+    Memeriksa kesesuaian graf asli ontologi (<code>data/{{ ONTOLOGY_FILE }}</code>) terhadap aturan bentuk data SHACL dengan <code>inference="none"</code>.
+  </p>
+
+  <div class="info-box {% if conforms %}shacl-box-ok{% else %}shacl-box-fail{% endif %}">
+    <strong>Status validasi (<code>conforms</code>):</strong>
+    {% if conforms %}
+      <span class="badge shacl-ok">VALID (True)</span> &mdash; 0 pelanggaran ditemukan.
+    {% else %}
+      <span class="badge shacl-fail">TIDAK VALID (False)</span> &mdash; {{ pelanggaran | length }} pelanggaran ditemukan.
+    {% endif %}
+  </div>
+
+  <h2>Aturan yang diperiksa</h2>
+  <table class="tabel">
+    <thead>
+      <tr>
+        <th>Shape</th>
+        <th>Deskripsi aturan</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for nama, ket in aturan %}
+      <tr>
+        <td><code>kuliner:{{ nama }}</code></td>
+        <td>{{ ket }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h2>Daftar pelanggaran</h2>
+  {% if pelanggaran %}
+  <table class="tabel">
+    <thead>
+      <tr>
+        <th>Fokus (Individu)</th>
+        <th>Path</th>
+        <th>Nilai</th>
+        <th>Keparahan</th>
+        <th>Pesan</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in pelanggaran %}
+      <tr>
+        <td>{{ m.nilai(p.fokus) }}</td>
+        <td><code>{{ p.path }}</code></td>
+        <td>{{ m.nilai(p.nilai) }}</td>
+        <td><span class="badge shacl-fail">{{ p.keparahan }}</span></td>
+        <td>{{ p.pesan }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="empty">Tidak ada pelanggaran SHACL. Seluruh individu, resep, dan bahan olahan memenuhi aturan shapes.</p>
+  {% endif %}
+
+  <div class="query-box">
+    <h3>SHACL Shapes yang dijalankan <small class="muted">(shapes/kuliner_shapes.ttl)</small></h3>
+    <pre>{{ teks_shapes }}</pre>
+  </div>
+{% endblock %}

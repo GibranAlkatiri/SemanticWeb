@@ -1,0 +1,5 @@
+# CQ4: Resep apa saja yang dimasak dengan teknik T?
+SELECT DISTINCT ?resep WHERE {
+    ?teknik kuliner:diterapkanPada ?resep .
+}
+ORDER BY ?resep

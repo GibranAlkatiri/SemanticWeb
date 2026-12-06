@@ -1,0 +1,9 @@
+# CQ6: Resep mana yang tingkat pedasnya >= P dan harganya <= H?
+SELECT DISTINCT ?resep ?pedas ?harga WHERE {
+    ?resep a/rdfs:subClassOf* kuliner:Resep ;
+           kuliner:tingkatPedas ?pedas ;
+           kuliner:hargaPerkiraan ?harga .
+    FILTER(!BOUND(?minPedas) || ?pedas >= ?minPedas)
+    FILTER(!BOUND(?maksHarga) || ?harga <= ?maksHarga)
+}
+ORDER BY ?harga DESC(?pedas) ?resep

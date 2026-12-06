@@ -1,0 +1,6 @@
+# CQ2: Bahan apa saja yang dibutuhkan resep Y, langsung maupun tidak langsung?
+SELECT DISTINCT ?bahan WHERE {
+    ?resep a/rdfs:subClassOf* kuliner:Resep ;
+           kuliner:mengandung ?bahan .
+}
+ORDER BY ?bahan
