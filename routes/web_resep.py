@@ -1,7 +1,6 @@
-"""Route fitur resep, bahan, dan teknik masak (pemilik: Russell).
+﻿"""Route fitur resep, bahan, dan teknik masak (pemilik: Russell).
 
-Sementara memakai kueri di queries/web/ sesuai kontrak RANCANGAN bagian 4
-sambil menunggu queries/cq/ milik Aldias masuk ke main.
+Memakai kueri kompetensi (CQ) milik Aldias di queries/cq/.
 """
 from flask import Blueprint, redirect, render_template, request, url_for
 
@@ -58,7 +57,7 @@ def resep_per_bahan():
     bahan = helpers.entitas_dari_input(request.args.get("id"), kelas="Bahan")
     if bahan is None:
         return redirect(url_for("utama.index"))
-    hasil = sparql.jalankan("web/cq01_resep_per_bahan", inferensi=False, bahan=bahan)
+    hasil = sparql.jalankan("cq/cq01_resep_per_bahan", inferensi=False, bahan=bahan)
     return render_template(
         "hasil.html",
         judul=f"Resep yang memakai {helpers.label(bahan)}",
@@ -75,7 +74,7 @@ def bahan_resep():
     resep = helpers.entitas_dari_input(request.args.get("id"), kelas="Resep")
     if resep is None:
         return redirect(url_for("utama.index"))
-    hasil = sparql.jalankan("web/cq02_bahan_per_resep", inferensi=False, resep=resep)
+    hasil = sparql.jalankan("cq/cq02_bahan_per_resep", inferensi=False, resep=resep)
     return render_template(
         "hasil.html",
         judul=f"Bahan langsung untuk {helpers.label(resep)}",
@@ -92,7 +91,7 @@ def bahan_resep_inferensi():
     resep = helpers.entitas_dari_input(request.args.get("id"), kelas="Resep")
     if resep is None:
         return redirect(url_for("utama.index"))
-    hasil = sparql.jalankan("web/cq02_bahan_per_resep", inferensi=True, resep=resep)
+    hasil = sparql.jalankan("cq/cq02_bahan_per_resep", inferensi=True, resep=resep)
     return render_template(
         "hasil.html",
         judul=f"Semua bahan untuk {helpers.label(resep)} (dengan inferensi)",
@@ -109,7 +108,7 @@ def resep_per_teknik():
     teknik = helpers.entitas_dari_input(request.args.get("id"), kelas="TeknikMasak")
     if teknik is None:
         return redirect(url_for("utama.index"))
-    hasil = sparql.jalankan("web/cq04_resep_per_teknik", inferensi=True, teknik=teknik)
+    hasil = sparql.jalankan("cq/cq04_resep_per_teknik", inferensi=True, teknik=teknik)
     return render_template(
         "hasil.html",
         judul=f"Resep dengan teknik masak {helpers.label(teknik)}",

@@ -1,7 +1,0 @@
-# CQ1 (sementara, menunggu queries/cq/ milik Aldias):
-# Resep apa saja yang memakai bahan X (termasuk lewat bahan olahan)?
-SELECT DISTINCT ?resep WHERE {
-    ?resep a/rdfs:subClassOf* kuliner:Resep ;
-           kuliner:mengandung ?bahan .
-}
-ORDER BY ?resep
