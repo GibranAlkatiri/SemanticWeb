@@ -48,9 +48,9 @@ ORDER BY ?bahan
 
 ---
 
-## 3. Tindak lanjut: Issue ke Ketua / Ontology Engineer (Gibran)
+## 3. Tindak lanjut: Issue ke Ontology Engineer (Gibran)
 
-Sesuai aturan proyek (`AGENTS.md` bagian 3 & `docs/tugas/aldias.md`), area `ontologi/` dan `data/` dikelola oleh Gibran, sehingga temuan ini **tidak diubah sendiri**, melainkan dilaporkan melalui GitHub Issue (`permintaan-ke-ketua.md`).
+Data ontologi (`ontologi/`, `data/`) dikelola oleh ontology engineer, sehingga temuan ini **tidak diubah langsung oleh pemeriksa**, melainkan dilaporkan melalui GitHub Issue #5.
 
 **Ringkasan usulan perbaikan untuk Gibran:**
 1. **Opsi A (disarankan):** Tambahkan minimal 1 resep khas Manado yang benar-benar memakai `SambalRoa` sebagai bahan (misalnya `NasiGorengRoa` dengan `mengandung: ["Beras", "SambalRoa", "BawangMerah"]`), sehingga rantai transitif 3 tingkat (`NasiGorengRoa → SambalRoa → IkanRoaAsap → IkanRoa`) juga dapat didemonstrasikan pada CQ1 dan CQ2.

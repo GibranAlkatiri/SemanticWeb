@@ -19,9 +19,8 @@ def test_tidak_ada_modul_route_yang_gagal(app):
     assert not gagal, "\n\n".join(tb for _, tb in gagal)
 
 
-def test_minimal_5_fitur_terdaftar_atau_rancangan(app):
-    # Saat kerangka: baru 1 fitur. Batas 5 diaktifkan menjelang checkpoint 2.
-    assert len(app.config["FITUR"]) >= 1
+def test_minimal_5_fitur_terdaftar(app):
+    assert len(app.config["FITUR"]) >= 5
 
 
 def test_halaman_utama(client):
