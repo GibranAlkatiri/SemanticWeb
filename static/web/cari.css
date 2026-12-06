@@ -1,0 +1,152 @@
+/* Gaya khusus halaman pencarian resep /cari (pemilik: Russell). */
+
+.preset-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.preset-label {
+  font-size: 13px;
+  font-weight: bold;
+  color: #4b5563;
+}
+
+.preset-pill {
+  display: inline-block;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: white;
+  border: 1px solid #cbd5e1;
+  color: #163a63;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.preset-pill:hover {
+  background: #eef2ff;
+  border-color: #163a63;
+}
+
+.preset-pill-aktif {
+  background: #163a63;
+  border-color: #163a63;
+  color: white;
+}
+
+.cari-form {
+  margin-bottom: 20px;
+}
+
+.cari-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 14px;
+  align-items: end;
+}
+
+.cari-form .field label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  color: #163a63;
+}
+
+.cari-form select,
+.cari-form input[type="number"] {
+  width: 100%;
+  padding: 10px;
+  margin-top: 6px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  font-size: 15px;
+  box-sizing: border-box;
+  background: white;
+}
+
+.cari-form .field-aksi {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.cari-form .field-aksi button {
+  width: auto;
+  margin-top: 6px;
+  padding: 10px 20px;
+  white-space: nowrap;
+}
+
+.btn-reset {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: white;
+  color: #4b5563;
+  text-decoration: none;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.btn-reset:hover {
+  background: #f3f4f6;
+  color: #163a63;
+}
+
+.peringatan-list {
+  margin: 6px 0 0 18px;
+  padding: 0;
+}
+
+.ringkasan-cari {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.col-no {
+  width: 36px;
+  color: #6b7280;
+}
+
+.col-pedas {
+  white-space: nowrap;
+}
+
+.pedas-label {
+  font-size: 13px;
+  margin-left: 6px;
+}
+
+.badge-pedas {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #dc2626;
+}
+
+.col-harga {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.tabel th.col-harga {
+  text-align: right;
+}
+
+@media (max-width: 720px) {
+  .cari-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cari-form .field-aksi button,
+  .btn-reset {
+    flex: 1;
+    text-align: center;
+  }
+}

@@ -1,0 +1,10 @@
+# Relasi antar-individu (object property) pada ontologi Kuliner Manado untuk visualisasi graf.
+SELECT DISTINCT ?s ?p ?o WHERE {
+    ?p a owl:ObjectProperty .
+    ?s ?p ?o .
+    ?s a owl:NamedIndividual .
+    ?o a owl:NamedIndividual .
+    FILTER(?s != ?o)
+    FILTER(!BOUND(?fokus) || ?s = ?fokus || ?o = ?fokus)
+}
+ORDER BY ?s ?p ?o
