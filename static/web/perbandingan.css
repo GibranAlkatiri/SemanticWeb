@@ -1,0 +1,216 @@
+/* Gaya khusus halaman perbandingan tanpa vs dengan reasoning (pemilik: Russell). */
+
+.preset-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.preset-label {
+  font-size: 13px;
+  font-weight: bold;
+  color: #4b5563;
+}
+
+.preset-pill {
+  display: inline-block;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: white;
+  border: 1px solid #cbd5e1;
+  color: #163a63;
+  text-decoration: none;
+  font-size: 13px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.preset-pill:hover {
+  background: #eef2ff;
+  border-color: #163a63;
+}
+
+.preset-pill-aktif {
+  background: #163a63;
+  border-color: #163a63;
+  color: white;
+}
+
+.preset-pill-aktif:hover {
+  background: #24558f;
+}
+
+.banding-form {
+  margin-bottom: 20px;
+}
+
+.banding-form-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr auto;
+  gap: 14px;
+  align-items: end;
+}
+
+.banding-form .field label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  color: #163a63;
+}
+
+.banding-form select,
+.banding-form button {
+  margin-top: 6px;
+}
+
+.banding-form .field-submit button {
+  width: auto;
+  padding: 10px 22px;
+  white-space: nowrap;
+}
+
+.ringkasan-box {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.ringkasan-angka {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.stat-pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.stat-eks {
+  background: var(--eks-bg);
+  color: var(--eks);
+}
+
+.stat-inf {
+  background: var(--inf-bg);
+  color: var(--inf);
+}
+
+.aksioma-box {
+  background: white;
+  padding: 18px 20px;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  border-left: 5px solid var(--inf);
+  margin-bottom: 20px;
+}
+
+.aksioma-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.aksioma-header h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.aksioma-judul {
+  margin: 10px 0 6px;
+  color: #163a63;
+}
+
+.aksioma-box p {
+  margin: 6px 0;
+  line-height: 1.5;
+}
+
+.aksioma-status {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #e5e7eb;
+  font-size: 14px;
+}
+
+.banding-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.banding-kolom {
+  background: white;
+  padding: 18px 20px;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  border-top: 4px solid var(--eks);
+}
+
+.banding-kolom-inf {
+  border-top-color: var(--inf);
+}
+
+.kolom-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.kolom-header h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.kolom-sub {
+  margin: 6px 0 14px;
+  font-size: 13px;
+}
+
+.banding-kolom .tabel {
+  box-shadow: none;
+  border: 1px solid #e5e7eb;
+}
+
+.banding-kolom .empty {
+  box-shadow: none;
+  border: 1px dashed #cbd5e1;
+  background: #f9fafb;
+}
+
+.col-no {
+  width: 34px;
+  color: #6b7280;
+}
+
+.col-status {
+  width: 92px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.tabel th.col-status {
+  text-align: right;
+}
+
+@media (max-width: 760px) {
+  .banding-form-grid,
+  .banding-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .banding-form .field-submit button {
+    width: 100%;
+  }
+}
