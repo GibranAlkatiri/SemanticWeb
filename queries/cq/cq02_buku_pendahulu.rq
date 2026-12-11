@@ -1,0 +1,9 @@
+# CQ2: Buku apa saja yang perlu dibaca lebih dulu sebelum buku Y, dan dalam urutan apa?
+# ?urutan = 1 + banyaknya pendahulu dari buku pendahulu itu sendiri (buku pertama seri = 1).
+SELECT ?pendahulu ?tahun ((COUNT(DISTINCT ?sebelumnya) + 1) AS ?urutan) WHERE {
+    ?buku pustaka:lanjutanDari ?pendahulu .
+    ?pendahulu pustaka:tahunTerbit ?tahun .
+    OPTIONAL { ?pendahulu pustaka:lanjutanDari ?sebelumnya }
+}
+GROUP BY ?pendahulu ?tahun
+ORDER BY ?urutan ?tahun

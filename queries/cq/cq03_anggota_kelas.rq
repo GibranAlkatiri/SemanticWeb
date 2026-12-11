@@ -1,4 +1,4 @@
-# CQ3: Item apa saja yang termasuk kelas K (mis. BahanNabati)?
+# CQ3: Individu apa saja yang termasuk kelas K (mis. Buku atau Anggota)?
 SELECT DISTINCT ?item WHERE {
     ?item a ?kelas .
 }

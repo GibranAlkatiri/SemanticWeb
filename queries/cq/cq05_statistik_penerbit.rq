@@ -1,0 +1,7 @@
+# CQ5: Berapa jumlah judul dan total eksemplar buku dari setiap penerbit?
+SELECT ?penerbit (COUNT(DISTINCT ?buku) AS ?jumlahJudul) (SUM(?eksemplar) AS ?totalEksemplar) WHERE {
+    ?buku pustaka:diterbitkanOleh ?penerbit ;
+          pustaka:jumlahEksemplar ?eksemplar .
+}
+GROUP BY ?penerbit
+ORDER BY DESC(?jumlahJudul) ?penerbit

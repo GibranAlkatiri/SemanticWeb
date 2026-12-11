@@ -1,0 +1,12 @@
+/* Gaya halaman /peminjaman (pemilik: Gibran). */
+.pinjam-form {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.pinjam-form label { font-weight: bold; }
+.status-ok { background: #dcfce7; color: #166534; }
+.status-pinjam { background: #e0e7ff; color: #1e3a8a; }
+.status-telat { background: #fee2e2; color: #991b1b; }

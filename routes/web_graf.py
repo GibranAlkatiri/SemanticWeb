@@ -10,7 +10,7 @@ bp = Blueprint("web_graf", __name__)
 FITUR = [{
     "judul": "Visualisasi graf pengetahuan",
     "deskripsi": (
-        "Jelajahi jejaring entitas dan relasi Kuliner Manado secara interaktif (vis-network). "
+        "Jelajahi jejaring buku, penulis, penerbit, anggota, dan peminjaman secara interaktif (vis-network). "
         "Tepi eksplisit dan hasil inferensi OWL 2 RL dibedakan warna dan dapat ditampilkan/disembunyikan."
     ),
     "endpoint": "web_graf.graf",
@@ -22,57 +22,38 @@ FITUR = [{
 }]
 
 KELOMPOK_KATEGORI = [
-    ("Resep", "Resep"),
-    ("BahanOlahan", "Bahan olahan"),
-    ("Bahan", "Bahan"),
-    ("TeknikMasak", "Teknik masak"),
-    ("Daerah", "Daerah"),
+    ("Buku", "Buku"),
+    ("Penulis", "Penulis"),
+    ("Penerbit", "Penerbit"),
+    ("Anggota", "Anggota"),
+    ("Peminjaman", "Peminjaman"),
 ]
 LABEL_KATEGORI = dict(KELOMPOK_KATEGORI)
 
 CONTOH_FOKUS = [
     {"id": "", "judul": "Seluruh ontologi"},
-    {"id": "NasiJaha", "judul": "Nasi Jaha (transitif)"},
-    {"id": "Kelapa", "judul": "Kelapa (transitif + invers)"},
-    {"id": "SambalRoa", "judul": "Sambal Roa (simetris + transitif)"},
-    {"id": "Tinutuan", "judul": "Tinutuan"},
-    {"id": "KotaManado", "judul": "Kota Manado (invers)"},
-    {"id": "Direbus", "judul": "Direbus (invers)"},
+    {"id": "Edensor", "judul": "Edensor (transitif + invers)"},
+    {"id": "BumiManusia", "judul": "Bumi Manusia (seri)"},
+    {"id": "AndreaHirata", "judul": "Andrea Hirata (invers)"},
+    {"id": "RinaWowor", "judul": "Rina Wowor (rantai properti)"},
+    {"id": "SemanticWebWorkingOntologist", "judul": "Working Ontologist (simetris)"},
+    {"id": "GramediaPustakaUtama", "judul": "Gramedia (invers)"},
 ]
 
 
 def _kategori_simpul(entitas) -> str:
     """Tentukan kategori visual untuk satu individu (hanya baca graf cache)."""
     g = graph.graf_inferensi()
-    if (entitas, RDF.type, K.Resep) in g:
-        return "Resep"
-    if (entitas, RDF.type, K.BahanOlahan) in g:
-        return "BahanOlahan"
-    if (entitas, RDF.type, K.Bahan) in g:
-        return "Bahan"
-    if (entitas, RDF.type, K.TeknikMasak) in g:
-        return "TeknikMasak"
-    if (entitas, RDF.type, K.Daerah) in g:
-        return "Daerah"
+    for kategori, _label in KELOMPOK_KATEGORI:
+        if (entitas, RDF.type, K[kategori]) in g:
+            return kategori
     return "Lainnya"
 
 
 def _opsi_fokus_berkelompok() -> tuple[list[dict], set[str]]:
     """Kelompokkan semua individu domain untuk dropdown fokus entitas."""
-    resep = helpers.daftar_individu("Resep")
-    bahan_olahan = helpers.daftar_individu("BahanOlahan")
-    id_olahan = {oid for oid, _ in bahan_olahan}
-    bahan_lain = [(oid, lbl) for oid, lbl in helpers.daftar_individu("Bahan") if oid not in id_olahan]
-    teknik = helpers.daftar_individu("TeknikMasak")
-    daerah = helpers.daftar_individu("Daerah")
-
-    kelompok = [
-        {"grup": "Resep", "opsi": resep},
-        {"grup": "Bahan olahan", "opsi": bahan_olahan},
-        {"grup": "Bahan dasar", "opsi": bahan_lain},
-        {"grup": "Teknik masak", "opsi": teknik},
-        {"grup": "Daerah", "opsi": daerah},
-    ]
+    kelompok = [{"grup": label, "opsi": helpers.daftar_individu(kelas)}
+                for kelas, label in KELOMPOK_KATEGORI]
     valid_ids = {oid for g in kelompok for oid, _ in g["opsi"]}
     return kelompok, valid_ids
 

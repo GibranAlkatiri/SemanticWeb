@@ -1,4 +1,4 @@
-/* Gaya khusus halaman pencarian resep /cari (pemilik: Russell). */
+/* Gaya khusus halaman pencarian buku /cari (pemilik: Russell). */
 
 .preset-bar {
   display: flex;
@@ -115,27 +115,16 @@
   color: #6b7280;
 }
 
-.col-pedas {
+.col-tahun {
   white-space: nowrap;
 }
 
-.pedas-label {
-  font-size: 13px;
-  margin-left: 6px;
-}
-
-.badge-pedas {
-  background: #fef2f2;
-  color: #b91c1c;
-  border: 1px solid #dc2626;
-}
-
-.col-harga {
+.col-halaman {
   text-align: right;
   white-space: nowrap;
 }
 
-.tabel th.col-harga {
+.tabel th.col-halaman {
   text-align: right;
 }
 

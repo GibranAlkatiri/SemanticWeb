@@ -22,10 +22,11 @@ def test_kartu_graf_dan_semua_route_russell_terdaftar_di_beranda(client):
     assert r.status_code == 200
     html = r.data.decode("utf-8")
     for path in (
-        "/resep-per-bahan",
-        "/bahan-resep",
-        "/bahan-resep/inferensi",
-        "/resep-per-teknik",
+        "/seri",
+        "/seri/inferensi",
+        "/pendahulu",
+        "/karya-penulis",
+        "/terbitan",
         "/perbandingan",
         "/cari",
         "/graf",
@@ -47,47 +48,50 @@ def test_graf_seluruh_ontologi_membedakan_eksplisit_dan_inferensi(client):
 
     data = _ekstrak_graf_json(html)
     assert data["fokus_id"] is None
-    assert data["ringkasan"]["simpul"] == 78
-    assert data["ringkasan"]["tepi_eksplisit"] == 163
-    assert data["ringkasan"]["tepi_inferensi"] == 239
-    assert data["ringkasan"]["tepi_total"] == 402
+    assert data["ringkasan"]["simpul"] == 76
+    assert data["ringkasan"]["tepi_eksplisit"] == 105
+    assert data["ringkasan"]["tepi_inferensi"] == 136
+    assert data["ringkasan"]["tepi_total"] == 241
 
     tepi_map = {(e["from"], e["predikat"], e["to"]): e["inferensi"] for e in data["edges"]}
-    assert tepi_map[("NasiJaha", "mengandung", "Santan")] is False
-    assert tepi_map[("NasiJaha", "mengandung", "Kelapa")] is True
-    assert tepi_map[("Dibakar", "diterapkanPada", "IkanBakarDabuDabu")] is True
-    assert tepi_map[("SambalRoa", "cocokDisajikanDengan", "Tinutuan")] is True
+    assert tepi_map[("Edensor", "lanjutanDari", "SangPemimpi")] is False
+    assert tepi_map[("Edensor", "lanjutanDari", "LaskarPelangi")] is True
+    assert tepi_map[("AndreaHirata", "menulis", "Edensor")] is True
+    assert tepi_map[("RinaWowor", "pernahMeminjam", "Edensor")] is True
+    assert tepi_map[("SemanticWebWorkingOntologist", "berkaitanDengan", "SemanticWebPrimer")] is True
 
 
 def test_graf_fokus_entitas_menampilkan_tepi_eksplisit_dan_inferensi(client):
-    r = client.get("/graf?fokus=NasiJaha")
+    r = client.get("/graf?fokus=Edensor")
     assert r.status_code == 200
     html = r.data.decode("utf-8")
     assert "SPARQL yang dijalankan" in html
 
     data = _ekstrak_graf_json(html)
-    assert data["fokus_id"] == "NasiJaha"
+    assert data["fokus_id"] == "Edensor"
     assert data["ringkasan"]["tepi_eksplisit"] > 0
     assert data["ringkasan"]["tepi_inferensi"] > 0
 
     tepi_map = {(e["from"], e["predikat"], e["to"]): e["inferensi"] for e in data["edges"]}
-    assert tepi_map[("NasiJaha", "mengandung", "Santan")] is False
-    assert tepi_map[("NasiJaha", "mengandung", "Kelapa")] is True
+    assert tepi_map[("Edensor", "lanjutanDari", "SangPemimpi")] is False
+    assert tepi_map[("Edensor", "dilanjutkanOleh", "MaryamahKarpov")] is True
 
 
 def test_graf_fokus_simetris_dan_invers(client):
-    r_sym = client.get("/graf?fokus=SambalRoa")
+    r_sym = client.get("/graf?fokus=SemanticWebWorkingOntologist")
     assert r_sym.status_code == 200
     data_sym = _ekstrak_graf_json(r_sym.data.decode("utf-8"))
     tepi_sym = {(e["from"], e["predikat"], e["to"]): e["inferensi"] for e in data_sym["edges"]}
-    assert tepi_sym[("SambalRoa", "cocokDisajikanDengan", "Tinutuan")] is True
+    assert tepi_sym[("SemanticWebPrimer", "berkaitanDengan", "SemanticWebWorkingOntologist")] is False
+    assert tepi_sym[("SemanticWebWorkingOntologist", "berkaitanDengan", "SemanticWebPrimer")] is True
 
-    r_inv = client.get("/graf?fokus=KotaManado")
+    r_inv = client.get("/graf?fokus=RinaWowor")
     assert r_inv.status_code == 200
     data_inv = _ekstrak_graf_json(r_inv.data.decode("utf-8"))
     tepi_inv = {(e["from"], e["predikat"], e["to"]): e["inferensi"] for e in data_inv["edges"]}
-    assert tepi_inv[("Tinutuan", "berasalDari", "KotaManado")] is False
-    assert tepi_inv[("KotaManado", "memilikiKulinerKhas", "Tinutuan")] is True
+    assert tepi_inv[("PJ001", "peminjam", "RinaWowor")] is False
+    assert tepi_inv[("RinaWowor", "melakukanPeminjaman", "PJ001")] is True
+    assert tepi_inv[("RinaWowor", "pernahMeminjam", "LaskarPelangi")] is True
 
 
 def test_kueri_graf_relasi_dan_graf_cache_tidak_termodifikasi():
@@ -106,9 +110,9 @@ def test_kueri_graf_relasi_dan_graf_cache_tidak_termodifikasi():
     "url",
     [
         "/graf?fokus=TidakAda",
-        "/graf?fokus=Resep",
-        "/graf?fokus=BahanNabati",
-        "/graf?fokus=Kelapa%20}%20DROP",
+        "/graf?fokus=Buku",
+        "/graf?fokus=BukuFiksi",
+        "/graf?fokus=Edensor%20}%20DROP",
     ],
 )
 def test_graf_fokus_tidak_valid_menampilkan_peringatan_bukan_500(client, url):

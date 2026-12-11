@@ -1,4 +1,4 @@
-"""Route pencarian resep berdasarkan tingkat pedas & harga (pemilik: Russell)."""
+"""Route pencarian buku berdasarkan tahun terbit & jumlah halaman (pemilik: Russell)."""
 from flask import Blueprint, render_template, request
 
 from core import sparql
@@ -6,35 +6,27 @@ from core import sparql
 bp = Blueprint("web_cari", __name__)
 
 FITUR = [{
-    "judul": "Cari resep (pedas & harga)",
+    "judul": "Cari buku (tahun & tebal)",
     "deskripsi": (
-        "Saring resep Kuliner Manado berdasarkan tingkat pedas minimal (0–5) "
-        "dan harga perkiraan maksimal (Rupiah) menggunakan SPARQL FILTER."
+        "Saring koleksi berdasarkan tahun terbit minimal dan jumlah halaman maksimal "
+        "menggunakan SPARQL FILTER dengan parameter opsional."
     ),
     "endpoint": "web_cari.cari",
     "pilihan": None,
     "inferensi": False,
     "urutan": 55,
     "pemilik": "Russell",
-    "tombol": "Cari resep",
+    "tombol": "Cari buku",
 }]
 
-SKALA_PEDAS = [
-    (0, "Tidak pedas"),
-    (1, "Pedas ringan"),
-    (2, "Pedas sedang"),
-    (3, "Pedas"),
-    (4, "Sangat pedas"),
-    (5, "Ekstra pedas"),
-]
-LABEL_PEDAS = dict(SKALA_PEDAS)
+TAHUN_MIN, TAHUN_MAKS = 1450, 2026
 
 CONTOH_FILTER = [
-    {"judul": "Semua resep", "min_pedas": None, "maks_harga": None},
-    {"judul": "Pedas ≥ 2 & ≤ Rp 35.000", "min_pedas": 2, "maks_harga": 35000},
-    {"judul": "Pedas ≥ 3 & ≤ Rp 30.000", "min_pedas": 3, "maks_harga": 30000},
-    {"judul": "Sangat pedas (≥ 4)", "min_pedas": 4, "maks_harga": None},
-    {"judul": "Hemat (≤ Rp 15.000)", "min_pedas": None, "maks_harga": 15000},
+    {"judul": "Semua buku", "min_tahun": None, "maks_halaman": None},
+    {"judul": "Terbit ≥ 2010 & ≤ 450 halaman", "min_tahun": 2010, "maks_halaman": 450},
+    {"judul": "Terbit ≥ 2000", "min_tahun": 2000, "maks_halaman": None},
+    {"judul": "Tipis (≤ 300 halaman)", "min_tahun": None, "maks_halaman": 300},
+    {"judul": "Terbit ≥ 2009 & ≤ 600 halaman", "min_tahun": 2009, "maks_halaman": 600},
 ]
 
 
@@ -56,55 +48,45 @@ def _parse_int_opsional(teks: str | None, nama: str, minimum: int, maksimum: int
     return nilai, None
 
 
-def _format_rupiah(angka) -> str:
-    try:
-        return f"Rp {int(angka):,}".replace(",", ".")
-    except (ValueError, TypeError):
-        return str(angka)
-
-
 @bp.route("/cari")
 def cari():
-    min_pedas_raw = request.args.get("min_pedas", "")
-    maks_harga_raw = request.args.get("maks_harga", "")
+    min_tahun_raw = request.args.get("min_tahun", "")
+    maks_halaman_raw = request.args.get("maks_halaman", "")
 
-    min_pedas, galat_pedas = _parse_int_opsional(
-        min_pedas_raw, "Tingkat pedas minimal", minimum=0, maksimum=5
+    min_tahun, galat_tahun = _parse_int_opsional(
+        min_tahun_raw, "Tahun terbit minimal", minimum=TAHUN_MIN, maksimum=TAHUN_MAKS
     )
-    maks_harga, galat_harga = _parse_int_opsional(
-        maks_harga_raw, "Harga maksimal", minimum=0
+    maks_halaman, galat_halaman = _parse_int_opsional(
+        maks_halaman_raw, "Jumlah halaman maksimal", minimum=1
     )
 
-    peringatan = [g for g in (galat_pedas, galat_harga) if g]
+    peringatan = [g for g in (galat_tahun, galat_halaman) if g]
     hasil = None
     baris_tampil = []
 
     if not peringatan:
         hasil = sparql.jalankan(
-            "cq/cq06_cari_resep",
+            "cq/cq06_cari_buku",
             inferensi=False,
-            minPedas=min_pedas,
-            maksHarga=maks_harga,
+            minTahun=min_tahun,
+            maksHalaman=maks_halaman,
         )
         for b in hasil.baris:
-            pedas_int = int(b["pedas"])
             baris_tampil.append({
-                "resep": b["resep"],
-                "pedas": pedas_int,
-                "label_pedas": LABEL_PEDAS.get(pedas_int, str(pedas_int)),
-                "harga": int(b["harga"]),
-                "harga_teks": _format_rupiah(b["harga"]),
+                "buku": b["buku"],
+                "tahun": int(b["tahun"]),
+                "halaman": int(b["halaman"]),
             })
 
     return render_template(
         "web/cari.html",
-        skala_pedas=SKALA_PEDAS,
         contoh_filter=CONTOH_FILTER,
-        min_pedas=min_pedas,
-        maks_harga=maks_harga,
-        min_pedas_raw=min_pedas_raw.strip(),
-        maks_harga_raw=maks_harga_raw.strip(),
-        maks_harga_teks=_format_rupiah(maks_harga) if maks_harga is not None else None,
+        tahun_min=TAHUN_MIN,
+        tahun_maks=TAHUN_MAKS,
+        min_tahun=min_tahun,
+        maks_halaman=maks_halaman,
+        min_tahun_raw=min_tahun_raw.strip(),
+        maks_halaman_raw=maks_halaman_raw.strip(),
         peringatan=peringatan,
         hasil=hasil,
         baris_tampil=baris_tampil,

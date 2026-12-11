@@ -7,7 +7,8 @@ bp = Blueprint("kualitas", __name__)
 
 FITUR = [{
     "judul": "Pemeriksaan kualitas data",
-    "deskripsi": "Menjalankan 5 kueri pemeriksaan kelengkapan atribut, skala pedas, dan pemakaian bahan pada ontologi.",
+    "deskripsi": "Menjalankan 6 kueri pemeriksaan kelengkapan, nilai ganda, keterhubungan "
+                 "penulis-buku, dan konsistensi tanggal peminjaman.",
     "endpoint": "kualitas.laporan",
     "pilihan": None,
     "inferensi": True,
@@ -20,36 +21,45 @@ DAFTAR_PEMERIKSAAN = [
     {
         "kode": "Q1",
         "judul": "Individu tanpa nama",
-        "deskripsi": "Memeriksa apakah ada individu domain (owl:NamedIndividual) yang belum memiliki kuliner:nama.",
+        "deskripsi": "Individu domain (owl:NamedIndividual) yang belum memiliki pustaka:nama.",
         "kueri": "kualitas/kualitas_01_tanpa_nama",
         "inferensi": False,
     },
     {
         "kode": "Q2",
-        "judul": "Resep tidak lengkap",
-        "deskripsi": "Memeriksa resep yang belum memiliki hargaPerkiraan, waktuMasakMenit, tingkatPedas, atau deskripsi.",
-        "kueri": "kualitas/kualitas_02_resep_tidak_lengkap",
+        "judul": "Buku tidak lengkap",
+        "deskripsi": "Buku tanpa tahunTerbit, jumlahHalaman, jumlahEksemplar, deskripsi, atau penerbit.",
+        "kueri": "kualitas/kualitas_02_buku_tidak_lengkap",
         "inferensi": False,
     },
     {
         "kode": "Q3",
-        "judul": "Tingkat pedas di luar skala (0–5)",
-        "deskripsi": "Memeriksa resep yang memiliki nilai tingkatPedas kurang dari 0 atau lebih dari 5.",
-        "kueri": "kualitas/kualitas_03_pedas_di_luar_skala",
+        "judul": "Buku dengan nilai ganda",
+        "deskripsi": "Buku yang memiliki lebih dari satu tahunTerbit, jumlahHalaman, atau penerbit "
+                     "(agregasi COUNT + GROUP BY + HAVING).",
+        "kueri": "kualitas/kualitas_03_nilai_ganda",
         "inferensi": False,
     },
     {
         "kode": "Q4",
-        "judul": "Bahan tidak pernah dipakai",
-        "deskripsi": "Memeriksa bahan yang tidak pernah digunakan (relasi mengandung) oleh item kuliner mana pun.",
-        "kueri": "kualitas/kualitas_04_bahan_tidak_dipakai",
+        "judul": "Penulis tanpa karya",
+        "deskripsi": "Penulis yang tidak menulis satu pun buku di koleksi. Memakai properti invers "
+                     "menulis, jadi WAJIB dijalankan pada graf inferensi.",
+        "kueri": "kualitas/kualitas_04_penulis_tanpa_karya",
         "inferensi": True,
     },
     {
         "kode": "Q5",
-        "judul": "Resep tanpa bahan",
-        "deskripsi": "Memeriksa resep yang belum memiliki relasi mengandung ke bahan mana pun.",
-        "kueri": "kualitas/kualitas_05_resep_tanpa_bahan",
+        "judul": "Buku tanpa penulis",
+        "deskripsi": "Buku yang belum memiliki relasi ditulisOleh ke penulis mana pun.",
+        "kueri": "kualitas/kualitas_05_buku_tanpa_penulis",
+        "inferensi": False,
+    },
+    {
+        "kode": "Q6",
+        "judul": "Tanggal peminjaman tidak konsisten",
+        "deskripsi": "Peminjaman yang batas kembali atau tanggal kembalinya lebih awal dari tanggal pinjam.",
+        "kueri": "kualitas/kualitas_06_tanggal_tidak_konsisten",
         "inferensi": False,
     },
 ]

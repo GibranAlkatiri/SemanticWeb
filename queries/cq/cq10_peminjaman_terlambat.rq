@@ -1,0 +1,10 @@
+# CQ10: Peminjaman mana yang dikembalikan melewati batas waktu?
+SELECT ?peminjaman ?anggota ?buku ?batas ?kembali WHERE {
+    ?peminjaman a pustaka:Peminjaman ;
+                pustaka:peminjam ?anggota ;
+                pustaka:bukuDipinjam ?buku ;
+                pustaka:batasKembali ?batas ;
+                pustaka:tanggalKembali ?kembali .
+    FILTER(?kembali > ?batas)
+}
+ORDER BY ?peminjaman

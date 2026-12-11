@@ -1,0 +1,5 @@
+# CQ9: Buku apa saja yang berkaitan (bertopik serupa) dengan buku X?
+SELECT DISTINCT ?terkait WHERE {
+    ?acuan pustaka:berkaitanDengan ?terkait .
+}
+ORDER BY ?terkait

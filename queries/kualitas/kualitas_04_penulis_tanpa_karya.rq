@@ -1,0 +1,8 @@
+# Kualitas 04: Penulis yang tidak memiliki satu pun buku di koleksi (lewat properti invers menulis)
+SELECT DISTINCT ?penulis WHERE {
+    ?penulis a pustaka:Penulis .
+    FILTER NOT EXISTS {
+        ?penulis pustaka:menulis ?buku .
+    }
+}
+ORDER BY ?penulis

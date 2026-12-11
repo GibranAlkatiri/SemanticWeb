@@ -1,0 +1,86 @@
+{# Daftar dan status peminjaman (pemilik: Gibran). #}
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+
+{% block judul %}Peminjaman &middot; {{ APP_TITLE }}{% endblock %}
+
+{% block head %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='web/peminjaman.css') }}">
+{% endblock %}
+
+{% block isi %}
+  <h1>Daftar &amp; Status Peminjaman</h1>
+  <p class="subtitle">
+    Setiap peminjaman adalah individu kelas <code>Peminjaman</code> yang menghubungkan anggota dan buku
+    beserta tanggal pinjam, batas kembali, dan tanggal kembali (<code>xsd:dateTime</code>).
+    Status dihitung terhadap tanggal hari ini ({{ hari_ini }}).
+  </p>
+
+  <form class="card pinjam-form" method="get" action="{{ url_for('web_peminjaman.daftar') }}">
+    <label for="pilih-anggota">Saring per anggota</label>
+    <select id="pilih-anggota" name="anggota">
+      <option value="">Semua anggota</option>
+      {% for oid, olabel in opsi_anggota %}
+        <option value="{{ oid }}"{% if anggota and (anggota | id) == oid %} selected{% endif %}>{{ olabel }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit">Tampilkan</button>
+  </form>
+
+  <div class="info-box">
+    <strong>{{ baris | length }} peminjaman</strong>
+    {% if anggota %} oleh {{ m.nilai(anggota) }}{% endif %}.
+    Riwayat buku per anggota juga bisa dilihat di fitur <em>Riwayat pinjam anggota</em>, yang memakai
+    rantai properti <code>pernahMeminjam</code>.
+  </div>
+
+  {% if baris %}
+  <table class="tabel">
+    <thead>
+      <tr><th>Kode</th><th>Anggota</th><th>Buku</th><th>Pinjam</th><th>Batas</th><th>Kembali</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+      {% for b in baris %}
+      <tr>
+        <td>{{ b.peminjaman | id }}</td>
+        <td>{{ m.nilai(b.anggota) }}</td>
+        <td>{{ m.nilai(b.buku) }}</td>
+        <td>{{ b.pinjam | label }}</td>
+        <td>{{ b.batas | label }}</td>
+        <td>{% if b.kembali %}{{ b.kembali | label }}{% else %}<span class="muted">&ndash;</span>{% endif %}</td>
+        <td><span class="badge {{ b.kelas_status }}">{{ b.status }}</span></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="empty">Tidak ada peminjaman.</p>
+  {% endif %}
+  {{ m.kotak_kueri(semua) }}
+
+  <h2>CQ10: Peminjaman yang dikembalikan terlambat</h2>
+  <p class="muted">
+    Kueri memakai <code>FILTER(?kembali &gt; ?batas)</code> pada nilai <code>xsd:dateTime</code>.
+    Hasilnya sama tanpa maupun dengan reasoning karena semua tanggal tertulis eksplisit.
+  </p>
+  {% if terlambat.baris %}
+  <table class="tabel">
+    <thead><tr><th>Kode</th><th>Anggota</th><th>Buku</th><th>Batas</th><th>Kembali</th></tr></thead>
+    <tbody>
+      {% for b in terlambat.baris %}
+      <tr>
+        <td>{{ b.peminjaman | id }}</td>
+        <td>{{ m.nilai(b.anggota) }}</td>
+        <td>{{ m.nilai(b.buku) }}</td>
+        <td>{{ b.batas | label }}</td>
+        <td>{{ b.kembali | label }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p class="muted">{{ terlambat.baris | length }} peminjaman terlambat</p>
+  {% else %}
+  <p class="empty">Tidak ada peminjaman yang terlambat.</p>
+  {% endif %}
+  {{ m.kotak_kueri(terlambat) }}
+{% endblock %}

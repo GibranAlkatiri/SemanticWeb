@@ -1,26 +1,26 @@
-{# Halaman pencarian resep berdasarkan tingkat pedas & harga (pemilik: Russell). #}
+{# Halaman pencarian buku berdasarkan tahun terbit & jumlah halaman (pemilik: Russell). #}
 {% extends "base.html" %}
 {% import "_macros.html" as m %}
 
-{% block judul %}Cari Resep &middot; {{ APP_TITLE }}{% endblock %}
+{% block judul %}Cari Buku &middot; {{ APP_TITLE }}{% endblock %}
 
 {% block head %}
   <link rel="stylesheet" href="{{ url_for('static', filename='web/cari.css') }}">
 {% endblock %}
 
 {% block isi %}
-  <h1>Cari Resep Kuliner Manado</h1>
+  <h1>Cari Buku Koleksi Perpustakaan</h1>
   <p class="subtitle">
-    Saring resep berdasarkan tingkat pedas minimal (skala 0–5) dan harga perkiraan maksimal
-    menggunakan klausa SPARQL <code>FILTER</code> pada kueri CQ6.
+    Saring buku berdasarkan tahun terbit minimal dan jumlah halaman maksimal
+    menggunakan klausa SPARQL <code>FILTER</code> pada kueri CQ6. Kedua parameter opsional.
   </p>
 
   <section class="preset-bar" aria-label="Contoh filter cepat">
     <span class="preset-label">Filter cepat:</span>
     {% for item in contoh_filter %}
-      {% set aktif = (not peringatan and min_pedas == item.min_pedas and maks_harga == item.maks_harga) %}
+      {% set aktif = (not peringatan and min_tahun == item.min_tahun and maks_halaman == item.maks_halaman) %}
       <a class="preset-pill{% if aktif %} preset-pill-aktif{% endif %}"
-         href="{{ url_for('web_cari.cari', min_pedas=item.min_pedas, maks_harga=item.maks_harga) }}">
+         href="{{ url_for('web_cari.cari', min_tahun=item.min_tahun, maks_halaman=item.maks_halaman) }}">
         {{ item.judul }}
       </a>
     {% endfor %}
@@ -29,30 +29,19 @@
   <form class="card cari-form" method="get" action="{{ url_for('web_cari.cari') }}">
     <div class="cari-form-grid">
       <div class="field">
-        <label for="min-pedas">Tingkat pedas minimal (0–5)</label>
-        <select id="min-pedas" name="min_pedas">
-          <option value="">Semua tingkat pedas</option>
-          {% for nilai, keterangan in skala_pedas %}
-            <option value="{{ nilai }}"{% if min_pedas == nilai %} selected{% endif %}>
-              {{ nilai }} &mdash; {{ keterangan }}
-            </option>
-          {% endfor %}
-        </select>
+        <label for="min-tahun">Tahun terbit minimal ({{ tahun_min }}–{{ tahun_maks }})</label>
+        <input id="min-tahun" name="min_tahun" type="number" min="{{ tahun_min }}" max="{{ tahun_maks }}"
+               placeholder="mis. 2010 (kosongkan = semua tahun)" value="{{ min_tahun_raw }}">
       </div>
 
       <div class="field">
-        <label for="maks-harga">Harga maksimal (Rupiah)</label>
-        <input id="maks-harga"
-               name="maks_harga"
-               type="number"
-               min="0"
-               step="1000"
-               placeholder="mis. 35000 (kosongkan = tanpa batas)"
-               value="{{ maks_harga_raw }}">
+        <label for="maks-halaman">Jumlah halaman maksimal</label>
+        <input id="maks-halaman" name="maks_halaman" type="number" min="1" step="10"
+               placeholder="mis. 450 (kosongkan = tanpa batas)" value="{{ maks_halaman_raw }}">
       </div>
 
       <div class="field field-aksi">
-        <button type="submit">Cari resep</button>
+        <button type="submit">Cari buku</button>
         <a class="btn-reset" href="{{ url_for('web_cari.cari') }}">Reset</a>
       </div>
     </div>
@@ -73,19 +62,19 @@
     <div class="info-box ringkasan-cari">
       <div>
         <strong>Kriteria aktif:</strong>
-        {% if min_pedas is not none %}
-          Tingkat pedas &ge; <strong>{{ min_pedas }}</strong>
+        {% if min_tahun is not none %}
+          Terbit &ge; <strong>{{ min_tahun }}</strong>
         {% else %}
-          Semua tingkat pedas
+          Semua tahun terbit
         {% endif %}
         &middot;
-        {% if maks_harga is not none %}
-          Harga &le; <strong>{{ maks_harga_teks }}</strong>
+        {% if maks_halaman is not none %}
+          Tebal &le; <strong>{{ maks_halaman }} halaman</strong>
         {% else %}
-          Tanpa batas harga
+          Tanpa batas halaman
         {% endif %}
       </div>
-      <span class="badge badge-eks">{{ baris_tampil | length }} resep ditemukan</span>
+      <span class="badge badge-eks">{{ baris_tampil | length }} buku ditemukan</span>
     </div>
 
     {% if baris_tampil %}
@@ -93,31 +82,26 @@
         <thead>
           <tr>
             <th class="col-no">#</th>
-            <th>Resep</th>
-            <th class="col-pedas">Tingkat pedas</th>
-            <th class="col-harga">Harga perkiraan</th>
+            <th>Buku</th>
+            <th class="col-tahun">Tahun terbit</th>
+            <th class="col-halaman">Jumlah halaman</th>
           </tr>
         </thead>
         <tbody>
           {% for b in baris_tampil %}
             <tr>
               <td class="col-no">{{ loop.index }}</td>
-              <td>{{ m.nilai(b.resep) }}</td>
-              <td class="col-pedas">
-                <span class="badge {% if b.pedas >= 3 %}badge-pedas{% else %}badge-eks{% endif %}">
-                  {{ b.pedas }}/5
-                </span>
-                <span class="muted pedas-label">{{ b.label_pedas }}</span>
-              </td>
-              <td class="col-harga"><strong>{{ b.harga_teks }}</strong></td>
+              <td>{{ m.nilai(b.buku) }}</td>
+              <td class="col-tahun">{{ b.tahun }}</td>
+              <td class="col-halaman"><strong>{{ b.halaman }}</strong></td>
             </tr>
           {% endfor %}
         </tbody>
       </table>
-      <p class="muted">{{ baris_tampil | length }} resep, diurutkan dari harga termurah lalu pedas tertinggi.</p>
+      <p class="muted">{{ baris_tampil | length }} buku, diurutkan dari tahun terbit paling awal.</p>
     {% else %}
       <p class="empty">
-        Tidak ada resep yang memenuhi kriteria tersebut. Coba turunkan tingkat pedas minimal atau naikkan batas harga maksimal.
+        Tidak ada buku yang memenuhi kriteria tersebut. Coba turunkan tahun minimal atau naikkan batas halaman.
       </p>
     {% endif %}
 

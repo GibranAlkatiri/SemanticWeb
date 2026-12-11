@@ -1,8 +1,0 @@
-# CQ5: Berapa jumlah resep di setiap kategori?
-SELECT ?kategori (COUNT(DISTINCT ?resep) AS ?jumlah) WHERE {
-    ?kategori rdfs:subClassOf kuliner:Resep .
-    FILTER(?kategori != kuliner:Resep && ?kategori != owl:Nothing)
-    ?resep a ?kategori .
-}
-GROUP BY ?kategori
-ORDER BY DESC(?jumlah) ?kategori

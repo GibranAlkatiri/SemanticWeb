@@ -1,0 +1,8 @@
+# Kualitas 05: Buku yang tidak memiliki penulis (ditulisOleh) sama sekali
+SELECT DISTINCT ?buku WHERE {
+    ?buku a/rdfs:subClassOf* pustaka:Buku .
+    FILTER NOT EXISTS {
+        ?buku pustaka:ditulisOleh ?penulis .
+    }
+}
+ORDER BY ?buku

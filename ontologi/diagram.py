@@ -27,11 +27,13 @@ ATTR_H = 15               # tinggi satu baris atribut
 FONT = "Segoe UI, Helvetica, Arial, sans-serif"
 MONO = "Consolas, Menlo, monospace"
 WARNA = {
-    "mengandung": "#c2410c",
-    "dimasakDengan": "#1d4ed8",
-    "berasalDari": "#15803d",
-    "cocokDisajikanDengan": "#7e22ce",
-    "dapatDigantiDengan": "#be123c",
+    "ditulisOleh": "#15803d",
+    "diterbitkanOleh": "#7e22ce",
+    "lanjutanDari": "#c2410c",
+    "berkaitanDengan": "#be123c",
+    "peminjam": "#0369a1",
+    "bukuDipinjam": "#1d4ed8",
+    "pernahMeminjam": "#b45309",
 }
 KARAKTER_ID = {"Transitive": "transitif", "Symmetric": "simetris", "Functional": "fungsional"}
 
@@ -60,13 +62,14 @@ def _hierarki(y0):
 
     def tata(nama, kedalaman):
         kids = anak.get(nama, [])
+        h = BH + ATTR_H * len(atribut.get(nama, []))
         if not kids:
-            cy = y0 + baris[0] * ROWH
-            baris[0] += 1
+            langkah = max(1.0, (h + 10) / ROWH)
+            cy = y0 + (baris[0] + (langkah - 1) / 2) * ROWH
+            baris[0] += langkah
         else:
             pusat = [tata(k, kedalaman + 1) for k in kids]
             cy = (pusat[0] + pusat[-1]) / 2
-        h = BH + ATTR_H * len(atribut.get(nama, []))
         pos[nama] = (20 + kedalaman * COLW, cy - h / 2, h)
         return cy
 
@@ -108,20 +111,25 @@ def _hierarki(y0):
 # Bagian B: object property (domain -> range)
 # ---------------------------------------------------------------------------
 NODE_B = {  # posisi tengah kotak, relatif terhadap y0
-    "ItemKuliner": (400, 60),
-    "Resep": (230, 180),
-    "Bahan": (545, 180),
-    "Daerah": (95, 310),
-    "TeknikMasak": (365, 310),
+    "Penulis": (95, 95),
+    "Buku": (415, 95),
+    "Penerbit": (735, 95),
+    "Anggota": (95, 305),
+    "Peminjaman": (415, 305),
 }
 
 
 def _label_properti(nama):
     _n, _d, _r, karakter, _inv, _l, _k = next(p for p in m.OBJECT_PROPS if p[0] == nama)
     inv = [p[0] for p in m.OBJECT_PROPS if p[4] == nama]
-    sifat = ", ".join(KARAKTER_ID[k] for k in sorted(karakter))
-    baris1 = nama + (f" [{sifat}]" if sifat else "")
-    return [baris1] + [f"invers: {i}" for i in inv]
+    sifat = [KARAKTER_ID[k] for k in sorted(karakter)]
+    if nama in m.RANTAI_PROPERTI:
+        sifat.append("rantai")
+    baris1 = nama + (f" [{', '.join(sifat)}]" if sifat else "")
+    baris = [baris1] + [f"invers: {i}" for i in inv]
+    if nama in m.RANTAI_PROPERTI:
+        baris.append("= " + " ∘ ".join(m.RANTAI_PROPERTI[nama]))
+    return baris
 
 
 def _properti(y0):
@@ -147,45 +155,47 @@ def _properti(y0):
         out.append(f'<path d="{d}" stroke="{WARNA[nama]}" stroke-width="1.8" fill="none" '
                    f'marker-end="url(#panah-{nama})"/>')
 
-    # subClassOf (abu-abu, segitiga kosong)
-    for anak in ("Resep", "Bahan"):
-        ax, ay = tepi(anak, "atas")
-        bx, by = tepi("ItemKuliner", "bawah", -30 if anak == "Resep" else 30)
-        out.append(f'<path d="M{ax},{ay} L{bx},{by + 11}" stroke="#64748b" stroke-dasharray="5 3" fill="none"/>')
-        out.append(f'<polygon points="{bx},{by} {bx - 6},{by + 11} {bx + 6},{by + 11}" fill="#fff" stroke="#64748b"/>')
-
-    # mengandung: ItemKuliner -> Bahan (melengkung di kanan)
-    sx, sy = tepi("ItemKuliner", "kanan")
-    ex, ey = tepi("Bahan", "atas", 45)
-    panah("mengandung", f"M{sx},{sy} C{sx + 120},{sy} {ex},{ey - 70} {ex},{ey - 2}")
-    label(sx + 112, sy - 8, "mengandung")
-    # cocokDisajikanDengan: loop di atas ItemKuliner
-    lx, ly = tepi("ItemKuliner", "atas", -40)
-    rx, _ry = tepi("ItemKuliner", "atas", 40)
-    panah("cocokDisajikanDengan", f"M{lx},{ly} C{lx - 10},{ly - 45} {rx + 10},{ly - 45} {rx},{ly - 2}")
-    label(rx + 18, ly - 26, "cocokDisajikanDengan")
-    # dapatDigantiDengan: loop di kanan Bahan
-    ax, ay = tepi("Bahan", "kanan", -8)
-    bx, by = tepi("Bahan", "kanan", 8)
-    panah("dapatDigantiDengan", f"M{ax},{ay} C{ax + 50},{ay - 25} {bx + 50},{by + 25} {bx + 2},{by}")
-    _x, _y, _w, _h = kotak["Bahan"]
-    label(_x + 10, _y + _h + 18, "dapatDigantiDengan")
-    # dimasakDengan: Resep -> TeknikMasak
-    ax, ay = tepi("Resep", "bawah", 35)
-    bx, by = tepi("TeknikMasak", "atas")
-    panah("dimasakDengan", f"M{ax},{ay} C{ax},{ay + 45} {bx},{by - 45} {bx},{by - 2}")
-    label(bx + 30, ay + 40, "dimasakDengan")
-    # berasalDari: Resep -> Daerah
-    ax, ay = tepi("Resep", "bawah", -35)
-    bx, by = tepi("Daerah", "atas")
-    panah("berasalDari", f"M{ax},{ay} C{ax},{ay + 45} {bx},{by - 45} {bx},{by - 2}")
-    label(bx - 70, ay + 28, "berasalDari", "start")
-    return out, y0 + 340
+    # ditulisOleh: Buku -> Penulis (mendatar ke kiri)
+    ax, ay = tepi("Buku", "kiri")
+    bx, by = tepi("Penulis", "kanan")
+    panah("ditulisOleh", f"M{ax},{ay} H{bx + 2}")
+    label((ax + bx) / 2, ay - 22, "ditulisOleh", "middle")
+    # diterbitkanOleh: Buku -> Penerbit (mendatar ke kanan)
+    ax, ay = tepi("Buku", "kanan")
+    bx, by = tepi("Penerbit", "kiri")
+    panah("diterbitkanOleh", f"M{ax},{ay} H{bx - 2}")
+    label((ax + bx) / 2, ay - 22, "diterbitkanOleh", "middle")
+    # lanjutanDari: loop di atas Buku (kiri)
+    lx, ly = tepi("Buku", "atas", -60)
+    rx, _ry = tepi("Buku", "atas", -15)
+    panah("lanjutanDari", f"M{lx},{ly} C{lx - 15},{ly - 50} {rx + 15},{ly - 50} {rx},{ly - 2}")
+    label(lx - 20, ly - 52, "lanjutanDari", "end")
+    # berkaitanDengan: loop di atas Buku (kanan)
+    lx, ly = tepi("Buku", "atas", 15)
+    rx, _ry = tepi("Buku", "atas", 60)
+    panah("berkaitanDengan", f"M{lx},{ly} C{lx - 15},{ly - 50} {rx + 15},{ly - 50} {rx},{ly - 2}")
+    label(rx + 20, ly - 52, "berkaitanDengan")
+    # bukuDipinjam: Peminjaman -> Buku (tegak ke atas)
+    ax, ay = tepi("Peminjaman", "atas", 30)
+    bx, by = tepi("Buku", "bawah", 30)
+    panah("bukuDipinjam", f"M{ax},{ay} V{by + 2}")
+    label(ax + 10, (ay + by) / 2 + 20, "bukuDipinjam")
+    # peminjam: Peminjaman -> Anggota (mendatar ke kiri)
+    ax, ay = tepi("Peminjaman", "kiri")
+    bx, by = tepi("Anggota", "kanan")
+    panah("peminjam", f"M{ax},{ay} H{bx + 2}")
+    label((ax + bx) / 2, ay + 22, "peminjam", "middle")
+    # pernahMeminjam: Anggota -> Buku (diagonal, hasil rantai)
+    ax, ay = tepi("Anggota", "atas", 20)
+    bx, by = tepi("Buku", "bawah", -45)
+    panah("pernahMeminjam", f"M{ax},{ay} V{by + 40} H{bx} V{by + 2}")
+    label(ax + 12, by + 64, "pernahMeminjam")
+    return out, y0 + 360
 
 
 def bangun_svg() -> str:
-    isi = [t(20, 30, "Diagram Kelas Ontologi Kuliner Manado", 18, "bold"),
-           t(20, 50, f"Kelompok 2 · namespace {config.NAMESPACE} · {len(m.KELAS)} kelas, "
+    isi = [t(20, 30, "Diagram Kelas Ontologi Perpustakaan", 18, "bold"),
+           t(20, 50, f"Kelompok 3 · namespace {config.NAMESPACE} · {len(m.KELAS)} kelas, "
                      f"{len(m.OBJECT_PROPS)} object property, {len(m.DATA_PROPS)} datatype property",
              11.5, fill="#475569"),
            t(20, 82, "A. Hierarki kelas (rdfs:subClassOf) dan datatype property", 13.5, "bold", fill="#334155")]

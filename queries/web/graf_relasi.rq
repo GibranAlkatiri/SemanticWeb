@@ -1,4 +1,4 @@
-# Relasi antar-individu (object property) pada ontologi Kuliner Manado untuk visualisasi graf.
+# Relasi antar-individu (object property) pada ontologi Perpustakaan untuk visualisasi graf.
 SELECT DISTINCT ?s ?p ?o WHERE {
     ?p a owl:ObjectProperty .
     ?s ?p ?o .

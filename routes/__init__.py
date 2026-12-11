@@ -3,24 +3,24 @@
 Setiap modul di folder routes/ yang punya variabel `bp` (flask.Blueprint) akan
 didaftarkan otomatis. Jadi anggota TIDAK PERLU mengubah app.py atau index.html
 untuk menambah fitur: cukup buat file baru milik sendiri, misalnya
-routes/web_resep.py, berisi:
+routes/web_buku.py, berisi:
 
     from flask import Blueprint
-    bp = Blueprint("web_resep", __name__)
+    bp = Blueprint("web_buku", __name__)
 
     FITUR = [{
-        "judul": "Resep yang memakai bahan",       # judul kartu di halaman utama
-        "deskripsi": "Cari resep berdasarkan bahan, termasuk bahan tidak langsung.",
-        "endpoint": "web_resep.resep_per_bahan",   # <nama blueprint>.<nama fungsi>
-        "pilihan": "Bahan",                        # kelas untuk isi dropdown (None = tanpa dropdown)
+        "judul": "Karya seorang penulis",          # judul kartu di halaman utama
+        "deskripsi": "Daftar buku karya penulis lewat properti invers menulis.",
+        "endpoint": "web_buku.karya_penulis",      # <nama blueprint>.<nama fungsi>
+        "pilihan": "Penulis",                      # kelas untuk isi dropdown (None = tanpa dropdown)
         "param": "id",                             # nama parameter URL dari dropdown
         "inferensi": True,                         # tampilkan lencana "memakai reasoning"
         "urutan": 20,                              # posisi kartu (kecil = lebih dulu)
         "pemilik": "Russell",
     }]
 
-    @bp.route("/resep-per-bahan")
-    def resep_per_bahan(): ...
+    @bp.route("/karya-penulis")
+    def karya_penulis(): ...
 
 Modul yang gagal di-import TIDAK merusak aplikasi: modul itu dilewati, namanya
 tampil sebagai peringatan di halaman utama, dan tes CI akan gagal.

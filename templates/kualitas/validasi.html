@@ -33,7 +33,7 @@
     <tbody>
       {% for nama, ket in aturan %}
       <tr>
-        <td><code>kuliner:{{ nama }}</code></td>
+        <td><code>pustaka:{{ nama }}</code></td>
         <td>{{ ket }}</td>
       </tr>
       {% endfor %}
@@ -65,11 +65,11 @@
     </tbody>
   </table>
   {% else %}
-  <p class="empty">Tidak ada pelanggaran SHACL. Seluruh individu, resep, dan bahan olahan memenuhi aturan shapes.</p>
+  <p class="empty">Tidak ada pelanggaran SHACL. Seluruh individu, buku, anggota, dan peminjaman memenuhi aturan shapes.</p>
   {% endif %}
 
   <div class="query-box">
-    <h3>SHACL Shapes yang dijalankan <small class="muted">(shapes/kuliner_shapes.ttl)</small></h3>
+    <h3>SHACL Shapes yang dijalankan <small class="muted">(shapes/perpustakaan_shapes.ttl)</small></h3>
     <pre>{{ teks_shapes }}</pre>
   </div>
 {% endblock %}

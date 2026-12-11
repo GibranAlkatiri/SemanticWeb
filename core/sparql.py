@@ -7,12 +7,12 @@ dijalankan lewat fungsi di modul ini.
 Contoh pemakaian di route:
 
     from core import sparql, helpers
-    bahan = helpers.entitas_dari_input(request.args.get("id"), kelas="Bahan")
-    hasil = sparql.jalankan("cq/cq01_resep_per_bahan", inferensi=True, bahan=bahan)
+    penulis = helpers.entitas_dari_input(request.args.get("id"), kelas="Penulis")
+    hasil = sparql.jalankan("cq/cq04_karya_penulis", inferensi=True, penulis=penulis)
     # hasil.baris  -> list[dict]  (kunci = nama variabel tanpa '?')
     # hasil.tampilan -> teks kueri lengkap (PREFIX + isi + binding) untuk ditampilkan
 
-File .rq TIDAK perlu menulis PREFIX untuk kuliner/rdf/rdfs/owl/xsd; prefix itu
+File .rq TIDAK perlu menulis PREFIX untuk pustaka/rdf/rdfs/owl/xsd; prefix itu
 disuntikkan otomatis lewat initNs (lihat PREFIXES).
 """
 import re

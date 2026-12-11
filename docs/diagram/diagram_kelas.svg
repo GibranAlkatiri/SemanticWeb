@@ -1,126 +1,118 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="830" height="1069" viewBox="0 0 830 1069">
+<svg xmlns="http://www.w3.org/2000/svg" width="830" height="1025" viewBox="0 0 830 1025">
 <rect width="100%" height="100%" fill="#ffffff"/>
 <defs>
-<marker id="panah-mengandung" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
-<marker id="panah-dimasakDengan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d4ed8"/></marker>
-<marker id="panah-berasalDari" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker>
-<marker id="panah-cocokDisajikanDengan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7e22ce"/></marker>
-<marker id="panah-dapatDigantiDengan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#be123c"/></marker>
+<marker id="panah-ditulisOleh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker>
+<marker id="panah-diterbitkanOleh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7e22ce"/></marker>
+<marker id="panah-lanjutanDari" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+<marker id="panah-berkaitanDengan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#be123c"/></marker>
+<marker id="panah-peminjam" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0369a1"/></marker>
+<marker id="panah-bukuDipinjam" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d4ed8"/></marker>
+<marker id="panah-pernahMeminjam" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker>
 <marker id="panah-umum" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
 </defs>
-<text x="20.0" y="30.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="start" fill="#0f172a">Diagram Kelas Ontologi Kuliner Manado</text>
-<text x="20.0" y="50.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#475569">Kelompok 2 · namespace http://kelompok-2.org/kulinermanado# · 19 kelas, 8 object property, 5 datatype property</text>
+<text x="20.0" y="30.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="start" fill="#0f172a">Diagram Kelas Ontologi Perpustakaan</text>
+<text x="20.0" y="50.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#475569">Kelompok 3 · namespace http://kelompok-3.org/perpustakaan# · 14 kelas, 12 object property, 9 datatype property</text>
 <text x="20.0" y="82.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="bold" text-anchor="start" fill="#334155">A. Hierarki kelas (rdfs:subClassOf) dan datatype property</text>
-<path d="M215,164.0 V362.0" stroke="#64748b" fill="none"/>
-<path d="M215,164.0 H230" stroke="#64748b" fill="none"/>
-<path d="M215,362.0 H230" stroke="#64748b" fill="none"/>
-<path d="M207,263.0 H215" stroke="#64748b" fill="none"/>
-<polygon points="195,263.0 207,257.0 207,269.0" fill="#ffffff" stroke="#64748b"/>
-<path d="M425,110.0 V218.0" stroke="#64748b" fill="none"/>
-<path d="M425,110.0 H440" stroke="#64748b" fill="none"/>
-<path d="M425,146.0 H440" stroke="#64748b" fill="none"/>
-<path d="M425,182.0 H440" stroke="#64748b" fill="none"/>
-<path d="M425,218.0 H440" stroke="#64748b" fill="none"/>
-<path d="M417,164.0 H425" stroke="#64748b" fill="none"/>
-<polygon points="405,164.0 417,158.0 417,170.0" fill="#ffffff" stroke="#64748b"/>
-<path d="M425,290.0 V434.0" stroke="#64748b" fill="none"/>
-<path d="M425,290.0 H440" stroke="#64748b" fill="none"/>
-<path d="M425,380.0 H440" stroke="#64748b" fill="none"/>
-<path d="M425,434.0 H440" stroke="#64748b" fill="none"/>
-<path d="M417,362.0 H425" stroke="#64748b" fill="none"/>
-<polygon points="405,362.0 417,356.0 417,368.0" fill="#ffffff" stroke="#64748b"/>
-<path d="M635,254.0 V326.0" stroke="#64748b" fill="none"/>
-<path d="M635,254.0 H650" stroke="#64748b" fill="none"/>
-<path d="M635,290.0 H650" stroke="#64748b" fill="none"/>
-<path d="M635,326.0 H650" stroke="#64748b" fill="none"/>
-<path d="M627,290.0 H635" stroke="#64748b" fill="none"/>
-<polygon points="615,290.0 627,284.0 627,296.0" fill="#ffffff" stroke="#64748b"/>
-<path d="M635,362.0 V398.0" stroke="#64748b" fill="none"/>
-<path d="M635,362.0 H650" stroke="#64748b" fill="none"/>
-<path d="M635,398.0 H650" stroke="#64748b" fill="none"/>
-<path d="M627,380.0 H635" stroke="#64748b" fill="none"/>
-<polygon points="615,380.0 627,374.0 627,386.0" fill="#ffffff" stroke="#64748b"/>
-<path d="M215,542.0 V578.0" stroke="#64748b" fill="none"/>
-<path d="M215,542.0 H230" stroke="#64748b" fill="none"/>
-<path d="M215,578.0 H230" stroke="#64748b" fill="none"/>
-<path d="M207,560.0 H215" stroke="#64748b" fill="none"/>
-<polygon points="195,560.0 207,554.0 207,566.0" fill="#ffffff" stroke="#64748b"/>
-<rect x="20" y="249.0" width="175" height="28" rx="4" fill="#e0e7ff" stroke="#334155"/>
-<text x="107.5" y="267.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#0f172a">ItemKuliner</text>
-<rect x="230" y="120.0" width="175" height="88" rx="4" fill="#f8fafc" stroke="#334155"/>
-<text x="317.5" y="138.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#0f172a">Resep</text>
-<path d="M230,148.0 H405" stroke="#334155"/>
-<text x="238.0" y="160.0" font-family="Consolas, Menlo, monospace" font-size="10.5" font-weight="normal" text-anchor="start" fill="#334155">deskripsi : string</text>
-<text x="238.0" y="175.0" font-family="Consolas, Menlo, monospace" font-size="10.5" font-weight="normal" text-anchor="start" fill="#334155">waktuMasakMenit : integer</text>
-<text x="238.0" y="190.0" font-family="Consolas, Menlo, monospace" font-size="10.5" font-weight="normal" text-anchor="start" fill="#334155">tingkatPedas : integer</text>
-<text x="238.0" y="205.0" font-family="Consolas, Menlo, monospace" font-size="10.5" font-weight="normal" text-anchor="start" fill="#334155">hargaPerkiraan : integer</text>
-<rect x="440" y="96.0" width="175" height="28" rx="4" fill="#f8fafc" stroke="#334155"/>
-<text x="527.5" y="114.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#0f172a">MakananUtama</text>
-<rect x="440" y="132.0" width="175" height="28" rx="4" fill="#f8fafc" stroke="#334155"/>
-<text x="527.5" y="150.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#0f172a">Kudapan</text>
-<rect x="440" y="168.0" width="175" height="28" rx="4" fill="#f8fafc" stroke="#334155"/>
-<text x="527.5" y="186.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#0f172a">Minuman</text>
-<rect x="440" y="204.0" width="175" height="28" rx="4" fill="#f8fafc" stroke="#334155"/>
-<text x="527.5" y="222.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#0f172a">HidanganPendamping</text>
-<rect x="230" y="348.0" width="175" height="28" rx="4" fill="#f8fafc" stroke="#334155"/>
-<text x="317.5" y="366.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#0f172a">Bahan</text>
-<rect x="440" y="276.0" width="175" height="28" rx="4" fill="#f8fafc" stroke="#334155"/>
-<text x="527.5" y="294.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#0f172a">BahanNabati</text>
-<rect x="650" y="240.0" width="175" height="28" rx="4" fill="#f8fafc" stroke="#334155"/>
-<text x="737.5" y="258.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#0f172a">Sayuran</text>
-<rect x="650" y="276.0" width="175" height="28" rx="4" fill="#f8fafc" stroke="#334155"/>
-<text x="737.5" y="294.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#0f172a">Rempah</text>
-<rect x="650" y="312.0" width="175" height="28" rx="4" fill="#f8fafc" stroke="#334155"/>
-<text x="737.5" y="330.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#0f172a">BahanPokok</text>
-<rect x="440" y="366.0" width="175" height="28" rx="4" fill="#f8fafc" stroke="#334155"/>
-<text x="527.5" y="384.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#0f172a">BahanHewani</text>
-<rect x="650" y="348.0" width="175" height="28" rx="4" fill="#f8fafc" stroke="#334155"/>
-<text x="737.5" y="366.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#0f172a">Ikan</text>
-<rect x="650" y="384.0" width="175" height="28" rx="4" fill="#f8fafc" stroke="#334155"/>
-<text x="737.5" y="402.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#0f172a">Unggas</text>
-<rect x="440" y="420.0" width="175" height="28" rx="4" fill="#f8fafc" stroke="#334155"/>
-<text x="527.5" y="438.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#0f172a">BahanOlahan</text>
-<rect x="20" y="474.0" width="175" height="28" rx="4" fill="#e0e7ff" stroke="#334155"/>
-<text x="107.5" y="492.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#0f172a">TeknikMasak</text>
-<rect x="20" y="546.0" width="175" height="28" rx="4" fill="#e0e7ff" stroke="#334155"/>
-<text x="107.5" y="564.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#0f172a">Daerah</text>
-<rect x="230" y="528.0" width="175" height="28" rx="4" fill="#f8fafc" stroke="#334155"/>
-<text x="317.5" y="546.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#0f172a">Kota</text>
-<rect x="230" y="564.0" width="175" height="28" rx="4" fill="#f8fafc" stroke="#334155"/>
-<text x="317.5" y="582.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#0f172a">Kabupaten</text>
-<text x="20.0" y="632.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="bold" text-anchor="start" fill="#334155">B. Object property (domain → range)</text>
-<rect x="325" y="697.0" width="150" height="30" rx="4" fill="#e0e7ff" stroke="#334155"/>
-<text x="400.0" y="717.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#0f172a">ItemKuliner</text>
-<rect x="155" y="817.0" width="150" height="30" rx="4" fill="#e0e7ff" stroke="#334155"/>
-<text x="230.0" y="837.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#0f172a">Resep</text>
-<rect x="470" y="817.0" width="150" height="30" rx="4" fill="#e0e7ff" stroke="#334155"/>
-<text x="545.0" y="837.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#0f172a">Bahan</text>
-<rect x="20" y="947.0" width="150" height="30" rx="4" fill="#e0e7ff" stroke="#334155"/>
-<text x="95.0" y="967.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#0f172a">Daerah</text>
-<rect x="290" y="947.0" width="150" height="30" rx="4" fill="#e0e7ff" stroke="#334155"/>
-<text x="365.0" y="967.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#0f172a">TeknikMasak</text>
-<path d="M230.0,817.0 L370.0,738.0" stroke="#64748b" stroke-dasharray="5 3" fill="none"/>
-<polygon points="370.0,727.0 364.0,738.0 376.0,738.0" fill="#fff" stroke="#64748b"/>
-<path d="M545.0,817.0 L430.0,738.0" stroke="#64748b" stroke-dasharray="5 3" fill="none"/>
-<polygon points="430.0,727.0 424.0,738.0 436.0,738.0" fill="#fff" stroke="#64748b"/>
-<path d="M475,712.0 C595,712.0 590.0,747.0 590.0,815.0" stroke="#c2410c" stroke-width="1.8" fill="none" marker-end="url(#panah-mengandung)"/>
-<text x="587.0" y="704.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#c2410c">mengandung [transitif]</text>
-<text x="587.0" y="718.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#c2410c" font-style="italic">invers: digunakanDalam</text>
-<path d="M360.0,697.0 C350.0,652.0 450.0,652.0 440.0,695.0" stroke="#7e22ce" stroke-width="1.8" fill="none" marker-end="url(#panah-cocokDisajikanDengan)"/>
-<text x="458.0" y="671.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#7e22ce">cocokDisajikanDengan [simetris]</text>
-<path d="M620,824.0 C670,799.0 670,865.0 622,840.0" stroke="#be123c" stroke-width="1.8" fill="none" marker-end="url(#panah-dapatDigantiDengan)"/>
-<text x="480.0" y="865.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#be123c">dapatDigantiDengan [simetris]</text>
-<path d="M265.0,847.0 C265.0,892.0 365.0,902.0 365.0,945.0" stroke="#1d4ed8" stroke-width="1.8" fill="none" marker-end="url(#panah-dimasakDengan)"/>
-<text x="395.0" y="887.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#1d4ed8">dimasakDengan</text>
-<text x="395.0" y="901.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#1d4ed8" font-style="italic">invers: diterapkanPada</text>
-<path d="M195.0,847.0 C195.0,892.0 95.0,902.0 95.0,945.0" stroke="#15803d" stroke-width="1.8" fill="none" marker-end="url(#panah-berasalDari)"/>
-<text x="25.0" y="875.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#15803d">berasalDari</text>
-<text x="25.0" y="889.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#15803d" font-style="italic">invers: memilikiKulinerKhas</text>
-<path d="M20,1007.0 H810" stroke="#cbd5e1"/>
-<polygon points="20,1025.0 32,1019.0 32,1031.0" fill="#fff" stroke="#64748b"/>
-<path d="M32,1025.0 H52" stroke="#64748b"/>
-<text x="58.0" y="1029.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#0f172a">rdfs:subClassOf (segitiga di sisi kelas induk)</text>
-<path d="M340,1025.0 H372" stroke="#334155" stroke-width="1.8" marker-end="url(#panah-umum)"/>
-<text x="380.0" y="1029.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#0f172a">object property: domain → range; [sifat]; invers = hasil inferensi</text>
-<text x="20.0" y="1049.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start" fill="#475569">nama : string berlaku untuk semua individu (domain owl:Thing). Individu hanya diberi kelas paling spesifik; kelas induk dan properti invers diturunkan reasoner.</text>
+<path d="M215,130.0 V206.0" stroke="#64748b" fill="none"/>
+<path d="M215,130.0 H230" stroke="#64748b" fill="none"/>
+<path d="M215,206.0 H230" stroke="#64748b" fill="none"/>
+<path d="M207,168.0 H215" stroke="#64748b" fill="none"/>
+<polygon points="195,168.0 207,162.0 207,174.0" fill="#ffffff" stroke="#64748b"/>
+<path d="M425,111.0 V149.0" stroke="#64748b" fill="none"/>
+<path d="M425,111.0 H440" stroke="#64748b" fill="none"/>
+<path d="M425,149.0 H440" stroke="#64748b" fill="none"/>
+<path d="M417,130.0 H425" stroke="#64748b" fill="none"/>
+<polygon points="405,130.0 417,124.0 417,136.0" fill="#ffffff" stroke="#64748b"/>
+<path d="M425,187.0 V225.0" stroke="#64748b" fill="none"/>
+<path d="M425,187.0 H440" stroke="#64748b" fill="none"/>
+<path d="M425,225.0 H440" stroke="#64748b" fill="none"/>
+<path d="M417,206.0 H425" stroke="#64748b" fill="none"/>
+<polygon points="405,206.0 417,200.0 417,212.0" fill="#ffffff" stroke="#64748b"/>
+<path d="M215,281.0 V338.0" stroke="#64748b" fill="none"/>
+<path d="M215,281.0 H230" stroke="#64748b" fill="none"/>
+<path d="M215,338.0 H230" stroke="#64748b" fill="none"/>
+<path d="M207,309.5 H215" stroke="#64748b" fill="none"/>
+<polygon points="195,309.5 207,303.5 207,315.5" fill="#ffffff" stroke="#64748b"/>
+<path d="M425,319.0 V357.0" stroke="#64748b" fill="none"/>
+<path d="M425,319.0 H440" stroke="#64748b" fill="none"/>
+<path d="M425,357.0 H440" stroke="#64748b" fill="none"/>
+<path d="M417,338.0 H425" stroke="#64748b" fill="none"/>
+<polygon points="405,338.0 417,332.0 417,344.0" fill="#ffffff" stroke="#64748b"/>
+<rect x="20" y="124.0" width="175" height="88" rx="4" fill="#e0e7ff" stroke="#334155"/>
+<text x="107.5" y="142.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#0f172a">Buku</text>
+<path d="M20,152.0 H195" stroke="#334155"/>
+<text x="28.0" y="164.0" font-family="Consolas, Menlo, monospace" font-size="10.5" font-weight="normal" text-anchor="start" fill="#334155">deskripsi : string</text>
+<text x="28.0" y="179.0" font-family="Consolas, Menlo, monospace" font-size="10.5" font-weight="normal" text-anchor="start" fill="#334155">tahunTerbit : integer</text>
+<text x="28.0" y="194.0" font-family="Consolas, Menlo, monospace" font-size="10.5" font-weight="normal" text-anchor="start" fill="#334155">jumlahHalaman : integer</text>
+<text x="28.0" y="209.0" font-family="Consolas, Menlo, monospace" font-size="10.5" font-weight="normal" text-anchor="start" fill="#334155">jumlahEksemplar : integer</text>
+<rect x="230" y="116.0" width="175" height="28" rx="4" fill="#f8fafc" stroke="#334155"/>
+<text x="317.5" y="134.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#0f172a">BukuFiksi</text>
+<rect x="440" y="97.0" width="175" height="28" rx="4" fill="#f8fafc" stroke="#334155"/>
+<text x="527.5" y="115.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#0f172a">Novel</text>
+<rect x="440" y="135.0" width="175" height="28" rx="4" fill="#f8fafc" stroke="#334155"/>
+<text x="527.5" y="153.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#0f172a">KumpulanCerpen</text>
+<rect x="230" y="192.0" width="175" height="28" rx="4" fill="#f8fafc" stroke="#334155"/>
+<text x="317.5" y="210.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#0f172a">BukuNonFiksi</text>
+<rect x="440" y="173.0" width="175" height="28" rx="4" fill="#f8fafc" stroke="#334155"/>
+<text x="527.5" y="191.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#0f172a">BukuTeks</text>
+<rect x="440" y="211.0" width="175" height="28" rx="4" fill="#f8fafc" stroke="#334155"/>
+<text x="527.5" y="229.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#0f172a">BukuReferensi</text>
+<rect x="20" y="295.5" width="175" height="28" rx="4" fill="#e0e7ff" stroke="#334155"/>
+<text x="107.5" y="313.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#0f172a">Orang</text>
+<rect x="230" y="267.0" width="175" height="28" rx="4" fill="#f8fafc" stroke="#334155"/>
+<text x="317.5" y="285.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#0f172a">Penulis</text>
+<rect x="230" y="316.5" width="175" height="43" rx="4" fill="#f8fafc" stroke="#334155"/>
+<text x="317.5" y="334.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#0f172a">Anggota</text>
+<path d="M230,344.5 H405" stroke="#334155"/>
+<text x="238.0" y="356.5" font-family="Consolas, Menlo, monospace" font-size="10.5" font-weight="normal" text-anchor="start" fill="#334155">nomorAnggota : string</text>
+<rect x="440" y="305.0" width="175" height="28" rx="4" fill="#f8fafc" stroke="#334155"/>
+<text x="527.5" y="323.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#0f172a">AnggotaMahasiswa</text>
+<rect x="440" y="343.0" width="175" height="28" rx="4" fill="#f8fafc" stroke="#334155"/>
+<text x="527.5" y="361.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#0f172a">AnggotaDosen</text>
+<rect x="20" y="399.0" width="175" height="28" rx="4" fill="#e0e7ff" stroke="#334155"/>
+<text x="107.5" y="417.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#0f172a">Penerbit</text>
+<rect x="20" y="455.0" width="175" height="73" rx="4" fill="#e0e7ff" stroke="#334155"/>
+<text x="107.5" y="473.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#0f172a">Peminjaman</text>
+<path d="M20,483.0 H195" stroke="#334155"/>
+<text x="28.0" y="495.0" font-family="Consolas, Menlo, monospace" font-size="10.5" font-weight="normal" text-anchor="start" fill="#334155">tanggalPinjam : dateTime</text>
+<text x="28.0" y="510.0" font-family="Consolas, Menlo, monospace" font-size="10.5" font-weight="normal" text-anchor="start" fill="#334155">batasKembali : dateTime</text>
+<text x="28.0" y="525.0" font-family="Consolas, Menlo, monospace" font-size="10.5" font-weight="normal" text-anchor="start" fill="#334155">tanggalKembali : dateTime</text>
+<text x="20.0" y="568.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="bold" text-anchor="start" fill="#334155">B. Object property (domain → range)</text>
+<rect x="20" y="668.0" width="150" height="30" rx="4" fill="#e0e7ff" stroke="#334155"/>
+<text x="95.0" y="688.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#0f172a">Penulis</text>
+<rect x="340" y="668.0" width="150" height="30" rx="4" fill="#e0e7ff" stroke="#334155"/>
+<text x="415.0" y="688.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#0f172a">Buku</text>
+<rect x="660" y="668.0" width="150" height="30" rx="4" fill="#e0e7ff" stroke="#334155"/>
+<text x="735.0" y="688.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#0f172a">Penerbit</text>
+<rect x="20" y="878.0" width="150" height="30" rx="4" fill="#e0e7ff" stroke="#334155"/>
+<text x="95.0" y="898.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#0f172a">Anggota</text>
+<rect x="340" y="878.0" width="150" height="30" rx="4" fill="#e0e7ff" stroke="#334155"/>
+<text x="415.0" y="898.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#0f172a">Peminjaman</text>
+<path d="M340,683.0 H172" stroke="#15803d" stroke-width="1.8" fill="none" marker-end="url(#panah-ditulisOleh)"/>
+<text x="255.0" y="661.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#15803d">ditulisOleh</text>
+<text x="255.0" y="675.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#15803d" font-style="italic">invers: menulis</text>
+<path d="M490,683.0 H658" stroke="#7e22ce" stroke-width="1.8" fill="none" marker-end="url(#panah-diterbitkanOleh)"/>
+<text x="575.0" y="661.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#7e22ce">diterbitkanOleh</text>
+<text x="575.0" y="675.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#7e22ce" font-style="italic">invers: menerbitkan</text>
+<path d="M355.0,668.0 C340.0,618.0 415.0,618.0 400.0,666.0" stroke="#c2410c" stroke-width="1.8" fill="none" marker-end="url(#panah-lanjutanDari)"/>
+<text x="335.0" y="616.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="end" fill="#c2410c">lanjutanDari [transitif]</text>
+<text x="335.0" y="630.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="end" fill="#c2410c" font-style="italic">invers: dilanjutkanOleh</text>
+<path d="M430.0,668.0 C415.0,618.0 490.0,618.0 475.0,666.0" stroke="#be123c" stroke-width="1.8" fill="none" marker-end="url(#panah-berkaitanDengan)"/>
+<text x="495.0" y="616.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#be123c">berkaitanDengan [simetris]</text>
+<path d="M445.0,878.0 V700.0" stroke="#1d4ed8" stroke-width="1.8" fill="none" marker-end="url(#panah-bukuDipinjam)"/>
+<text x="455.0" y="808.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#1d4ed8">bukuDipinjam</text>
+<path d="M340,893.0 H172" stroke="#0369a1" stroke-width="1.8" fill="none" marker-end="url(#panah-peminjam)"/>
+<text x="255.0" y="915.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#0369a1">peminjam</text>
+<text x="255.0" y="929.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#0369a1" font-style="italic">invers: melakukanPeminjaman</text>
+<path d="M115.0,878.0 V738.0 H370.0 V700.0" stroke="#b45309" stroke-width="1.8" fill="none" marker-end="url(#panah-pernahMeminjam)"/>
+<text x="127.0" y="762.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#b45309">pernahMeminjam [rantai]</text>
+<text x="127.0" y="776.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#b45309" font-style="italic">invers: dipinjamOleh</text>
+<text x="127.0" y="790.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#b45309" font-style="italic">= melakukanPeminjaman ∘ bukuDipinjam</text>
+<path d="M20,963.0 H810" stroke="#cbd5e1"/>
+<polygon points="20,981.0 32,975.0 32,987.0" fill="#fff" stroke="#64748b"/>
+<path d="M32,981.0 H52" stroke="#64748b"/>
+<text x="58.0" y="985.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#0f172a">rdfs:subClassOf (segitiga di sisi kelas induk)</text>
+<path d="M340,981.0 H372" stroke="#334155" stroke-width="1.8" marker-end="url(#panah-umum)"/>
+<text x="380.0" y="985.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#0f172a">object property: domain → range; [sifat]; invers = hasil inferensi</text>
+<text x="20.0" y="1005.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start" fill="#475569">nama : string berlaku untuk semua individu (domain owl:Thing). Individu hanya diberi kelas paling spesifik; kelas induk dan properti invers diturunkan reasoner.</text>
 </svg>

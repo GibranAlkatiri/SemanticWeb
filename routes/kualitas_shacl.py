@@ -21,9 +21,13 @@ FITUR = [{
 }]
 
 ATURAN_RINGKAS = [
-    ("IndividuShape", "Setiap individu bernama wajib punya tepat 1 kuliner:nama (string tak kosong)."),
-    ("ResepShape", "Setiap Resep wajib punya >=1 mengandung (Bahan), 1 dimasakDengan (TeknikMasak), 1 berasalDari (Daerah), deskripsi, waktuMasakMenit > 0, tingkatPedas integer 0–5, dan hargaPerkiraan > 0."),
-    ("BahanOlahanShape", "Setiap BahanOlahan wajib memiliki >=1 bahan penyusun (mengandung)."),
+    ("IndividuShape", "Setiap individu bernama wajib punya tepat 1 pustaka:nama (string tak kosong)."),
+    ("BukuShape", "Setiap Buku wajib punya >=1 ditulisOleh (Penulis), tepat 1 diterbitkanOleh (Penerbit), "
+                  "deskripsi, tahunTerbit 1450–2026, jumlahHalaman > 0, dan jumlahEksemplar >= 1."),
+    ("AnggotaShape", "Setiap Anggota wajib punya tepat 1 nomorAnggota."),
+    ("PeminjamanShape", "Setiap Peminjaman wajib punya tepat 1 peminjam dan 1 buku, tanggalPinjam dan "
+                        "batasKembali bertipe xsd:dateTime; tanggalPinjam tidak boleh setelah batasKembali "
+                        "maupun tanggalKembali (sh:lessThanOrEquals)."),
 ]
 
 

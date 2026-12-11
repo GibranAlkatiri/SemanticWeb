@@ -1,0 +1,9 @@
+# Kualitas 06: Peminjaman dengan tanggal tidak konsisten (batas atau tanggal kembali lebih awal dari tanggal pinjam)
+SELECT DISTINCT ?peminjaman ?pinjam WHERE {
+    ?peminjaman a pustaka:Peminjaman ;
+                pustaka:tanggalPinjam ?pinjam .
+    OPTIONAL { ?peminjaman pustaka:batasKembali ?batas }
+    OPTIONAL { ?peminjaman pustaka:tanggalKembali ?kembali }
+    FILTER((BOUND(?batas) && ?batas < ?pinjam) || (BOUND(?kembali) && ?kembali < ?pinjam))
+}
+ORDER BY ?peminjaman

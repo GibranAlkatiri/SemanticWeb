@@ -1,7 +1,0 @@
-# Kualitas 03: Resep dengan tingkatPedas di luar skala 0-5
-SELECT DISTINCT ?resep ?pedas WHERE {
-    ?resep a/rdfs:subClassOf* kuliner:Resep ;
-           kuliner:tingkatPedas ?pedas .
-    FILTER(?pedas < 0 || ?pedas > 5)
-}
-ORDER BY ?resep

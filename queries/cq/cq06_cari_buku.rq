@@ -1,0 +1,9 @@
+# CQ6: Buku mana yang terbit sejak tahun T dan tebalnya paling banyak H halaman?
+SELECT DISTINCT ?buku ?tahun ?halaman WHERE {
+    ?buku a/rdfs:subClassOf* pustaka:Buku ;
+          pustaka:tahunTerbit ?tahun ;
+          pustaka:jumlahHalaman ?halaman .
+    FILTER(!BOUND(?minTahun) || ?tahun >= ?minTahun)
+    FILTER(!BOUND(?maksHalaman) || ?halaman <= ?maksHalaman)
+}
+ORDER BY ?tahun ?buku

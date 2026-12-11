@@ -10,29 +10,30 @@ def test_kartu_perbandingan_terdaftar_di_beranda(client):
     assert "Perbandingan tanpa vs dengan reasoning" in html
 
 
-def test_perbandingan_default_menampilkan_cq1_kelapa(client):
+def test_perbandingan_default_menampilkan_cq1_edensor(client):
     r = client.get("/perbandingan")
     assert r.status_code == 200
     html = r.data.decode("utf-8")
     assert "Tanpa reasoning OWL 2 RL" in html
     assert "Dengan reasoning OWL 2 RL" in html
-    assert "Klappertaart" in html
-    assert "Nasi jaha" in html
+    assert "Sang Pemimpi" in html
+    assert "Maryamah Karpov" in html
     assert 'class="row-inf"' in html
     assert "owl:TransitiveProperty" in html
     assert "SPARQL yang dijalankan" in html
-    assert "cq/cq01_resep_per_bahan.rq" in html
+    assert "cq/cq01_buku_satu_seri.rq" in html
 
 
 @pytest.mark.parametrize(
     "cq,param,aksioma,harus_ada,file_cq",
     [
-        ("cq1", "Kelapa", "owl:TransitiveProperty", ["Klappertaart", "Nasi jaha", "Ayam tuturuga"], "cq/cq01_resep_per_bahan.rq"),
-        ("cq2", "NasiJaha", "owl:TransitiveProperty", ["Santan", "Kelapa"], "cq/cq02_bahan_per_resep.rq"),
-        ("cq3", "BahanNabati", "rdfs:subClassOf", ["Cabai rawit", "Kelapa"], "cq/cq03_anggota_kelas.rq"),
-        ("cq4", "Direbus", "owl:inverseOf", ["Tinutuan", "Brenebon"], "cq/cq04_resep_per_teknik.rq"),
-        ("cq7", "KotaManado", "owl:inverseOf", ["Tinutuan", "Nasi goreng roa"], "cq/cq07_kuliner_per_daerah.rq"),
-        ("cq8", "SambalRoa", "owl:SymmetricProperty", ["Tinutuan", "Pisang goroho goreng"], "cq/cq08_pasangan_sajian.rq"),
+        ("cq1", "Edensor", "owl:TransitiveProperty", ["Laskar Pelangi", "Maryamah Karpov"], "cq/cq01_buku_satu_seri.rq"),
+        ("cq2", "RumahKaca", "owl:TransitiveProperty", ["Bumi Manusia", "Jejak Langkah"], "cq/cq02_buku_pendahulu.rq"),
+        ("cq3", "BukuFiksi", "rdfs:subClassOf", ["Laskar Pelangi", "Robohnya Surau Kami"], "cq/cq03_anggota_kelas.rq"),
+        ("cq4", "AndreaHirata", "owl:inverseOf", ["Edensor", "Laskar Pelangi"], "cq/cq04_karya_penulis.rq"),
+        ("cq7", "GramediaPustakaUtama", "owl:inverseOf", ["Negeri 5 Menara", "Bumi"], "cq/cq07_terbitan_penerbit.rq"),
+        ("cq8", "RinaWowor", "owl:propertyChainAxiom", ["Laskar Pelangi", "Edensor"], "cq/cq08_riwayat_pinjam_anggota.rq"),
+        ("cq9", "SemanticWebWorkingOntologist", "owl:SymmetricProperty", ["A Semantic Web Primer"], "cq/cq09_buku_berkaitan.rq"),
     ],
 )
 def test_semua_cq_perbandingan_menunjukkan_inferensi(client, cq, param, aksioma, harus_ada, file_cq):
@@ -52,13 +53,13 @@ def test_perbandingan_tanpa_param_memakai_default_cq(client):
     r = client.get("/perbandingan?cq=cq4")
     assert r.status_code == 200
     html = r.data.decode("utf-8")
-    assert "Direbus" in html
-    assert "Tinutuan" in html
+    assert "Andrea Hirata" in html
+    assert "Laskar Pelangi" in html
     assert "owl:inverseOf" in html
 
 
 def test_perbandingan_tanpa_tambahan_inferensi(client):
-    r = client.get("/perbandingan?cq=cq1&param=Kangkung")
+    r = client.get("/perbandingan?cq=cq1&param=KnowledgeGraphs")
     assert r.status_code == 200
     html = r.data.decode("utf-8")
     assert "Tidak ada tambahan" in html
@@ -70,13 +71,14 @@ def test_perbandingan_tanpa_tambahan_inferensi(client):
     "url",
     [
         "/perbandingan?cq=tidakada",
-        "/perbandingan?cq=cq6&param=Kelapa",
+        "/perbandingan?cq=cq6&param=Edensor",
         "/perbandingan?cq=cq1&param=TidakAda",
-        "/perbandingan?cq=cq1&param=Direbus",
-        "/perbandingan?cq=cq1&param=Kelapa%20}%20DROP",
-        "/perbandingan?cq=cq3&param=Tinutuan",
-        "/perbandingan?cq=cq7&param=Kelapa",
-        "/perbandingan?cq=cq8&param=TidakAda",
+        "/perbandingan?cq=cq1&param=AndreaHirata",
+        "/perbandingan?cq=cq1&param=Edensor%20}%20DROP",
+        "/perbandingan?cq=cq3&param=LaskarPelangi",
+        "/perbandingan?cq=cq7&param=Edensor",
+        "/perbandingan?cq=cq8&param=LaskarPelangi",
+        "/perbandingan?cq=cq9&param=TidakAda",
     ],
 )
 def test_input_tidak_valid_menampilkan_peringatan_bukan_500(client, url):

@@ -2,12 +2,22 @@
 import re
 
 from rdflib import Literal, URIRef
-from rdflib.namespace import RDF
+from rdflib.namespace import RDF, XSD
 
 import config
 from core.graph import K, get_graph
 
 _ID_AMAN = re.compile(r"^[A-Za-z][A-Za-z0-9_]{0,80}$")
+_BULAN = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"]
+
+
+def tanggal(nilai) -> str:
+    """Literal xsd:dateTime / datetime -> '12 Okt 2026'. Nilai lain dikembalikan sebagai teks."""
+    if isinstance(nilai, Literal):
+        nilai = nilai.toPython()
+    if hasattr(nilai, "year") and hasattr(nilai, "month"):
+        return f"{nilai.day} {_BULAN[nilai.month - 1]} {nilai.year}"
+    return "" if nilai is None else str(nilai)
 
 
 def local_name(term) -> str:
@@ -26,8 +36,10 @@ def adalah_domain(term) -> bool:
 
 
 def label(term) -> str:
-    """Nama tampilan: nilai kuliner:nama, jika tidak ada pakai rdfs:label, lalu nama lokal."""
+    """Nama tampilan: nilai pustaka:nama, jika tidak ada pakai rdfs:label, lalu nama lokal."""
     if isinstance(term, Literal):
+        if term.datatype == XSD.dateTime:
+            return tanggal(term)
         return str(term)
     if term is None:
         return ""
@@ -40,7 +52,7 @@ def label(term) -> str:
 
 
 def entitas_dari_input(teks, kelas: str | None = None):
-    """Ubah input URL (mis. ?id=CabaiRawit) menjadi URIRef yang PASTI ada di ontologi.
+    """Ubah input URL (mis. ?id=LaskarPelangi) menjadi URIRef yang PASTI ada di ontologi.
 
     Mengembalikan None bila kosong, tidak valid, tidak ada di graf, atau bukan
     anggota `kelas` (diperiksa pada graf inferensi, jadi subkelas ikut dihitung).
@@ -66,7 +78,7 @@ def daftar_individu(kelas: str, inferensi: bool = True) -> list[tuple[str, str]]
 
 
 def daftar_kelas() -> list[tuple[str, str]]:
-    """[(id, label)] semua kelas domain (owl:Class di namespace kuliner)."""
+    """[(id, label)] semua kelas domain (owl:Class di namespace domain)."""
     from rdflib.namespace import OWL
     g = get_graph(False)
     return sorted(((local_name(c), label(c)) for c in g.subjects(RDF.type, OWL.Class)

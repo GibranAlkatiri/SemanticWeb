@@ -9,10 +9,10 @@ bp = Blueprint("utama", __name__)
 
 FITUR = [{
     "judul": "Detail entitas & Linked Data",
-    "deskripsi": "Semua fakta tentang satu resep/bahan, fakta hasil inferensi ditandai, "
+    "deskripsi": "Semua fakta tentang satu buku, fakta hasil inferensi ditandai, "
                  "plus tautan Linked Data (rdfs:seeAlso) ke Wikidata.",
     "endpoint": "utama.jelajah",
-    "pilihan": "ItemKuliner",
+    "pilihan": "Buku",
     "inferensi": True,
     "urutan": 90,
     "pemilik": "Gibran",

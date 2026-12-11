@@ -1,0 +1,11 @@
+# Daftar peminjaman beserta tanggalnya (dipakai halaman /peminjaman).
+# ?anggota boleh diisi lewat initBindings untuk menyaring satu anggota.
+SELECT ?peminjaman ?anggota ?buku ?pinjam ?batas ?kembali WHERE {
+    ?peminjaman a pustaka:Peminjaman ;
+                pustaka:peminjam ?anggota ;
+                pustaka:bukuDipinjam ?buku ;
+                pustaka:tanggalPinjam ?pinjam ;
+                pustaka:batasKembali ?batas .
+    OPTIONAL { ?peminjaman pustaka:tanggalKembali ?kembali }
+}
+ORDER BY ?pinjam ?peminjaman

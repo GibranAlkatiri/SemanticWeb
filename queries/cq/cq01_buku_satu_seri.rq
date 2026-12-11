@@ -1,0 +1,6 @@
+# CQ1: Buku apa saja yang berada dalam satu seri dengan buku X?
+SELECT DISTINCT ?buku WHERE {
+    ?acuan pustaka:lanjutanDari|pustaka:dilanjutkanOleh ?buku .
+    FILTER(?buku != ?acuan)
+}
+ORDER BY ?buku

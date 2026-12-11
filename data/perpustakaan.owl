@@ -1,0 +1,858 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+  xmlns:pustaka="http://kelompok-3.org/perpustakaan#"
+  xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  xmlns:owl="http://www.w3.org/2002/07/owl#"
+>
+  <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#PJ005">
+    <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Peminjaman"/>
+    <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PJ005: Semantic Web for the Working Ontologist (2nd ed.) oleh Kevin Lumowa</pustaka:nama>
+    <pustaka:peminjam>
+      <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#KevinLumowa">
+        <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#AnggotaMahasiswa"/>
+        <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Kevin Lumowa</pustaka:nama>
+        <pustaka:nomorAnggota rdf:datatype="http://www.w3.org/2001/XMLSchema#string">M-2202</pustaka:nomorAnggota>
+      </owl:NamedIndividual>
+    </pustaka:peminjam>
+    <pustaka:bukuDipinjam>
+      <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#SemanticWebWorkingOntologist">
+        <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#BukuTeks"/>
+        <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Semantic Web for the Working Ontologist (2nd ed.)</pustaka:nama>
+        <pustaka:deskripsi rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pemodelan praktis dengan RDFS dan OWL.</pustaka:deskripsi>
+        <pustaka:tahunTerbit rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2011</pustaka:tahunTerbit>
+        <pustaka:jumlahHalaman rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">384</pustaka:jumlahHalaman>
+        <pustaka:jumlahEksemplar rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</pustaka:jumlahEksemplar>
+        <pustaka:ditulisOleh rdf:resource="http://kelompok-3.org/perpustakaan#DeanAllemang"/>
+        <pustaka:ditulisOleh rdf:resource="http://kelompok-3.org/perpustakaan#JamesHendler"/>
+        <pustaka:diterbitkanOleh rdf:resource="http://kelompok-3.org/perpustakaan#MorganKaufmann"/>
+        <pustaka:berkaitanDengan rdf:resource="http://kelompok-3.org/perpustakaan#KnowledgeGraphs"/>
+        <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q17744504"/>
+      </owl:NamedIndividual>
+    </pustaka:bukuDipinjam>
+    <pustaka:tanggalPinjam rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-10-20T00:00:00</pustaka:tanggalPinjam>
+    <pustaka:batasKembali rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-03T00:00:00</pustaka:batasKembali>
+    <pustaka:tanggalKembali rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-10T00:00:00</pustaka:tanggalKembali>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#MaryamahKarpov">
+    <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Novel"/>
+    <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Maryamah Karpov</pustaka:nama>
+    <pustaka:deskripsi rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ikal kembali ke Belitung dan berusaha mencari A Ling.</pustaka:deskripsi>
+    <pustaka:tahunTerbit rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2008</pustaka:tahunTerbit>
+    <pustaka:jumlahHalaman rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">504</pustaka:jumlahHalaman>
+    <pustaka:jumlahEksemplar rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</pustaka:jumlahEksemplar>
+    <pustaka:ditulisOleh>
+      <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#AndreaHirata">
+        <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Penulis"/>
+        <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Andrea Hirata</pustaka:nama>
+        <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q4755130"/>
+      </owl:NamedIndividual>
+    </pustaka:ditulisOleh>
+    <pustaka:diterbitkanOleh>
+      <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#BentangPustaka">
+        <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Penerbit"/>
+        <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Bentang Pustaka</pustaka:nama>
+        <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q107981632"/>
+      </owl:NamedIndividual>
+    </pustaka:diterbitkanOleh>
+    <pustaka:lanjutanDari>
+      <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#Edensor">
+        <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Novel"/>
+        <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Edensor</pustaka:nama>
+        <pustaka:deskripsi rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Petualangan Ikal dan Arai saat kuliah dan berkelana di Eropa.</pustaka:deskripsi>
+        <pustaka:tahunTerbit rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2007</pustaka:tahunTerbit>
+        <pustaka:jumlahHalaman rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">290</pustaka:jumlahHalaman>
+        <pustaka:jumlahEksemplar rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</pustaka:jumlahEksemplar>
+        <pustaka:ditulisOleh rdf:resource="http://kelompok-3.org/perpustakaan#AndreaHirata"/>
+        <pustaka:diterbitkanOleh rdf:resource="http://kelompok-3.org/perpustakaan#BentangPustaka"/>
+        <pustaka:lanjutanDari rdf:resource="http://kelompok-3.org/perpustakaan#SangPemimpi"/>
+        <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q12482279"/>
+      </owl:NamedIndividual>
+    </pustaka:lanjutanDari>
+    <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q12497191"/>
+  </owl:NamedIndividual>
+  <owl:DatatypeProperty rdf:about="http://kelompok-3.org/perpustakaan#batasKembali">
+    <rdfs:domain rdf:resource="http://kelompok-3.org/perpustakaan#Peminjaman"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    <rdfs:label xml:lang="id">batas kembali</rdfs:label>
+    <rdfs:comment xml:lang="id">Batas waktu pengembalian.</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://kelompok-3.org/perpustakaan#jumlahHalaman">
+    <rdfs:domain rdf:resource="http://kelompok-3.org/perpustakaan#Buku"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="id">jumlah halaman</rdfs:label>
+    <rdfs:comment xml:lang="id">Tebal edisi koleksi (perkiraan).</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#Matahari">
+    <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Novel"/>
+    <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Matahari</pustaka:nama>
+    <pustaka:deskripsi rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Raib, Seli, dan Ali menjelajah Klan Bintang di perut bumi.</pustaka:deskripsi>
+    <pustaka:tahunTerbit rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2016</pustaka:tahunTerbit>
+    <pustaka:jumlahHalaman rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">400</pustaka:jumlahHalaman>
+    <pustaka:jumlahEksemplar rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</pustaka:jumlahEksemplar>
+    <pustaka:ditulisOleh>
+      <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#TereLiye">
+        <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Penulis"/>
+        <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tere Liye</pustaka:nama>
+        <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q26878553"/>
+      </owl:NamedIndividual>
+    </pustaka:ditulisOleh>
+    <pustaka:diterbitkanOleh>
+      <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#GramediaPustakaUtama">
+        <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Penerbit"/>
+        <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Gramedia Pustaka Utama</pustaka:nama>
+        <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q13093247"/>
+      </owl:NamedIndividual>
+    </pustaka:diterbitkanOleh>
+    <pustaka:lanjutanDari>
+      <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#Bulan">
+        <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Novel"/>
+        <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Bulan</pustaka:nama>
+        <pustaka:deskripsi rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Raib, Seli, dan Ali berpetualang ke Klan Matahari.</pustaka:deskripsi>
+        <pustaka:tahunTerbit rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2015</pustaka:tahunTerbit>
+        <pustaka:jumlahHalaman rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">400</pustaka:jumlahHalaman>
+        <pustaka:jumlahEksemplar rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</pustaka:jumlahEksemplar>
+        <pustaka:ditulisOleh rdf:resource="http://kelompok-3.org/perpustakaan#TereLiye"/>
+        <pustaka:diterbitkanOleh rdf:resource="http://kelompok-3.org/perpustakaan#GramediaPustakaUtama"/>
+        <pustaka:lanjutanDari rdf:resource="http://kelompok-3.org/perpustakaan#Bumi"/>
+      </owl:NamedIndividual>
+    </pustaka:lanjutanDari>
+  </owl:NamedIndividual>
+  <owl:DatatypeProperty rdf:about="http://kelompok-3.org/perpustakaan#nomorAnggota">
+    <rdfs:domain rdf:resource="http://kelompok-3.org/perpustakaan#Anggota"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="id">nomor anggota</rdfs:label>
+    <rdfs:comment xml:lang="id">Nomor kartu anggota perpustakaan.</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://kelompok-3.org/perpustakaan#jumlahEksemplar">
+    <rdfs:domain rdf:resource="http://kelompok-3.org/perpustakaan#Buku"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="id">jumlah eksemplar</rdfs:label>
+    <rdfs:comment xml:lang="id">Banyak eksemplar yang dimiliki perpustakaan.</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#PJ010">
+    <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Peminjaman"/>
+    <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PJ010: Negeri 5 Menara oleh Nadia Rahman</pustaka:nama>
+    <pustaka:peminjam>
+      <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#NadiaRahman">
+        <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#AnggotaMahasiswa"/>
+        <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Nadia Rahman</pustaka:nama>
+        <pustaka:nomorAnggota rdf:datatype="http://www.w3.org/2001/XMLSchema#string">M-2205</pustaka:nomorAnggota>
+      </owl:NamedIndividual>
+    </pustaka:peminjam>
+    <pustaka:bukuDipinjam>
+      <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#Negeri5Menara">
+        <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Novel"/>
+        <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Negeri 5 Menara</pustaka:nama>
+        <pustaka:deskripsi rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Alif dan lima sahabatnya menuntut ilmu di Pondok Madani dengan mantra man jadda wajada.</pustaka:deskripsi>
+        <pustaka:tahunTerbit rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2009</pustaka:tahunTerbit>
+        <pustaka:jumlahHalaman rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">423</pustaka:jumlahHalaman>
+        <pustaka:jumlahEksemplar rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</pustaka:jumlahEksemplar>
+        <pustaka:ditulisOleh rdf:resource="http://kelompok-3.org/perpustakaan#AhmadFuadi"/>
+        <pustaka:diterbitkanOleh rdf:resource="http://kelompok-3.org/perpustakaan#GramediaPustakaUtama"/>
+        <pustaka:berkaitanDengan rdf:resource="http://kelompok-3.org/perpustakaan#AyatAyatCinta"/>
+        <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q13095325"/>
+      </owl:NamedIndividual>
+    </pustaka:bukuDipinjam>
+    <pustaka:tanggalPinjam rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-10T00:00:00</pustaka:tanggalPinjam>
+    <pustaka:batasKembali rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-24T00:00:00</pustaka:batasKembali>
+    <pustaka:tanggalKembali rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-20T00:00:00</pustaka:tanggalKembali>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#RobohnyaSurauKami">
+    <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#KumpulanCerpen"/>
+    <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Robohnya Surau Kami</pustaka:nama>
+    <pustaka:deskripsi rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Kumpulan cerpen satire tentang agama dan masyarakat Minangkabau.</pustaka:deskripsi>
+    <pustaka:tahunTerbit rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1955</pustaka:tahunTerbit>
+    <pustaka:jumlahHalaman rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">140</pustaka:jumlahHalaman>
+    <pustaka:jumlahEksemplar rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</pustaka:jumlahEksemplar>
+    <pustaka:ditulisOleh>
+      <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#AANavis">
+        <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Penulis"/>
+        <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A. A. Navis</pustaka:nama>
+        <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q4724605"/>
+      </owl:NamedIndividual>
+    </pustaka:ditulisOleh>
+    <pustaka:diterbitkanOleh rdf:resource="http://kelompok-3.org/perpustakaan#GramediaPustakaUtama"/>
+    <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q20585184"/>
+  </owl:NamedIndividual>
+  <owl:ObjectProperty rdf:about="http://kelompok-3.org/perpustakaan#menulis">
+    <rdfs:domain rdf:resource="http://kelompok-3.org/perpustakaan#Penulis"/>
+    <rdfs:range rdf:resource="http://kelompok-3.org/perpustakaan#Buku"/>
+    <rdfs:label xml:lang="id">menulis</rdfs:label>
+    <rdfs:comment xml:lang="id">Invers dari ditulisOleh.</rdfs:comment>
+    <owl:inverseOf>
+      <owl:ObjectProperty rdf:about="http://kelompok-3.org/perpustakaan#ditulisOleh">
+        <rdfs:domain rdf:resource="http://kelompok-3.org/perpustakaan#Buku"/>
+        <rdfs:range rdf:resource="http://kelompok-3.org/perpustakaan#Penulis"/>
+        <rdfs:label xml:lang="id">ditulis oleh</rdfs:label>
+        <rdfs:comment xml:lang="id">Penulis sebuah buku.</rdfs:comment>
+      </owl:ObjectProperty>
+    </owl:inverseOf>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://kelompok-3.org/perpustakaan#berkaitanDengan">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+    <rdfs:domain rdf:resource="http://kelompok-3.org/perpustakaan#Buku"/>
+    <rdfs:range rdf:resource="http://kelompok-3.org/perpustakaan#Buku"/>
+    <rdfs:label xml:lang="id">berkaitan dengan</rdfs:label>
+    <rdfs:comment xml:lang="id">Buku bertopik serupa yang layak dibaca bersama (SIMETRIS).</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://kelompok-3.org/perpustakaan#dilanjutkanOleh">
+    <rdfs:domain rdf:resource="http://kelompok-3.org/perpustakaan#Buku"/>
+    <rdfs:range rdf:resource="http://kelompok-3.org/perpustakaan#Buku"/>
+    <rdfs:label xml:lang="id">dilanjutkan oleh</rdfs:label>
+    <rdfs:comment xml:lang="id">Invers dari lanjutanDari (ikut transitif lewat reasoning).</rdfs:comment>
+    <owl:inverseOf>
+      <owl:ObjectProperty rdf:about="http://kelompok-3.org/perpustakaan#lanjutanDari">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+        <rdfs:domain rdf:resource="http://kelompok-3.org/perpustakaan#Buku"/>
+        <rdfs:range rdf:resource="http://kelompok-3.org/perpustakaan#Buku"/>
+        <rdfs:label xml:lang="id">lanjutan dari</rdfs:label>
+        <rdfs:comment xml:lang="id">Buku ini adalah sekuel dari buku lain dalam satu seri. TRANSITIF: jika C lanjutan dari B dan B lanjutan dari A, maka C lanjutan dari A.</rdfs:comment>
+      </owl:ObjectProperty>
+    </owl:inverseOf>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#Rantau1Muara">
+    <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Novel"/>
+    <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Rantau 1 Muara</pustaka:nama>
+    <pustaka:deskripsi rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Alif meniti karier sebagai wartawan dan mencari makna merantau.</pustaka:deskripsi>
+    <pustaka:tahunTerbit rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2013</pustaka:tahunTerbit>
+    <pustaka:jumlahHalaman rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">407</pustaka:jumlahHalaman>
+    <pustaka:jumlahEksemplar rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</pustaka:jumlahEksemplar>
+    <pustaka:ditulisOleh>
+      <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#AhmadFuadi">
+        <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Penulis"/>
+        <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ahmad Fuadi</pustaka:nama>
+        <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q4695313"/>
+      </owl:NamedIndividual>
+    </pustaka:ditulisOleh>
+    <pustaka:diterbitkanOleh rdf:resource="http://kelompok-3.org/perpustakaan#GramediaPustakaUtama"/>
+    <pustaka:lanjutanDari>
+      <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#Ranah3Warna">
+        <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Novel"/>
+        <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ranah 3 Warna</pustaka:nama>
+        <pustaka:deskripsi rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Alif kuliah di Bandung dan berjuang hingga mendapat kesempatan ke Kanada.</pustaka:deskripsi>
+        <pustaka:tahunTerbit rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2011</pustaka:tahunTerbit>
+        <pustaka:jumlahHalaman rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">473</pustaka:jumlahHalaman>
+        <pustaka:jumlahEksemplar rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</pustaka:jumlahEksemplar>
+        <pustaka:ditulisOleh rdf:resource="http://kelompok-3.org/perpustakaan#AhmadFuadi"/>
+        <pustaka:diterbitkanOleh rdf:resource="http://kelompok-3.org/perpustakaan#GramediaPustakaUtama"/>
+        <pustaka:lanjutanDari rdf:resource="http://kelompok-3.org/perpustakaan#Negeri5Menara"/>
+        <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q12507870"/>
+      </owl:NamedIndividual>
+    </pustaka:lanjutanDari>
+    <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q25463481"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#PJ012">
+    <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Peminjaman"/>
+    <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PJ012: Bumi oleh Yosua Tumbel</pustaka:nama>
+    <pustaka:peminjam>
+      <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#YosuaTumbel">
+        <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#AnggotaMahasiswa"/>
+        <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Yosua Tumbel</pustaka:nama>
+        <pustaka:nomorAnggota rdf:datatype="http://www.w3.org/2001/XMLSchema#string">M-2206</pustaka:nomorAnggota>
+      </owl:NamedIndividual>
+    </pustaka:peminjam>
+    <pustaka:bukuDipinjam>
+      <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#Bumi">
+        <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Novel"/>
+        <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Bumi</pustaka:nama>
+        <pustaka:deskripsi rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Raib, remaja 15 tahun yang bisa menghilang, menemukan dunia paralel.</pustaka:deskripsi>
+        <pustaka:tahunTerbit rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2014</pustaka:tahunTerbit>
+        <pustaka:jumlahHalaman rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">440</pustaka:jumlahHalaman>
+        <pustaka:jumlahEksemplar rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</pustaka:jumlahEksemplar>
+        <pustaka:ditulisOleh rdf:resource="http://kelompok-3.org/perpustakaan#TereLiye"/>
+        <pustaka:diterbitkanOleh rdf:resource="http://kelompok-3.org/perpustakaan#GramediaPustakaUtama"/>
+      </owl:NamedIndividual>
+    </pustaka:bukuDipinjam>
+    <pustaka:tanggalPinjam rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-01T00:00:00</pustaka:tanggalPinjam>
+    <pustaka:batasKembali rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-15T00:00:00</pustaka:batasKembali>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#AyatAyatCinta2">
+    <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Novel"/>
+    <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ayat-Ayat Cinta 2</pustaka:nama>
+    <pustaka:deskripsi rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Kehidupan Fahri sebagai dosen di Edinburgh setelah kehilangan Aisha.</pustaka:deskripsi>
+    <pustaka:tahunTerbit rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2015</pustaka:tahunTerbit>
+    <pustaka:jumlahHalaman rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">697</pustaka:jumlahHalaman>
+    <pustaka:jumlahEksemplar rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</pustaka:jumlahEksemplar>
+    <pustaka:ditulisOleh>
+      <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#HabiburrahmanElShirazy">
+        <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Penulis"/>
+        <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Habiburrahman El Shirazy</pustaka:nama>
+        <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q7476096"/>
+      </owl:NamedIndividual>
+    </pustaka:ditulisOleh>
+    <pustaka:diterbitkanOleh>
+      <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#PenerbitRepublika">
+        <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Penerbit"/>
+        <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Republika Penerbit</pustaka:nama>
+        <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q118288286"/>
+      </owl:NamedIndividual>
+    </pustaka:diterbitkanOleh>
+    <pustaka:lanjutanDari>
+      <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#AyatAyatCinta">
+        <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Novel"/>
+        <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ayat-Ayat Cinta</pustaka:nama>
+        <pustaka:deskripsi rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Fahri, mahasiswa Indonesia di Kairo, menghadapi ujian cinta dan fitnah.</pustaka:deskripsi>
+        <pustaka:tahunTerbit rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2004</pustaka:tahunTerbit>
+        <pustaka:jumlahHalaman rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">418</pustaka:jumlahHalaman>
+        <pustaka:jumlahEksemplar rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</pustaka:jumlahEksemplar>
+        <pustaka:ditulisOleh rdf:resource="http://kelompok-3.org/perpustakaan#HabiburrahmanElShirazy"/>
+        <pustaka:diterbitkanOleh rdf:resource="http://kelompok-3.org/perpustakaan#PenerbitRepublika"/>
+        <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q690018"/>
+      </owl:NamedIndividual>
+    </pustaka:lanjutanDari>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#PJ006">
+    <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Peminjaman"/>
+    <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PJ006: Knowledge Graphs: Methodology, Tools and Selected Use Cases oleh Kevin Lumowa</pustaka:nama>
+    <pustaka:peminjam rdf:resource="http://kelompok-3.org/perpustakaan#KevinLumowa"/>
+    <pustaka:bukuDipinjam>
+      <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#KnowledgeGraphs">
+        <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#BukuTeks"/>
+        <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Knowledge Graphs: Methodology, Tools and Selected Use Cases</pustaka:nama>
+        <pustaka:deskripsi rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Metodologi membangun knowledge graph (Fensel dkk.), rujukan mata kuliah Semantic Web.</pustaka:deskripsi>
+        <pustaka:tahunTerbit rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2020</pustaka:tahunTerbit>
+        <pustaka:jumlahHalaman rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">147</pustaka:jumlahHalaman>
+        <pustaka:jumlahEksemplar rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</pustaka:jumlahEksemplar>
+        <pustaka:ditulisOleh rdf:resource="http://kelompok-3.org/perpustakaan#DieterFensel"/>
+        <pustaka:diterbitkanOleh rdf:resource="http://kelompok-3.org/perpustakaan#Springer"/>
+        <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q84564825"/>
+      </owl:NamedIndividual>
+    </pustaka:bukuDipinjam>
+    <pustaka:tanggalPinjam rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-25T00:00:00</pustaka:tanggalPinjam>
+    <pustaka:batasKembali rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-09T00:00:00</pustaka:batasKembali>
+  </owl:NamedIndividual>
+  <owl:ObjectProperty rdf:about="http://kelompok-3.org/perpustakaan#menerbitkan">
+    <rdfs:domain rdf:resource="http://kelompok-3.org/perpustakaan#Penerbit"/>
+    <rdfs:range rdf:resource="http://kelompok-3.org/perpustakaan#Buku"/>
+    <rdfs:label xml:lang="id">menerbitkan</rdfs:label>
+    <rdfs:comment xml:lang="id">Invers dari diterbitkanOleh.</rdfs:comment>
+    <owl:inverseOf>
+      <owl:ObjectProperty rdf:about="http://kelompok-3.org/perpustakaan#diterbitkanOleh">
+        <rdfs:domain rdf:resource="http://kelompok-3.org/perpustakaan#Buku"/>
+        <rdfs:range rdf:resource="http://kelompok-3.org/perpustakaan#Penerbit"/>
+        <rdfs:label xml:lang="id">diterbitkan oleh</rdfs:label>
+        <rdfs:comment xml:lang="id">Penerbit edisi buku yang dikoleksi.</rdfs:comment>
+      </owl:ObjectProperty>
+    </owl:inverseOf>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#PJ009">
+    <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Peminjaman"/>
+    <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PJ009: Introduction to Algorithms (3rd ed.) oleh Dimas Saputra</pustaka:nama>
+    <pustaka:peminjam>
+      <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#DimasSaputra">
+        <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#AnggotaMahasiswa"/>
+        <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Dimas Saputra</pustaka:nama>
+        <pustaka:nomorAnggota rdf:datatype="http://www.w3.org/2001/XMLSchema#string">M-2204</pustaka:nomorAnggota>
+      </owl:NamedIndividual>
+    </pustaka:peminjam>
+    <pustaka:bukuDipinjam>
+      <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#IntroductionToAlgorithms">
+        <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#BukuTeks"/>
+        <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Introduction to Algorithms (3rd ed.)</pustaka:nama>
+        <pustaka:deskripsi rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Buku ajar algoritma dan struktur data (dikenal sebagai CLRS).</pustaka:deskripsi>
+        <pustaka:tahunTerbit rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2009</pustaka:tahunTerbit>
+        <pustaka:jumlahHalaman rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1292</pustaka:jumlahHalaman>
+        <pustaka:jumlahEksemplar rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</pustaka:jumlahEksemplar>
+        <pustaka:ditulisOleh rdf:resource="http://kelompok-3.org/perpustakaan#ThomasCormen"/>
+        <pustaka:ditulisOleh rdf:resource="http://kelompok-3.org/perpustakaan#CharlesLeiserson"/>
+        <pustaka:ditulisOleh rdf:resource="http://kelompok-3.org/perpustakaan#RonaldRivest"/>
+        <pustaka:ditulisOleh rdf:resource="http://kelompok-3.org/perpustakaan#CliffordStein"/>
+        <pustaka:diterbitkanOleh rdf:resource="http://kelompok-3.org/perpustakaan#MITPress"/>
+        <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q1141518"/>
+      </owl:NamedIndividual>
+    </pustaka:bukuDipinjam>
+    <pustaka:tanggalPinjam rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-03T00:00:00</pustaka:tanggalPinjam>
+    <pustaka:batasKembali rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-17T00:00:00</pustaka:batasKembali>
+    <pustaka:tanggalKembali rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-24T00:00:00</pustaka:tanggalKembali>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#PJ013">
+    <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Peminjaman"/>
+    <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PJ013: Artificial Intelligence: A Modern Approach (3rd ed.) oleh Dr. Hendra Kalangi</pustaka:nama>
+    <pustaka:peminjam>
+      <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#HendraKalangi">
+        <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#AnggotaDosen"/>
+        <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Dr. Hendra Kalangi</pustaka:nama>
+        <pustaka:nomorAnggota rdf:datatype="http://www.w3.org/2001/XMLSchema#string">D-0101</pustaka:nomorAnggota>
+      </owl:NamedIndividual>
+    </pustaka:peminjam>
+    <pustaka:bukuDipinjam>
+      <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#ArtificialIntelligenceAModernApproach">
+        <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#BukuTeks"/>
+        <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Artificial Intelligence: A Modern Approach (3rd ed.)</pustaka:nama>
+        <pustaka:deskripsi rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Buku ajar kecerdasan buatan: agen, pencarian, logika, perencanaan, dan pembelajaran mesin.</pustaka:deskripsi>
+        <pustaka:tahunTerbit rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2009</pustaka:tahunTerbit>
+        <pustaka:jumlahHalaman rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1152</pustaka:jumlahHalaman>
+        <pustaka:jumlahEksemplar rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</pustaka:jumlahEksemplar>
+        <pustaka:ditulisOleh rdf:resource="http://kelompok-3.org/perpustakaan#StuartRussell"/>
+        <pustaka:ditulisOleh rdf:resource="http://kelompok-3.org/perpustakaan#PeterNorvig"/>
+        <pustaka:diterbitkanOleh rdf:resource="http://kelompok-3.org/perpustakaan#PearsonEducation"/>
+        <pustaka:berkaitanDengan rdf:resource="http://kelompok-3.org/perpustakaan#IntroductionToAlgorithms"/>
+        <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q20049394"/>
+      </owl:NamedIndividual>
+    </pustaka:bukuDipinjam>
+    <pustaka:tanggalPinjam rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-09-15T00:00:00</pustaka:tanggalPinjam>
+    <pustaka:batasKembali rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-10-15T00:00:00</pustaka:batasKembali>
+    <pustaka:tanggalKembali rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-10-10T00:00:00</pustaka:tanggalKembali>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#PJ011">
+    <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Peminjaman"/>
+    <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PJ011: Ayat-Ayat Cinta oleh Nadia Rahman</pustaka:nama>
+    <pustaka:peminjam rdf:resource="http://kelompok-3.org/perpustakaan#NadiaRahman"/>
+    <pustaka:bukuDipinjam rdf:resource="http://kelompok-3.org/perpustakaan#AyatAyatCinta"/>
+    <pustaka:tanggalPinjam rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-21T00:00:00</pustaka:tanggalPinjam>
+    <pustaka:batasKembali rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-05T00:00:00</pustaka:batasKembali>
+    <pustaka:tanggalKembali rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-03T00:00:00</pustaka:tanggalKembali>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#PJ001">
+    <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Peminjaman"/>
+    <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PJ001: Laskar Pelangi oleh Rina Wowor</pustaka:nama>
+    <pustaka:peminjam>
+      <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#RinaWowor">
+        <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#AnggotaMahasiswa"/>
+        <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Rina Wowor</pustaka:nama>
+        <pustaka:nomorAnggota rdf:datatype="http://www.w3.org/2001/XMLSchema#string">M-2201</pustaka:nomorAnggota>
+      </owl:NamedIndividual>
+    </pustaka:peminjam>
+    <pustaka:bukuDipinjam>
+      <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#LaskarPelangi">
+        <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Novel"/>
+        <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Laskar Pelangi</pustaka:nama>
+        <pustaka:deskripsi rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Kisah sepuluh anak Belitung yang bersekolah di SD Muhammadiyah yang nyaris ditutup.</pustaka:deskripsi>
+        <pustaka:tahunTerbit rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2005</pustaka:tahunTerbit>
+        <pustaka:jumlahHalaman rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">529</pustaka:jumlahHalaman>
+        <pustaka:jumlahEksemplar rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</pustaka:jumlahEksemplar>
+        <pustaka:ditulisOleh rdf:resource="http://kelompok-3.org/perpustakaan#AndreaHirata"/>
+        <pustaka:diterbitkanOleh rdf:resource="http://kelompok-3.org/perpustakaan#BentangPustaka"/>
+        <pustaka:berkaitanDengan rdf:resource="http://kelompok-3.org/perpustakaan#Negeri5Menara"/>
+        <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q3476505"/>
+      </owl:NamedIndividual>
+    </pustaka:bukuDipinjam>
+    <pustaka:tanggalPinjam rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-10-01T00:00:00</pustaka:tanggalPinjam>
+    <pustaka:batasKembali rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-10-15T00:00:00</pustaka:batasKembali>
+    <pustaka:tanggalKembali rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-10-12T00:00:00</pustaka:tanggalKembali>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#PJ007">
+    <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Peminjaman"/>
+    <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PJ007: Bumi Manusia oleh Sarah Pangemanan</pustaka:nama>
+    <pustaka:peminjam>
+      <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#SarahPangemanan">
+        <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#AnggotaMahasiswa"/>
+        <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sarah Pangemanan</pustaka:nama>
+        <pustaka:nomorAnggota rdf:datatype="http://www.w3.org/2001/XMLSchema#string">M-2203</pustaka:nomorAnggota>
+      </owl:NamedIndividual>
+    </pustaka:peminjam>
+    <pustaka:bukuDipinjam>
+      <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#BumiManusia">
+        <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Novel"/>
+        <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Bumi Manusia</pustaka:nama>
+        <pustaka:deskripsi rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Minke, pemuda pribumi terpelajar, di masa kolonial Hindia Belanda awal abad ke-20.</pustaka:deskripsi>
+        <pustaka:tahunTerbit rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1980</pustaka:tahunTerbit>
+        <pustaka:jumlahHalaman rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">535</pustaka:jumlahHalaman>
+        <pustaka:jumlahEksemplar rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</pustaka:jumlahEksemplar>
+        <pustaka:ditulisOleh rdf:resource="http://kelompok-3.org/perpustakaan#PramoedyaAnantaToer"/>
+        <pustaka:diterbitkanOleh rdf:resource="http://kelompok-3.org/perpustakaan#HastaMitra"/>
+        <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q18670097"/>
+      </owl:NamedIndividual>
+    </pustaka:bukuDipinjam>
+    <pustaka:tanggalPinjam rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-10-08T00:00:00</pustaka:tanggalPinjam>
+    <pustaka:batasKembali rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-10-22T00:00:00</pustaka:batasKembali>
+    <pustaka:tanggalKembali rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-10-21T00:00:00</pustaka:tanggalKembali>
+  </owl:NamedIndividual>
+  <owl:DatatypeProperty rdf:about="http://kelompok-3.org/perpustakaan#nama">
+    <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="id">nama</rdfs:label>
+    <rdfs:comment xml:lang="id">Nama tampilan entitas (wajib untuk semua individu).</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://kelompok-3.org/perpustakaan#deskripsi">
+    <rdfs:domain rdf:resource="http://kelompok-3.org/perpustakaan#Buku"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="id">deskripsi</rdfs:label>
+    <rdfs:comment xml:lang="id">Ringkasan isi buku.</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#RumahKaca">
+    <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Novel"/>
+    <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Rumah Kaca</pustaka:nama>
+    <pustaka:deskripsi rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pergerakan Minke dilihat dari sudut pandang Pangemanann, pejabat kolonial yang mengawasinya.</pustaka:deskripsi>
+    <pustaka:tahunTerbit rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1988</pustaka:tahunTerbit>
+    <pustaka:jumlahHalaman rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">646</pustaka:jumlahHalaman>
+    <pustaka:jumlahEksemplar rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</pustaka:jumlahEksemplar>
+    <pustaka:ditulisOleh>
+      <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#PramoedyaAnantaToer">
+        <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Penulis"/>
+        <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pramoedya Ananta Toer</pustaka:nama>
+        <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q326935"/>
+      </owl:NamedIndividual>
+    </pustaka:ditulisOleh>
+    <pustaka:diterbitkanOleh>
+      <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#HastaMitra">
+        <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Penerbit"/>
+        <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Hasta Mitra</pustaka:nama>
+        <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q3128248"/>
+      </owl:NamedIndividual>
+    </pustaka:diterbitkanOleh>
+    <pustaka:lanjutanDari>
+      <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#JejakLangkah">
+        <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Novel"/>
+        <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Jejak Langkah</pustaka:nama>
+        <pustaka:deskripsi rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Minke mendirikan surat kabar dan organisasi pergerakan.</pustaka:deskripsi>
+        <pustaka:tahunTerbit rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1985</pustaka:tahunTerbit>
+        <pustaka:jumlahHalaman rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">724</pustaka:jumlahHalaman>
+        <pustaka:jumlahEksemplar rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</pustaka:jumlahEksemplar>
+        <pustaka:ditulisOleh rdf:resource="http://kelompok-3.org/perpustakaan#PramoedyaAnantaToer"/>
+        <pustaka:diterbitkanOleh rdf:resource="http://kelompok-3.org/perpustakaan#HastaMitra"/>
+        <pustaka:lanjutanDari rdf:resource="http://kelompok-3.org/perpustakaan#AnakSemuaBangsa"/>
+        <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q18654708"/>
+      </owl:NamedIndividual>
+    </pustaka:lanjutanDari>
+    <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q42185205"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#PJ015">
+    <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Peminjaman"/>
+    <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PJ015: Kamus Inggris-Indonesia oleh Maria Sumual, M.Kom.</pustaka:nama>
+    <pustaka:peminjam>
+      <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#MariaSumual">
+        <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#AnggotaDosen"/>
+        <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Maria Sumual, M.Kom.</pustaka:nama>
+        <pustaka:nomorAnggota rdf:datatype="http://www.w3.org/2001/XMLSchema#string">D-0102</pustaka:nomorAnggota>
+      </owl:NamedIndividual>
+    </pustaka:peminjam>
+    <pustaka:bukuDipinjam>
+      <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#KamusInggrisIndonesia">
+        <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#BukuReferensi"/>
+        <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Kamus Inggris-Indonesia</pustaka:nama>
+        <pustaka:deskripsi rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Kamus dwibahasa Inggris ke Indonesia.</pustaka:deskripsi>
+        <pustaka:tahunTerbit rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1976</pustaka:tahunTerbit>
+        <pustaka:jumlahHalaman rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">660</pustaka:jumlahHalaman>
+        <pustaka:jumlahEksemplar rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</pustaka:jumlahEksemplar>
+        <pustaka:ditulisOleh rdf:resource="http://kelompok-3.org/perpustakaan#JohnEchols"/>
+        <pustaka:ditulisOleh rdf:resource="http://kelompok-3.org/perpustakaan#HassanShadily"/>
+        <pustaka:diterbitkanOleh rdf:resource="http://kelompok-3.org/perpustakaan#GramediaPustakaUtama"/>
+        <pustaka:berkaitanDengan rdf:resource="http://kelompok-3.org/perpustakaan#KamusIndonesiaInggris"/>
+      </owl:NamedIndividual>
+    </pustaka:bukuDipinjam>
+    <pustaka:tanggalPinjam rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-01T00:00:00</pustaka:tanggalPinjam>
+    <pustaka:batasKembali rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-01T00:00:00</pustaka:batasKembali>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#PJ004">
+    <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Peminjaman"/>
+    <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PJ004: A Semantic Web Primer (3rd ed.) oleh Kevin Lumowa</pustaka:nama>
+    <pustaka:peminjam rdf:resource="http://kelompok-3.org/perpustakaan#KevinLumowa"/>
+    <pustaka:bukuDipinjam>
+      <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#SemanticWebPrimer">
+        <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#BukuTeks"/>
+        <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A Semantic Web Primer (3rd ed.)</pustaka:nama>
+        <pustaka:deskripsi rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pengantar RDF, RDFS, OWL, SPARQL, dan Linked Data.</pustaka:deskripsi>
+        <pustaka:tahunTerbit rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2012</pustaka:tahunTerbit>
+        <pustaka:jumlahHalaman rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">288</pustaka:jumlahHalaman>
+        <pustaka:jumlahEksemplar rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</pustaka:jumlahEksemplar>
+        <pustaka:ditulisOleh rdf:resource="http://kelompok-3.org/perpustakaan#GrigorisAntoniou"/>
+        <pustaka:ditulisOleh rdf:resource="http://kelompok-3.org/perpustakaan#PaulGroth"/>
+        <pustaka:ditulisOleh rdf:resource="http://kelompok-3.org/perpustakaan#FrankVanHarmelen"/>
+        <pustaka:ditulisOleh rdf:resource="http://kelompok-3.org/perpustakaan#RinkeHoekstra"/>
+        <pustaka:diterbitkanOleh rdf:resource="http://kelompok-3.org/perpustakaan#MITPress"/>
+        <pustaka:berkaitanDengan rdf:resource="http://kelompok-3.org/perpustakaan#SemanticWebWorkingOntologist"/>
+        <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q17744401"/>
+      </owl:NamedIndividual>
+    </pustaka:bukuDipinjam>
+    <pustaka:tanggalPinjam rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-10-05T00:00:00</pustaka:tanggalPinjam>
+    <pustaka:batasKembali rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-10-19T00:00:00</pustaka:batasKembali>
+    <pustaka:tanggalKembali rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-10-19T00:00:00</pustaka:tanggalKembali>
+  </owl:NamedIndividual>
+  <owl:DatatypeProperty rdf:about="http://kelompok-3.org/perpustakaan#tanggalKembali">
+    <rdfs:domain rdf:resource="http://kelompok-3.org/perpustakaan#Peminjaman"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    <rdfs:label xml:lang="id">tanggal kembali</rdfs:label>
+    <rdfs:comment xml:lang="id">Waktu buku dikembalikan (kosong = belum dikembalikan).</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#PJ014">
+    <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Peminjaman"/>
+    <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PJ014: Knowledge Graphs: Methodology, Tools and Selected Use Cases oleh Dr. Hendra Kalangi</pustaka:nama>
+    <pustaka:peminjam rdf:resource="http://kelompok-3.org/perpustakaan#HendraKalangi"/>
+    <pustaka:bukuDipinjam rdf:resource="http://kelompok-3.org/perpustakaan#KnowledgeGraphs"/>
+    <pustaka:tanggalPinjam rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-10-16T00:00:00</pustaka:tanggalPinjam>
+    <pustaka:batasKembali rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-15T00:00:00</pustaka:batasKembali>
+    <pustaka:tanggalKembali rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-12T00:00:00</pustaka:tanggalKembali>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#PJ003">
+    <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Peminjaman"/>
+    <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PJ003: Edensor oleh Rina Wowor</pustaka:nama>
+    <pustaka:peminjam rdf:resource="http://kelompok-3.org/perpustakaan#RinaWowor"/>
+    <pustaka:bukuDipinjam rdf:resource="http://kelompok-3.org/perpustakaan#Edensor"/>
+    <pustaka:tanggalPinjam rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-02T00:00:00</pustaka:tanggalPinjam>
+    <pustaka:batasKembali rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-16T00:00:00</pustaka:batasKembali>
+    <pustaka:tanggalKembali rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-14T00:00:00</pustaka:tanggalKembali>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#PJ008">
+    <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Peminjaman"/>
+    <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PJ008: Anak Semua Bangsa oleh Sarah Pangemanan</pustaka:nama>
+    <pustaka:peminjam rdf:resource="http://kelompok-3.org/perpustakaan#SarahPangemanan"/>
+    <pustaka:bukuDipinjam>
+      <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#AnakSemuaBangsa">
+        <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Novel"/>
+        <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Anak Semua Bangsa</pustaka:nama>
+        <pustaka:deskripsi rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Minke mulai menulis dan menyadari ketidakadilan yang dialami bangsanya.</pustaka:deskripsi>
+        <pustaka:tahunTerbit rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1980</pustaka:tahunTerbit>
+        <pustaka:jumlahHalaman rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">539</pustaka:jumlahHalaman>
+        <pustaka:jumlahEksemplar rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</pustaka:jumlahEksemplar>
+        <pustaka:ditulisOleh rdf:resource="http://kelompok-3.org/perpustakaan#PramoedyaAnantaToer"/>
+        <pustaka:diterbitkanOleh rdf:resource="http://kelompok-3.org/perpustakaan#HastaMitra"/>
+        <pustaka:lanjutanDari rdf:resource="http://kelompok-3.org/perpustakaan#BumiManusia"/>
+        <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q5097881"/>
+      </owl:NamedIndividual>
+    </pustaka:bukuDipinjam>
+    <pustaka:tanggalPinjam rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-10-22T00:00:00</pustaka:tanggalPinjam>
+    <pustaka:batasKembali rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-05T00:00:00</pustaka:batasKembali>
+    <pustaka:tanggalKembali rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-04T00:00:00</pustaka:tanggalKembali>
+  </owl:NamedIndividual>
+  <owl:ObjectProperty rdf:about="http://kelompok-3.org/perpustakaan#dipinjamOleh">
+    <rdfs:domain rdf:resource="http://kelompok-3.org/perpustakaan#Buku"/>
+    <rdfs:range rdf:resource="http://kelompok-3.org/perpustakaan#Anggota"/>
+    <rdfs:label xml:lang="id">dipinjam oleh</rdfs:label>
+    <rdfs:comment xml:lang="id">Invers dari pernahMeminjam.</rdfs:comment>
+    <owl:inverseOf>
+      <owl:ObjectProperty rdf:about="http://kelompok-3.org/perpustakaan#pernahMeminjam">
+        <rdfs:domain rdf:resource="http://kelompok-3.org/perpustakaan#Anggota"/>
+        <rdfs:range rdf:resource="http://kelompok-3.org/perpustakaan#Buku"/>
+        <rdfs:label xml:lang="id">pernah meminjam</rdfs:label>
+        <rdfs:comment xml:lang="id">Anggota pernah meminjam buku. RANTAI PROPERTI: melakukanPeminjaman lalu bukuDipinjam.</rdfs:comment>
+        <owl:propertyChainAxiom rdf:parseType="Collection">
+          <rdf:Description rdf:about="http://kelompok-3.org/perpustakaan#melakukanPeminjaman"/>
+          <rdf:Description rdf:about="http://kelompok-3.org/perpustakaan#bukuDipinjam"/>
+        </owl:propertyChainAxiom>
+      </owl:ObjectProperty>
+    </owl:inverseOf>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#PJ002">
+    <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Peminjaman"/>
+    <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PJ002: Sang Pemimpi oleh Rina Wowor</pustaka:nama>
+    <pustaka:peminjam rdf:resource="http://kelompok-3.org/perpustakaan#RinaWowor"/>
+    <pustaka:bukuDipinjam>
+      <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#SangPemimpi">
+        <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Novel"/>
+        <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sang Pemimpi</pustaka:nama>
+        <pustaka:deskripsi rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ikal dan Arai mengejar mimpi bersekolah hingga ke Prancis.</pustaka:deskripsi>
+        <pustaka:tahunTerbit rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2006</pustaka:tahunTerbit>
+        <pustaka:jumlahHalaman rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">292</pustaka:jumlahHalaman>
+        <pustaka:jumlahEksemplar rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</pustaka:jumlahEksemplar>
+        <pustaka:ditulisOleh rdf:resource="http://kelompok-3.org/perpustakaan#AndreaHirata"/>
+        <pustaka:diterbitkanOleh rdf:resource="http://kelompok-3.org/perpustakaan#BentangPustaka"/>
+        <pustaka:lanjutanDari rdf:resource="http://kelompok-3.org/perpustakaan#LaskarPelangi"/>
+        <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q4262744"/>
+      </owl:NamedIndividual>
+    </pustaka:bukuDipinjam>
+    <pustaka:tanggalPinjam rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-10-13T00:00:00</pustaka:tanggalPinjam>
+    <pustaka:batasKembali rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-10-27T00:00:00</pustaka:batasKembali>
+    <pustaka:tanggalKembali rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-10-30T00:00:00</pustaka:tanggalKembali>
+  </owl:NamedIndividual>
+  <owl:DatatypeProperty rdf:about="http://kelompok-3.org/perpustakaan#tahunTerbit">
+    <rdfs:domain rdf:resource="http://kelompok-3.org/perpustakaan#Buku"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="id">tahun terbit</rdfs:label>
+    <rdfs:comment xml:lang="id">Tahun terbit pertama karya/edisi.</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:Ontology rdf:about="http://kelompok-3.org/perpustakaan">
+    <rdfs:label xml:lang="id">Ontologi Perpustakaan</rdfs:label>
+    <rdfs:comment xml:lang="id">Ontologi koleksi buku, penulis, penerbit, seri buku, anggota, dan peminjaman perpustakaan. Proyek UAS Semantic Web Kelompok 3, Teknik Informatika UNSRAT 2026.</rdfs:comment>
+    <owl:versionInfo>1.1</owl:versionInfo>
+  </owl:Ontology>
+  <owl:DatatypeProperty rdf:about="http://kelompok-3.org/perpustakaan#tanggalPinjam">
+    <rdfs:domain rdf:resource="http://kelompok-3.org/perpustakaan#Peminjaman"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    <rdfs:label xml:lang="id">tanggal pinjam</rdfs:label>
+    <rdfs:comment xml:lang="id">Waktu buku dipinjam.</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#RonaldRivest">
+    <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Penulis"/>
+    <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ronald L. Rivest</pustaka:nama>
+    <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q578036"/>
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="http://kelompok-3.org/perpustakaan#BukuReferensi">
+    <rdfs:label xml:lang="id">Buku Referensi</rdfs:label>
+    <rdfs:comment xml:lang="id">Kamus, ensiklopedia, dan buku rujukan lain yang dibaca sebagian.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://kelompok-3.org/perpustakaan#BukuNonFiksi"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://kelompok-3.org/perpustakaan#Anggota">
+    <rdfs:label xml:lang="id">Anggota</rdfs:label>
+    <rdfs:comment xml:lang="id">Orang yang terdaftar dan berhak meminjam buku.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://kelompok-3.org/perpustakaan#Orang"/>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#PeterNorvig">
+    <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Penulis"/>
+    <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Peter Norvig</pustaka:nama>
+    <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q92832"/>
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="http://kelompok-3.org/perpustakaan#Peminjaman">
+    <rdfs:label xml:lang="id">Peminjaman</rdfs:label>
+    <rdfs:comment xml:lang="id">Satu transaksi peminjaman: siapa meminjam buku apa, kapan, dan kapan kembali.</rdfs:comment>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="http://kelompok-3.org/perpustakaan#melakukanPeminjaman">
+    <rdfs:domain rdf:resource="http://kelompok-3.org/perpustakaan#Anggota"/>
+    <rdfs:range rdf:resource="http://kelompok-3.org/perpustakaan#Peminjaman"/>
+    <rdfs:label xml:lang="id">melakukan peminjaman</rdfs:label>
+    <rdfs:comment xml:lang="id">Invers dari peminjam.</rdfs:comment>
+    <owl:inverseOf>
+      <owl:ObjectProperty rdf:about="http://kelompok-3.org/perpustakaan#peminjam">
+        <rdfs:domain rdf:resource="http://kelompok-3.org/perpustakaan#Peminjaman"/>
+        <rdfs:range rdf:resource="http://kelompok-3.org/perpustakaan#Anggota"/>
+        <rdfs:label xml:lang="id">peminjam</rdfs:label>
+        <rdfs:comment xml:lang="id">Anggota yang melakukan peminjaman.</rdfs:comment>
+      </owl:ObjectProperty>
+    </owl:inverseOf>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="http://kelompok-3.org/perpustakaan#BukuTeks">
+    <rdfs:label xml:lang="id">Buku Teks</rdfs:label>
+    <rdfs:comment xml:lang="id">Buku ajar untuk perkuliahan.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://kelompok-3.org/perpustakaan#BukuNonFiksi"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://kelompok-3.org/perpustakaan#Novel">
+    <rdfs:label xml:lang="id">Novel</rdfs:label>
+    <rdfs:comment xml:lang="id">Prosa fiksi panjang.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://kelompok-3.org/perpustakaan#BukuFiksi"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://kelompok-3.org/perpustakaan#Orang">
+    <rdfs:label xml:lang="id">Orang</rdfs:label>
+    <rdfs:comment xml:lang="id">Orang yang terlibat dalam perpustakaan, sebagai penulis maupun anggota.</rdfs:comment>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#JohnEchols">
+    <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Penulis"/>
+    <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">John M. Echols</pustaka:nama>
+  </owl:NamedIndividual>
+  <owl:ObjectProperty rdf:about="http://kelompok-3.org/perpustakaan#bukuDipinjam">
+    <rdfs:domain rdf:resource="http://kelompok-3.org/perpustakaan#Peminjaman"/>
+    <rdfs:range rdf:resource="http://kelompok-3.org/perpustakaan#Buku"/>
+    <rdfs:label xml:lang="id">buku dipinjam</rdfs:label>
+    <rdfs:comment xml:lang="id">Buku yang dipinjam dalam satu transaksi peminjaman.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="http://kelompok-3.org/perpustakaan#BukuFiksi">
+    <rdfs:label xml:lang="id">Buku Fiksi</rdfs:label>
+    <rdfs:comment xml:lang="id">Karya rekaan: novel, cerpen, dan sejenisnya.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://kelompok-3.org/perpustakaan#Buku"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://kelompok-3.org/perpustakaan#AnggotaMahasiswa">
+    <rdfs:label xml:lang="id">Anggota Mahasiswa</rdfs:label>
+    <rdfs:comment xml:lang="id">Anggota berstatus mahasiswa (masa pinjam 14 hari).</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://kelompok-3.org/perpustakaan#Anggota"/>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#KamusIndonesiaInggris">
+    <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#BukuReferensi"/>
+    <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Kamus Indonesia-Inggris</pustaka:nama>
+    <pustaka:deskripsi rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Kamus dwibahasa Indonesia ke Inggris.</pustaka:deskripsi>
+    <pustaka:tahunTerbit rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1989</pustaka:tahunTerbit>
+    <pustaka:jumlahHalaman rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">618</pustaka:jumlahHalaman>
+    <pustaka:jumlahEksemplar rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</pustaka:jumlahEksemplar>
+    <pustaka:ditulisOleh rdf:resource="http://kelompok-3.org/perpustakaan#JohnEchols"/>
+    <pustaka:ditulisOleh>
+      <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#HassanShadily">
+        <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Penulis"/>
+        <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Hassan Shadily</pustaka:nama>
+        <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q19751887"/>
+      </owl:NamedIndividual>
+    </pustaka:ditulisOleh>
+    <pustaka:diterbitkanOleh rdf:resource="http://kelompok-3.org/perpustakaan#GramediaPustakaUtama"/>
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="http://kelompok-3.org/perpustakaan#Penulis">
+    <rdfs:label xml:lang="id">Penulis</rdfs:label>
+    <rdfs:comment xml:lang="id">Pengarang atau penyusun buku.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://kelompok-3.org/perpustakaan#Orang"/>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#DeanAllemang">
+    <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Penulis"/>
+    <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Dean Allemang</pustaka:nama>
+    <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q5245975"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#Springer">
+    <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Penerbit"/>
+    <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Springer</pustaka:nama>
+    <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q176916"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#CharlesLeiserson">
+    <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Penulis"/>
+    <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Charles E. Leiserson</pustaka:nama>
+    <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q93028"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#PaulGroth">
+    <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Penulis"/>
+    <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Paul Groth</pustaka:nama>
+    <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q21678689"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#MorganKaufmann">
+    <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Penerbit"/>
+    <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Morgan Kaufmann</pustaka:nama>
+    <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q4044531"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#PearsonEducation">
+    <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Penerbit"/>
+    <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pearson Education</pustaka:nama>
+    <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q6420723"/>
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="http://kelompok-3.org/perpustakaan#AnggotaDosen">
+    <rdfs:label xml:lang="id">Anggota Dosen</rdfs:label>
+    <rdfs:comment xml:lang="id">Anggota berstatus dosen (masa pinjam 30 hari).</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://kelompok-3.org/perpustakaan#Anggota"/>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#GrigorisAntoniou">
+    <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Penulis"/>
+    <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Grigoris Antoniou</pustaka:nama>
+    <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q17744375"/>
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="http://kelompok-3.org/perpustakaan#Buku">
+    <rdfs:label xml:lang="id">Buku</rdfs:label>
+    <rdfs:comment xml:lang="id">Judul buku yang menjadi koleksi perpustakaan.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="http://kelompok-3.org/perpustakaan#Penerbit">
+    <rdfs:label xml:lang="id">Penerbit</rdfs:label>
+    <rdfs:comment xml:lang="id">Perusahaan atau lembaga yang menerbitkan buku.</rdfs:comment>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#DieterFensel">
+    <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Penulis"/>
+    <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Dieter Fensel</pustaka:nama>
+    <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q92918"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#FrankVanHarmelen">
+    <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Penulis"/>
+    <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Frank van Harmelen</pustaka:nama>
+    <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q5490605"/>
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="http://kelompok-3.org/perpustakaan#BukuNonFiksi">
+    <rdfs:label xml:lang="id">Buku Nonfiksi</rdfs:label>
+    <rdfs:comment xml:lang="id">Buku berbasis fakta dan ilmu pengetahuan.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://kelompok-3.org/perpustakaan#Buku"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://kelompok-3.org/perpustakaan#KumpulanCerpen">
+    <rdfs:label xml:lang="id">Kumpulan Cerpen</rdfs:label>
+    <rdfs:comment xml:lang="id">Buku berisi beberapa cerita pendek.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://kelompok-3.org/perpustakaan#BukuFiksi"/>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#RinkeHoekstra">
+    <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Penulis"/>
+    <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Rinke Hoekstra</pustaka:nama>
+    <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q30103399"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#JamesHendler">
+    <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Penulis"/>
+    <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">James Hendler</pustaka:nama>
+    <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q6135847"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#CliffordStein">
+    <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Penulis"/>
+    <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Clifford Stein</pustaka:nama>
+    <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q2024396"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#MITPress">
+    <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Penerbit"/>
+    <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The MIT Press</pustaka:nama>
+    <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q73820"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#StuartRussell">
+    <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Penulis"/>
+    <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Stuart Russell</pustaka:nama>
+    <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q3656334"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="http://kelompok-3.org/perpustakaan#ThomasCormen">
+    <rdf:type rdf:resource="http://kelompok-3.org/perpustakaan#Penulis"/>
+    <pustaka:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Thomas H. Cormen</pustaka:nama>
+    <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q2524992"/>
+  </owl:NamedIndividual>
+</rdf:RDF>

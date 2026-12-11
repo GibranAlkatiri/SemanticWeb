@@ -1,0 +1,5 @@
+# CQ4: Buku apa saja yang ditulis oleh penulis P?
+SELECT DISTINCT ?buku WHERE {
+    ?penulis pustaka:menulis ?buku .
+}
+ORDER BY ?buku

@@ -2,8 +2,8 @@
    anggota TIDAK perlu mengubah file ini untuk menambah fitur. #}
 {% extends "base.html" %}
 {% block isi %}
-  <h1>Kuliner Manado</h1>
-  <p class="subtitle">Aplikasi web semantik untuk resep, bahan, teknik masak, dan daerah asal kuliner khas Manado.</p>
+  <h1>Perpustakaan</h1>
+  <p class="subtitle">Aplikasi web semantik untuk koleksi buku, penulis, penerbit, seri buku, anggota, dan peminjaman perpustakaan.</p>
 
   <div class="info-box">
     <strong>Ontologi aktif:</strong> <code>data/{{ ONTOLOGY_FILE }}</code><br>
@@ -45,9 +45,10 @@
   <div class="notes">
     <h3>Jelajahi ontologi</h3>
     <p>Setiap entitas punya halaman detail, misalnya
-      <a href="{{ url_for('utama.entitas', nama='Tinutuan') }}">Tinutuan</a>,
-      <a href="{{ url_for('utama.entitas', nama='CabaiRawit') }}">Cabai rawit</a>, atau kelas
-      <a href="{{ url_for('utama.entitas', nama='Resep') }}">Resep</a>.
+      <a href="{{ url_for('utama.entitas', nama='LaskarPelangi') }}">Laskar Pelangi</a>,
+      <a href="{{ url_for('utama.entitas', nama='AndreaHirata') }}">Andrea Hirata</a>,
+      <a href="{{ url_for('utama.entitas', nama='RinaWowor') }}">Rina Wowor</a>, atau kelas
+      <a href="{{ url_for('utama.entitas', nama='Buku') }}">Buku</a>.
       Fakta hasil reasoning ditandai <span class="badge badge-inf">inferensi</span>.</p>
   </div>
 {% endblock %}

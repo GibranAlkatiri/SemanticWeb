@@ -21,11 +21,11 @@
   }
 
   var WARNA_KATEGORI = {
-    Resep: { background: "#163a63", border: "#0f2947", font: "#ffffff" },
-    BahanOlahan: { background: "#7c3aed", border: "#5b21b6", font: "#ffffff" },
-    Bahan: { background: "#047857", border: "#065f46", font: "#ffffff" },
-    TeknikMasak: { background: "#0369a1", border: "#075985", font: "#ffffff" },
-    Daerah: { background: "#be123c", border: "#881337", font: "#ffffff" },
+    Buku: { background: "#163a63", border: "#0f2947", font: "#ffffff" },
+    Penulis: { background: "#047857", border: "#065f46", font: "#ffffff" },
+    Penerbit: { background: "#7c3aed", border: "#5b21b6", font: "#ffffff" },
+    Anggota: { background: "#0369a1", border: "#075985", font: "#ffffff" },
+    Peminjaman: { background: "#be123c", border: "#881337", font: "#ffffff" },
     Lainnya: { background: "#4b5563", border: "#1f2937", font: "#ffffff" },
   };
 

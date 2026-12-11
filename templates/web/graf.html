@@ -9,9 +9,9 @@
 {% endblock %}
 
 {% block isi %}
-  <h1>Visualisasi Graf Pengetahuan Kuliner Manado</h1>
+  <h1>Visualisasi Graf Pengetahuan Perpustakaan</h1>
   <p class="subtitle">
-    Jejaring interaktif entitas dan relasi (<em>object property</em>) dari ontologi Kuliner Manado.
+    Jejaring interaktif entitas dan relasi (<em>object property</em>) dari ontologi Perpustakaan.
     Tepi <strong>eksplisit</strong> berwarna biru solid, sedangkan tepi hasil <strong>inferensi OWL 2 RL</strong>
     berwarna jingga putus-putus.
   </p>
@@ -65,7 +65,7 @@
         {% if fokus_uri %}
           <strong>Fokus:</strong> {{ m.nilai(fokus_uri) }}
         {% else %}
-          <strong>Cakupan:</strong> Seluruh ontologi Kuliner Manado
+          <strong>Cakupan:</strong> Seluruh ontologi Perpustakaan
         {% endif %}
       </div>
       <div class="graf-stat-pills" id="graf-statistik">
@@ -130,7 +130,7 @@
         </div>
       </div>
 
-      <div id="graf-canvas" class="graf-canvas" role="img" aria-label="Visualisasi graf entitas dan relasi Kuliner Manado">
+      <div id="graf-canvas" class="graf-canvas" role="img" aria-label="Visualisasi graf entitas dan relasi Perpustakaan">
         <p class="muted graf-loading">Memuat visualisasi graf vis-network&hellip;</p>
       </div>
 

@@ -48,6 +48,16 @@ def test_aksioma_inferensi_ada():
     assert any(True for _ in g.triples((None, OWL.inverseOf, None)))
 
 
+def test_rantai_properti_menurunkan_pernah_meminjam():
+    """owl:propertyChainAxiom: Anggota melakukanPeminjaman P, P bukuDipinjam B => pernahMeminjam B."""
+    from core.graph import K
+    g = graf_asli()
+    assert (None, OWL.propertyChainAxiom, None) in g
+    assert (K.RinaWowor, K.pernahMeminjam, K.Edensor) not in g
+    assert (K.RinaWowor, K.pernahMeminjam, K.Edensor) in graf_inferensi()
+    assert (K.Edensor, K.dipinjamOleh, K.RinaWowor) in graf_inferensi()
+
+
 def test_minimal_30_individu_dengan_nama():
     g = graf_asli()
     individu = _domain(g.subjects(RDF.type, OWL.NamedIndividual))

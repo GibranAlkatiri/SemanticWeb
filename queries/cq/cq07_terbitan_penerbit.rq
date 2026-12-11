@@ -1,0 +1,5 @@
+# CQ7: Buku apa saja yang diterbitkan oleh penerbit X?
+SELECT DISTINCT ?buku WHERE {
+    ?penerbit pustaka:menerbitkan ?buku .
+}
+ORDER BY ?buku

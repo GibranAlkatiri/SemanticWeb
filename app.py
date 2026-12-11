@@ -1,4 +1,4 @@
-"""Aplikasi Web Semantik Kuliner Manado (pemilik: Gibran - integrator).
+"""Aplikasi Web Semantik Perpustakaan (pemilik: Gibran - integrator).
 
 Alur (dipertahankan dari starter project):
     OWL (Protégé) -> RDFLib -> owlrl (OWL 2 RL) -> SPARQL -> Flask

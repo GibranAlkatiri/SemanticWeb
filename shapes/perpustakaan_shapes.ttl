@@ -1,0 +1,129 @@
+@prefix pustaka: <http://kelompok-3.org/perpustakaan#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Aturan 1: Setiap individu bernama wajib memiliki tepat satu nama tampilan (string tak kosong).
+pustaka:IndividuShape
+    a sh:NodeShape ;
+    sh:targetClass owl:NamedIndividual ;
+    sh:property [
+        sh:path pustaka:nama ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1 ;
+        sh:message "Setiap individu wajib memiliki tepat satu pustaka:nama bertipe xsd:string yang tidak kosong." ;
+    ] .
+
+# Aturan 2: Setiap Buku (termasuk subkelasnya: Novel, KumpulanCerpen, BukuTeks, BukuReferensi)
+# wajib punya penulis, tepat satu penerbit, deskripsi, tahun terbit, jumlah halaman, dan eksemplar.
+pustaka:BukuShape
+    a sh:NodeShape ;
+    sh:targetClass pustaka:Buku ;
+    sh:property [
+        sh:path pustaka:ditulisOleh ;
+        sh:minCount 1 ;
+        sh:class pustaka:Penulis ;
+        sh:message "Setiap buku wajib ditulis oleh minimal satu Penulis." ;
+    ] ;
+    sh:property [
+        sh:path pustaka:diterbitkanOleh ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class pustaka:Penerbit ;
+        sh:message "Setiap buku wajib memiliki tepat satu penerbit (Penerbit)." ;
+    ] ;
+    sh:property [
+        sh:path pustaka:deskripsi ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1 ;
+        sh:message "Setiap buku wajib memiliki tepat satu deskripsi bertipe xsd:string." ;
+    ] ;
+    sh:property [
+        sh:path pustaka:tahunTerbit ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 1450 ;
+        sh:maxInclusive 2026 ;
+        sh:message "tahunTerbit harus tepat satu xsd:integer dalam rentang 1450 sampai 2026." ;
+    ] ;
+    sh:property [
+        sh:path pustaka:jumlahHalaman ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:integer ;
+        sh:minExclusive 0 ;
+        sh:message "jumlahHalaman harus tepat satu xsd:integer lebih dari 0." ;
+    ] ;
+    sh:property [
+        sh:path pustaka:jumlahEksemplar ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 1 ;
+        sh:message "jumlahEksemplar harus tepat satu xsd:integer minimal 1." ;
+    ] .
+
+# Aturan 3: Setiap Anggota wajib punya tepat satu nomor anggota.
+pustaka:AnggotaShape
+    a sh:NodeShape ;
+    sh:targetClass pustaka:Anggota ;
+    sh:property [
+        sh:path pustaka:nomorAnggota ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1 ;
+        sh:message "Setiap anggota wajib memiliki tepat satu nomorAnggota." ;
+    ] .
+
+# Aturan 4: Setiap Peminjaman wajib menyebut tepat satu anggota dan satu buku, tanggal pinjam
+# dan batas kembali; tanggal pinjam tidak boleh setelah batas kembali maupun tanggal kembali.
+pustaka:PeminjamanShape
+    a sh:NodeShape ;
+    sh:targetClass pustaka:Peminjaman ;
+    sh:property [
+        sh:path pustaka:peminjam ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class pustaka:Anggota ;
+        sh:message "Setiap peminjaman wajib memiliki tepat satu peminjam (Anggota)." ;
+    ] ;
+    sh:property [
+        sh:path pustaka:bukuDipinjam ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class pustaka:Buku ;
+        sh:message "Setiap peminjaman wajib menyebut tepat satu buku yang dipinjam." ;
+    ] ;
+    sh:property [
+        sh:path pustaka:tanggalPinjam ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:dateTime ;
+        sh:lessThanOrEquals pustaka:batasKembali ;
+        sh:message "tanggalPinjam wajib tepat satu xsd:dateTime dan tidak boleh setelah batasKembali." ;
+    ] ;
+    sh:property [
+        sh:path pustaka:tanggalPinjam ;
+        sh:lessThanOrEquals pustaka:tanggalKembali ;
+        sh:message "tanggalPinjam tidak boleh setelah tanggalKembali." ;
+    ] ;
+    sh:property [
+        sh:path pustaka:batasKembali ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:dateTime ;
+        sh:message "batasKembali wajib tepat satu xsd:dateTime." ;
+    ] ;
+    sh:property [
+        sh:path pustaka:tanggalKembali ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:dateTime ;
+        sh:message "tanggalKembali (jika ada) harus tepat satu xsd:dateTime." ;
+    ] .

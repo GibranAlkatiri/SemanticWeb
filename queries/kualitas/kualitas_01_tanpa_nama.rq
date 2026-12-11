@@ -1,6 +1,6 @@
-# Kualitas 01: Individu tanpa properti wajib kuliner:nama
+# Kualitas 01: Individu tanpa properti wajib pustaka:nama
 SELECT DISTINCT ?individu WHERE {
     ?individu a owl:NamedIndividual .
-    FILTER NOT EXISTS { ?individu kuliner:nama ?nama }
+    FILTER NOT EXISTS { ?individu pustaka:nama ?nama }
 }
 ORDER BY ?individu

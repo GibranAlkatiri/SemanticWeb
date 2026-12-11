@@ -1,0 +1,12 @@
+# Kualitas 02: Buku yang belum lengkap (tanpa tahunTerbit, jumlahHalaman, jumlahEksemplar, deskripsi, atau penerbit)
+SELECT DISTINCT ?buku WHERE {
+    ?buku a/rdfs:subClassOf* pustaka:Buku .
+    FILTER(
+        NOT EXISTS { ?buku pustaka:tahunTerbit ?tahun } ||
+        NOT EXISTS { ?buku pustaka:jumlahHalaman ?halaman } ||
+        NOT EXISTS { ?buku pustaka:jumlahEksemplar ?eksemplar } ||
+        NOT EXISTS { ?buku pustaka:deskripsi ?desk } ||
+        NOT EXISTS { ?buku pustaka:diterbitkanOleh ?penerbit }
+    )
+}
+ORDER BY ?buku

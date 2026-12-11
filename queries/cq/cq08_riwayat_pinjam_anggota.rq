@@ -1,0 +1,5 @@
+# CQ8: Buku apa saja yang pernah dipinjam oleh anggota A?
+SELECT DISTINCT ?buku WHERE {
+    ?anggota pustaka:pernahMeminjam ?buku .
+}
+ORDER BY ?buku

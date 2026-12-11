@@ -1,0 +1,10 @@
+# Kualitas 03: Buku dengan nilai ganda (lebih dari satu tahunTerbit, jumlahHalaman, atau penerbit)
+SELECT ?buku (COUNT(DISTINCT ?tahun) AS ?jumlahTahun) (COUNT(DISTINCT ?penerbit) AS ?jumlahPenerbit) WHERE {
+    ?buku a/rdfs:subClassOf* pustaka:Buku .
+    OPTIONAL { ?buku pustaka:tahunTerbit ?tahun }
+    OPTIONAL { ?buku pustaka:diterbitkanOleh ?penerbit }
+    OPTIONAL { ?buku pustaka:jumlahHalaman ?halaman }
+}
+GROUP BY ?buku
+HAVING (COUNT(DISTINCT ?tahun) > 1 || COUNT(DISTINCT ?penerbit) > 1 || COUNT(DISTINCT ?halaman) > 1)
+ORDER BY ?buku

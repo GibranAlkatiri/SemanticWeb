@@ -1,8 +1,0 @@
-# Kualitas 05: Resep yang tidak memiliki bahan (mengandung) sama sekali
-SELECT DISTINCT ?resep WHERE {
-    ?resep a/rdfs:subClassOf* kuliner:Resep .
-    FILTER NOT EXISTS {
-        ?resep kuliner:mengandung ?bahan .
-    }
-}
-ORDER BY ?resep
