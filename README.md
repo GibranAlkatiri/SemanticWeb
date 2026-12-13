@@ -2,6 +2,26 @@
 
 Proyek UAS mata kuliah **Semantic Web**, Program Studi Teknik Informatika, Universitas Sam Ratulangi, 2026. **Kelompok 3.**
 
+| Luaran | Tautan |
+|---|---|
+| Video demo (4 menit 9 detik) | [Tonton di bawah](#video-demo) · [file MP4](docs/video/Video_Demo_Kelompok3_Perpustakaan.mp4) |
+| Laporan (PDF, 10 halaman) | [Buka laporan](docs/laporan/Laporan_Kelompok3_Perpustakaan.pdf) |
+| Ontologi (Protégé, RDF/XML) | [`data/perpustakaan.owl`](data/perpustakaan.owl) · [diagram kelas](docs/diagram/diagram_kelas.png) |
+| Pertanyaan kompetensi (10 CQ, hasil tanpa vs dengan reasoning) | [`docs/pertanyaan_kompetensi.md`](docs/pertanyaan_kompetensi.md) |
+| Pemeriksaan kualitas data | [`docs/kualitas/README.md`](docs/kualitas/README.md) |
+| Screenshot setiap fitur | [`docs/screenshot/`](docs/screenshot/) |
+
+## Video demo
+
+https://github.com/user-attachments/assets/89b6d981-a770-4b9b-9f35-02611540c547
+
+Video menjalankan aplikasi dan menunjukkan inferensi: aksioma ontologi, fakta eksplisit vs
+inferensi di halaman detail, perbandingan tanpa vs dengan reasoning (CQ1: 1 → 3, CQ8: 0 → 3),
+kueri berparameter, visualisasi graf, kualitas data, dan validasi SHACL. Jika pemutar tidak
+tampil, buka [file MP4](docs/video/Video_Demo_Kelompok3_Perpustakaan.mp4).
+
+## Ringkasan proyek
+
 Aplikasi ini memodelkan koleksi perpustakaan, yaitu buku, penulis, penerbit, seri buku, anggota,
 dan peminjaman, sebagai ontologi OWL. Reasoner OWL 2 RL menurunkan fakta baru dari aksioma ontologi,
 lalu hasil kueri SPARQL ditampilkan lewat web, **berdampingan antara tanpa dan dengan reasoning**.
@@ -192,13 +212,9 @@ python scripts/aldias/bangkitkan_cq.py  # -> docs/pertanyaan_kompetensi.md
 | `templates/`, `static/` | Tampilan |
 | `scripts/` | Pembangkit dokumen CQ, rekonstruksi draf v1.0, pemeriksaan HermiT |
 | `tests/` | Tes otomatis (dijalankan GitHub Actions setiap push) |
-| `docs/` | Rancangan teknis, pertanyaan kompetensi, kualitas data, diagram kelas, screenshot, pemeriksaan HermiT, laporan PDF |
+| `docs/` | Rancangan teknis, pertanyaan kompetensi, kualitas data, diagram kelas, screenshot, pemeriksaan HermiT, laporan PDF, video demo |
 
 Dokumen lain: [rancangan teknis](docs/RANCANGAN.md) · [laporan PDF](docs/laporan/Laporan_Kelompok3_Perpustakaan.pdf).
-
-## Video demo
-
-Tautan video demo (maksimal 5 menit): _akan ditambahkan_.
 
 ## Anggota
 
@@ -217,5 +233,7 @@ Tautan video demo (maksimal 5 menit): _akan ditambahkan_.
   Wikidata.
 - Penggunaan alat bantu AI: kelompok menggunakan asisten AI generatif (antara lain Claude dari
   Anthropic) untuk membantu menulis dan meninjau kode, menyusun kueri dan kasus uji, serta menyusun
-  dokumentasi, termasuk migrasi domain ke Perpustakaan. Semua keluaran diperiksa, dijalankan, dan
-  diuji oleh anggota kelompok. Rincian ada di laporan.
+  dokumentasi, termasuk migrasi domain ke Perpustakaan, serta untuk membantu menyunting video
+  demo (animasi, teks berjalan, dan musik latar sintetis). Narasi video dibacakan oleh anggota
+  kelompok, dan cuplikan aplikasi di video diambil dari aplikasi yang dijalankan. Semua keluaran
+  diperiksa, dijalankan, dan diuji oleh anggota kelompok. Rincian ada di laporan.
